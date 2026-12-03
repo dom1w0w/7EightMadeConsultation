@@ -65,7 +65,8 @@
     center: { lx: 0,     ly: 0,    ex: 0,    ey: -2.4, er: 0,   dx: .8,   dy: -1.2, sp: 1.1 },
     sat:    { lx: 1.0,   ly: 1.0,  ex: 1.8,  ey: 2.2,  er: 55,  dx: .8,   dy: 1.0,  sp: 1.05 },
     sat2:   { lx: -1.0,  ly: 1.0,  ex: -1.8, ey: 2.2,  er: -55, dx: -.8,  dy: 1.0,  sp: 1.05 },
-    sat3:   { lx: 1.0,   ly: -1.0, ex: 1.8,  ey: -2.2, er: -55, dx: .8,   dy: -1.0, sp: 1.05 }
+    sat3:   { lx: 1.0,   ly: -1.0, ex: 1.8,  ey: -2.2, er: -55, dx: .8,   dy: -1.0, sp: 1.05 },
+    sat4:   { lx: -1.0,  ly: -1.0, ex: -1.8, ey: -2.2, er: 55,  dx: -.8,  dy: -1.0, sp: 1.05 }
   };
   function works(p) {
     var a = easeIO(seg(p, .02, .38));   // lock in
