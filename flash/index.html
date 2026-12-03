@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>FLASH — 7EightMade Studio</title>
+<meta name="description" content="FLASH — we do flash. Send Morse code with your flashlight, tap it out by hand, and decode flashes with your camera. A 7EightMade Studio beta.">
+<style>
+  :root{
+    --bg:#0b0e13; --panel:#131824; --panel2:#0f141f; --line:#232c40;
+    --txt:#eef2f8; --mut:#8b96ab; --acc:#ffd23e; --acc2:#57c7ff;
+    --on:#fff8dc;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{background:var(--bg); color:var(--txt); font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; min-height:100vh; padding:18px 16px 40px}
+  .wrap{max-width:560px; margin:0 auto}
+  header{text-align:center; margin:8px 0 4px}
+  .lamp{width:64px; height:64px; margin:0 auto 8px; border-radius:50%; background:#1a2130; border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:30px; transition:background .05s, box-shadow .05s}
+  .lamp.on{background:var(--on); box-shadow:0 0 44px 14px rgba(255,230,140,.75); border-color:#ffe98a}
+  h1{margin:0; font-size:30px; letter-spacing:.5px}
+  h1 span{color:var(--acc)}
+  .sub{color:var(--mut); font-size:14px; margin:6px 0 2px}
+  .beta{display:inline-block; margin-top:8px; font-size:11px; letter-spacing:2px; color:#0b0e13; background:var(--acc); border-radius:20px; padding:3px 10px; font-weight:700}
+  .tabs{display:flex; gap:8px; margin:20px 0 14px}
+  .tab{flex:1; padding:12px 4px; border-radius:14px; border:1px solid var(--line); background:var(--panel2); color:var(--mut); font-size:15px; font-weight:700; cursor:pointer}
+  .tab.active{background:var(--panel); color:var(--txt); border-color:var(--acc)}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px; margin-bottom:14px}
+  .card h2{margin:0 0 4px; font-size:17px}
+  .hint{color:var(--mut); font-size:13px; line-height:1.45; margin:0 0 12px}
+  textarea,input[type=text]{width:100%; background:var(--panel2); color:var(--txt); border:1px solid var(--line); border-radius:12px; padding:12px; font-size:17px; font-family:inherit; resize:vertical}
+  textarea:focus,input:focus{outline:2px solid var(--acc); outline-offset:0}
+  .morse-out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:19px; letter-spacing:2px; word-break:break-all; background:var(--panel2); border:1px dashed var(--line); border-radius:12px; padding:12px; min-height:52px; color:var(--acc)}
+  .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .btn{border:0; border-radius:14px; padding:14px 18px; font-size:16px; font-weight:800; cursor:pointer; font-family:inherit}
+  .btn-go{background:var(--acc); color:#141414; flex:1}
+  .btn-stop{background:#ff5d5d; color:#fff; flex:1}
+  .btn-ghost{background:var(--panel2); color:var(--txt); border:1px solid var(--line)}
+  .btn:active{transform:scale(.98)}
+  .slider-row{display:flex; align-items:center; gap:12px; margin-top:14px}
+  .slider-row label{font-size:13px; color:var(--mut); white-space:nowrap}
+  input[type=range]{flex:1; accent-color:var(--acc)}
+  .speedval{font-size:13px; color:var(--txt); min-width:64px; text-align:right}
+  #flashStage{position:fixed; inset:0; background:#fff; z-index:60; display:none}
+  #flashStage.off{background:#000}
+  #flashStage .stopbar{position:absolute; left:50%; bottom:34px; transform:translateX(-50%); background:rgba(0,0,0,.75); color:#fff; border:1px solid #555; padding:14px 26px; border-radius:30px; font-size:16px; font-weight:700}
+  #tapKey{width:100%; height:190px; border-radius:18px; border:2px solid var(--line); background:radial-gradient(circle at 50% 38%, #232d45, #121828 72%); color:var(--txt); font-size:19px; font-weight:800; cursor:pointer; user-select:none; -webkit-user-select:none; touch-action:none; font-family:inherit}
+  #tapKey:active,#tapKey.held{background:radial-gradient(circle at 50% 38%, #ffe98a, #b98a12 78%); color:#141414}
+  .live-letters{font-size:26px; letter-spacing:3px; min-height:36px; font-weight:700}
+  video{width:100%; border-radius:14px; background:#000; display:block}
+  .meter{height:14px; background:var(--panel2); border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-top:10px}
+  .meter > div{height:100%; width:0%; background:linear-gradient(90deg,var(--acc2),var(--acc)); transition:width .05s}
+  .decoded{font-size:22px; letter-spacing:2px; min-height:32px; font-weight:700; word-break:break-all}
+  .rawlog{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; color:var(--mut); max-height:110px; overflow:auto; white-space:pre-wrap; word-break:break-all}
+  .note{font-size:12.5px; color:var(--mut); line-height:1.5}
+  .hidden{display:none !important}
+  footer{text-align:center; color:var(--mut); font-size:12.5px; margin-top:22px; line-height:1.6}
+  footer a{color:var(--acc2); text-decoration:none}
+  .chart{display:grid; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); gap:6px; margin-top:6px}
+  .chart div{background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:6px 4px; text-align:center}
+  .chart b{display:block; font-size:16px}
+  .chart span{font-size:12px; color:var(--acc); letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="lamp" id="lamp">💡</div>
+    <h1>FL<span>A</span>SH</h1>
+    <p class="sub">We do flash.</p>
+    <span class="beta">STUDIO BETA</span>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-mode="send">📤 Send</button>
+    <button class="tab" data-mode="tap">👆 Tap Key</button>
+    <button class="tab" data-mode="receive">📷 Receive</button>
+  </div>
+
+  <!-- SEND -->
+  <section id="mode-send">
+    <div class="card">
+      <h2>Type it. Flash it.</h2>
+      <p class="hint">Type any message and FLASH blinks it out — with your phone's flashlight where your browser allows it, and a full-screen flash everywhere else.</p>
+      <textarea id="sendText" rows="3" placeholder="Type your message… try SOS">SOS</textarea>
+      <p class="hint" style="margin:12px 0 6px">Morse translation</p>
+      <div class="morse-out" id="sendMorse"></div>
+      <div class="slider-row">
+        <label for="sendSpeed">Speed</label>
+        <input type="range" id="sendSpeed" min="5" max="30" value="12">
+        <span class="speedval" id="sendSpeedVal">12 WPM</span>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-go" id="sendBtn">⚡ Flash it</button>
+        <button class="btn btn-ghost" id="sendStopBtn">Stop</button>
+      </div>
+      <p class="note" id="torchNote" style="margin-top:12px"></p>
+    </div>
+  </section>
+
+  <!-- TAP -->
+  <section id="mode-tap" class="hidden">
+    <div class="card">
+      <h2>The tap key</h2>
+      <p class="hint">Press and hold the key. A quick tap is a dot, hold it longer for a dash. Pause and the letter lands. Pause longer and a new word starts.</p>
+      <button id="tapKey">HOLD TO KEY</button>
+      <p class="hint" style="margin:14px 0 4px">Your Morse</p>
+      <div class="morse-out" id="tapMorse"></div>
+      <p class="hint" style="margin:12px 0 4px">Decoded text</p>
+      <div class="live-letters" id="tapText"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-ghost" id="tapSoundBtn">🔊 Sound: on</button>
+        <button class="btn btn-ghost" id="tapClearBtn">Clear</button>
+        <button class="btn btn-go" id="tapFlashBtn">⚡ Flash my taps</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECEIVE -->
+  <section id="mode-receive" class="hidden">
+    <div class="card">
+      <h2>Read the light <span class="beta" style="vertical-align:2px">BETA</span></h2>
+      <p class="hint">Point your camera at a flashing light — another phone running FLASH works great. The camera watches the brightness and decodes the flashes into text, live. Best in a dim room with the light held steady in frame.</p>
+      <div class="row">
+        <button class="btn btn-go" id="rxStartBtn">📷 Start camera</button>
+        <button class="btn btn-ghost hidden" id="rxStopBtn">Stop</button>
+      </div>
+      <div id="rxStage" class="hidden" style="margin-top:14px">
+        <video id="rxVideo" playsinline muted autoplay></video>
+        <div class="meter"><div id="rxMeter"></div></div>
+        <p class="hint" style="margin:12px 0 4px">Decoded text</p>
+        <div class="decoded" id="rxText"></div>
+        <p class="hint" style="margin:12px 0 4px">Raw signal log</p>
+        <div class="rawlog" id="rxLog"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-ghost" id="rxClearBtn">Clear</button>
+        </div>
+      </div>
+      <p class="note" style="margin-top:12px">Receive is a beta: it reads clear, steady flashes well and struggles with shaky hands, bright rooms, and very fast senders. Slow the sender down for best results.</p>
+    </div>
+  </section>
+
+  <div class="card">
+    <h2>Cheat sheet</h2>
+    <p class="hint">Every letter and number, both ways — the same chart the app translates with.</p>
+    <div class="chart" id="chart"></div>
+  </div>
+
+  <footer>
+    FLASH · a 7EightMade Studio beta<br>
+    <a href="../studio/">← Back to the Studio</a> · <a href="../">7EightMade home</a>
+  </footer>
+</div>
+
+<div id="flashStage"><button class="stopbar" id="stageStop">■ Tap to stop</button></div>
+
+<script>
+"use strict";
+const MORSE = {A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..",0:"-----",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----.",".":".-.-.-",",":"--..--","?":"..--..","'":".----.","!":"-.-.--","/":"-..-.","(":"-.--.",")":"-.--.-","&":".-...",";":"-.-.-.",":":"---...","=":"-...-","+":".-.-.","-":"-....-","_":"..--.-","\"":".-..-.","$":"...-..-","@":".--.-."};
+const REV = {}; for (const k in MORSE) REV[MORSE[k]] = k;
+const $ = id => document.getElementById(id);
+const textToMorse = t => t.toUpperCase().split("").map(c => c === " " ? "/" : (MORSE[c] || "")).filter(Boolean).join(" ");
+const morseToText = m => m.trim().split(/\s+/).map(tok => tok === "/" ? " " : (REV[tok] || "")).join("");
+
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === tab));
+    ["send","tap","receive"].forEach(m => $("mode-" + m).classList.toggle("hidden", m !== tab.dataset.mode));
+    if (tab.dataset.mode !== "receive") stopReceive();
+  });
+});
+
+/* ---------- lamp ---------- */
+function lamp(on){ $("lamp").classList.toggle("on", on); }
+
+/* ---------- torch (Android Chrome) ---------- */
+let torchStream = null, torchTrack = null, torchOK = false, torchTried = false;
+async function torchInit(){
+  if (torchTried) return torchOK;
+  torchTried = true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { torchOK = false; return false; }
+  let abandoned = false;
+  const gum = navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+  gum.then(s => { if (abandoned) s.getTracks().forEach(t => t.stop()); }, () => {});
+  try {
+    torchStream = await Promise.race([
+      gum,
+      new Promise((_, rej) => setTimeout(() => rej(new Error("torch timeout")), 1200))
+    ]);
+    torchTrack = torchStream.getVideoTracks()[0];
+    const caps = torchTrack.getCapabilities ? torchTrack.getCapabilities() : {};
+    torchOK = !!caps.torch;
+    if (!torchOK) { torchStop(); }
+  } catch(e){ abandoned = true; torchOK = false; }
+  return torchOK;
+}
+async function torchSet(on){
+  if (!torchTrack) return false;
+  try { await torchTrack.applyConstraints({advanced:[{torch:on}]}); return true; }
+  catch(e){ return false; }
+}
+function torchStop(){
+  if (torchStream){ torchStream.getTracks().forEach(t => t.stop()); torchStream = null; torchTrack = null; }
+}
+function torchNote(){
+  const el = $("torchNote");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    el.textContent = "This browser cannot reach a camera or torch, so sending uses the full-screen flash.";
+  } else {
+    el.textContent = "On Android Chrome, Flash it asks for camera access once and drives your real flashlight. On iPhone Safari there is no flashlight control for web pages, so sending uses a bright full-screen flash instead. Either way, the Morse is the same.";
+  }
+}
+torchNote();
+
+/* ---------- flash player (shared by Send + Tap replay) ---------- */
+let playing = false, playTimers = [];
+function clearTimers(){ playTimers.forEach(t => clearTimeout(t)); playTimers = []; }
+function later(fn, ms){ playTimers.push(setTimeout(fn, ms)); }
+async function setLight(on, useTorch){
+  lamp(on);
+  if (useTorch) torchSet(on);
+  const st = $("flashStage");
+  if (st.style.display === "block") st.classList.toggle("off", !on);
+}
+function stopFlash(){
+  playing = false; clearTimers(); lamp(false); torchSet(false);
+  $("flashStage").style.display = "none";
+}
+$("stageStop").addEventListener("click", stopFlash);
+$("sendStopBtn").addEventListener("click", stopFlash);
+
+function playMorse(morseStr, wpm){
+  const unit = 1200 / wpm; // ms per dit at given WPM (PARIS standard)
+  const events = [];
+  const chars = morseStr.split("");
+  let time = 300;
+  const push = (on, dur) => { events.push([time, on]); time += dur; };
+  let prevWasSymbol = false;
+  chars.forEach(c => {
+    if (c === "."){ if (prevWasSymbol) time += unit; push(1, unit); push(0, 0); prevWasSymbol = true; }
+    else if (c === "-"){ if (prevWasSymbol) time += unit; push(1, unit * 3); push(0, 0); prevWasSymbol = true; }
+    else if (c === " "){ time += unit * 3; prevWasSymbol = false; }
+    else if (c === "/"){ time += unit * 4; prevWasSymbol = false; }
+  });
+  events.push([time + 200, 0]);
+  return events;
+}
+async function flashMorse(morseStr, wpm){
+  if (!morseStr){ return; }
+  playing = true;
+  const useTorch = await torchInit();
+  if (!useTorch) { $("flashStage").style.display = "block"; $("flashStage").classList.add("off"); }
+  const events = playMorse(morseStr, wpm);
+  events.forEach(([at, on]) => later(() => { if (playing) setLight(!!on, useTorch); }, at));
+  const total = events.length ? events[events.length - 1][0] + 250 : 0;
+  later(() => { stopFlash(); }, total);
+}
+
+/* ---------- SEND ---------- */
+function refreshSend(){ $("sendMorse").textContent = textToMorse($("sendText").value) || "…"; }
+$("sendText").addEventListener("input", refreshSend);
+$("sendSpeed").addEventListener("input", () => { $("sendSpeedVal").textContent = $("sendSpeed").value + " WPM"; });
+$("sendBtn").addEventListener("click", () => flashMorse(textToMorse($("sendText").value), parseInt($("sendSpeed").value, 10)));
+refreshSend();
+
+/* ---------- TAP KEY ---------- */
+let tapSymbols = "", tapLetters = "", tapWordGap = false;
+let pressStart = 0, letterTimer = null, wordTimer = null;
+let audioCtx = null, soundOn = true;
+function beep(on){
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    if (on){
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = 620; o.type = "sine";
+      g.gain.value = 0.12;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); beep.osc = o;
+    } else if (beep.osc){ beep.osc.stop(); beep.osc = null; }
+  } catch(e){}
+}
+function renderTap(){
+  $("tapMorse").textContent = (tapLetters + tapSymbols).trim() || "…";
+  $("tapText").textContent = morseToText(tapLetters) + (tapSymbols ? (REV[tapSymbols] || "·") : "");
+}
+function commitLetter(){
+  if (!tapSymbols) return;
+  tapLetters += tapSymbols + " ";
+  tapSymbols = "";
+  renderTap();
+  wordTimer = setTimeout(() => { if (!tapSymbols && !tapLetters.endsWith("/ ")){ tapLetters += "/ "; renderTap(); } }, 900);
+}
+const key = $("tapKey");
+function pressDown(e){
+  e.preventDefault();
+  if (letterTimer){ clearTimeout(letterTimer); letterTimer = null; }
+  if (wordTimer){ clearTimeout(wordTimer); wordTimer = null; }
+  pressStart = Date.now();
+  key.classList.add("held"); lamp(true); beep(true);
+}
+function pressUp(e){
+  e.preventDefault();
+  if (!pressStart) return;
+  const dur = Date.now() - pressStart; pressStart = 0;
+  key.classList.remove("held"); lamp(false); beep(false);
+  tapSymbols += dur < 220 ? "." : "-";
+  renderTap();
+  letterTimer = setTimeout(commitLetter, 600);
+}
+key.addEventListener("pointerdown", pressDown);
+key.addEventListener("pointerup", pressUp);
+key.addEventListener("pointerleave", e => { if (pressStart) pressUp(e); });
+key.addEventListener("contextmenu", e => e.preventDefault());
+$("tapSoundBtn").addEventListener("click", () => { soundOn = !soundOn; $("tapSoundBtn").textContent = soundOn ? "🔊 Sound: on" : "🔇 Sound: off"; if (!soundOn) beep(false); });
+$("tapClearBtn").addEventListener("click", () => { tapSymbols = ""; tapLetters = ""; renderTap(); });
+$("tapFlashBtn").addEventListener("click", () => {
+  commitLetter();
+  const m = (tapLetters || "").replace(/\/ /g, " / ").trim();
+  flashMorse(m || textToMorse(morseToText(tapLetters)), 12);
+});
+renderTap();
+
+/* ---------- RECEIVE (beta) ---------- */
+let rxStream = null, rxRAF = null, rxState = null;
+function rxReset(){
+  rxState = { on:false, onSince:0, offSince:performance.now(), cur:"", out:"", unit:0, thresh:0.45, log:"" };
+}
+function rxCommitLetter(){
+  const s = rxState; if (!s.cur) return;
+  s.out += (REV[s.cur] || "·"); s.cur = "";
+  $("rxText").textContent = s.out;
+}
+function rxLog(msg){
+  const s = rxState; s.log = (s.log + msg).slice(-600);
+  $("rxLog").textContent = s.log;
+}
+async function startReceive(){
+  try {
+    rxStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+  } catch(e){
+    alert("Camera access is needed for Receive mode. Allow it and try again.");
+    return;
+  }
+  const video = $("rxVideo");
+  video.srcObject = rxStream;
+  await video.play().catch(()=>{});
+  $("rxStage").classList.remove("hidden");
+  $("rxStartBtn").classList.add("hidden");
+  $("rxStopBtn").classList.remove("hidden");
+  rxReset();
+  const canvas = document.createElement("canvas");
+  canvas.width = 48; canvas.height = 48;
+  const ctx = canvas.getContext("2d", {willReadFrequently:true});
+  let ema = null;
+  const frame = () => {
+    if (!rxStream) return;
+    try {
+      ctx.drawImage(video, 0, 0, 48, 48);
+      const d = ctx.getImageData(0, 0, 48, 48).data;
+      let sum = 0;
+      for (let i = 0; i < d.length; i += 4) sum += (d[i] + d[i+1] + d[i+2]) / 3;
+      const b = sum / (d.length / 4) / 255; // 0..1
+      ema = ema === null ? b : ema * 0.92 + b * 0.08;
+      const s = rxState, now = performance.now();
+      const isOn = b > Math.max(0.30, ema + 0.12);
+      $("rxMeter").style.width = Math.round(b * 100) + "%";
+      if (isOn && !s.on){
+        s.on = true; s.onSince = now;
+        const gap = now - s.offSince;
+        if (s.unit && gap > s.unit * 5){ rxCommitLetter(); if (gap > s.unit * 9 && s.out && !s.out.endsWith(" ")) { s.out += " "; $("rxText").textContent = s.out; } }
+        else if (s.unit && gap > s.unit * 2.2){ rxCommitLetter(); }
+        rxLog("▲ ");
+      } else if (!isOn && s.on){
+        s.on = false; s.offSince = now;
+        const dur = now - s.onSince;
+        if (!s.unit) s.unit = Math.max(60, Math.min(400, dur));
+        const sym = dur < s.unit * 2 ? "." : "-";
+        if (sym === "." && dur < s.unit * 1.4) s.unit = s.unit * 0.85 + dur * 0.15;
+        s.cur += sym; rxLog(sym);
+        $("rxText").textContent = s.out + (REV[s.cur] || "");
+      }
+    } catch(e){}
+    rxRAF = requestAnimationFrame(frame);
+  };
+  frame();
+}
+function stopReceive(){
+  if (rxRAF) cancelAnimationFrame(rxRAF); rxRAF = null;
+  if (rxStream){ rxStream.getTracks().forEach(t => t.stop()); rxStream = null; }
+  const st = $("rxStage"); if (st) st.classList.add("hidden");
+  const sb = $("rxStartBtn"), pb = $("rxStopBtn");
+  if (sb) sb.classList.remove("hidden"); if (pb) pb.classList.add("hidden");
+}
+$("rxStartBtn").addEventListener("click", startReceive);
+$("rxStopBtn").addEventListener("click", stopReceive);
+$("rxClearBtn").addEventListener("click", () => { rxReset(); $("rxText").textContent = ""; $("rxLog").textContent = ""; });
+
+/* ---------- cheat sheet ---------- */
+$("chart").innerHTML = Object.keys(MORSE).filter(k => /[A-Z0-9]/.test(k)).map(k => "<div><b>" + k + "</b><span>" + MORSE[k] + "</span></div>").join("");
+</script>
+</body>
+</html>
