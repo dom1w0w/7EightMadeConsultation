@@ -26,6 +26,17 @@
   <link rel="preload" href="fonts/anton-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="intro.css">
+  <style>
+    .danceband { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; max-width: 1120px; margin: 56px auto 0; padding: 46px 24px 42px; border: 1px solid var(--line); border-radius: 20px; background: radial-gradient(120% 160% at 50% 0%, rgba(238,122,60,.20), rgba(238,122,60,.04) 55%, transparent); text-decoration: none; transition: border-color .25s, transform .25s; }
+    .danceband:hover, .danceband:focus-visible { border-color: var(--ember); transform: translateY(-2px); }
+    .danceband__kick { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--ember); font-weight: 600; }
+    .danceband__title { font-family: var(--display); font-size: clamp(38px, 6vw, 64px); line-height: 1; color: var(--ink); text-transform: uppercase; }
+    .danceband__title em { font-family: var(--serif); font-style: italic; text-transform: none; font-weight: 400; }
+    .danceband__sub { color: var(--muted); font-size: 15px; max-width: 46ch; }
+    .danceband__cta { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; background: var(--ember); color: #1D0E05; font-weight: 700; font-size: 15px; padding: 12px 26px; border-radius: 999px; transition: gap .2s; }
+    .danceband:hover .danceband__cta { gap: 14px; }
+    .danceband-wrap { padding: 0 24px; }
+  </style>
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +67,7 @@
     </div>
   </header>
   <!-- GRANDFATHER PARADOX LAUNCH BANNER: links to the Grandfather Paradox page, which opens with the Short as an intro video. -->
-  <div id="grandfather-paradox-banner" style="margin-top:calc(var(--navh) + 1px);background:#4338ca;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:12px 16px;letter-spacing:.3px"><a href="https://linktr.ee/lina.sunmee" style="color:#fff;text-decoration:underline">THE GRANDFATHER PARADOX IS LIVE — Go back. Stop him. Watch yourself disappear. Watch the short →</a></div>
+  <div id="grandfather-paradox-banner" style="margin-top:calc(var(--navh) + 1px);background:#4338ca;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:12px 16px;letter-spacing:.3px"><a href="../grandfather-paradox/" style="color:#fff;text-decoration:underline">THE GRANDFATHER PARADOX IS LIVE — Go back. Stop him. Watch yourself disappear. Watch the short →</a></div>
   <!-- Small scroll readout -->
   <div class="readout" aria-hidden="true">
     <span class="readout__row"><span class="readout__k">Falls</span><b id="rFalls">0</b><span class="readout__of">/7</span></span>
@@ -96,6 +107,16 @@
         </div>
       </div>
     </section>
+
+    <!-- Dance videos banner: the collaboration, off to the full set. -->
+    <div class="danceband-wrap">
+      <a class="danceband" href="https://linktr.ee/lina.sunmee" aria-label="Watch the dance videos">
+        <span class="danceband__kick">In collaboration</span>
+        <span class="danceband__title">Dance <em>videos</em></span>
+        <span class="danceband__sub">The dances behind the Studio's moving pictures, all in one place.</span>
+        <span class="danceband__cta">Watch them all <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
 
     <!-- 2 · Featured works: the diamond -->
     <section class="pinsec works" id="works" data-pin="works" aria-labelledby="worksH">
