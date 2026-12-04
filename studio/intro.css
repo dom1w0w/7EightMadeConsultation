@@ -104,26 +104,19 @@ body.intro-active { overflow: hidden; }
   }
 }
 
-/* Tap-to-play state — the intro waits on its poster; no autoplay, sound on tap */
-.intro__play {
-  position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%;
-  margin-inline: auto; width: max-content; max-width: calc(100vw - 48px);
-  z-index: 3; display: none; align-items: center; gap: 12px;
-  font: 700 14px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
-  color: #1D0E05; background: var(--ember); border: 0; border-radius: 999px;
-  padding: 17px 30px; min-height: 52px; cursor: pointer; opacity: 0;
-  box-shadow: 0 18px 50px rgba(0,0,0,.5);
-  transition: transform .2s, box-shadow .2s;
+/* Sound button — visible while the intro plays muted; first touch unmutes */
+.intro__sound {
+  position: absolute; bottom: 28px; left: 28px; z-index: 3;
+  font: 700 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink); padding: 10px 18px; min-height: 44px; border-radius: 999px;
+  border: 1px solid var(--line2); background: rgba(23,21,19,.7);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  cursor: pointer; opacity: 0; pointer-events: none;
+  transition: color .2s, border-color .2s, background .2s, opacity .3s;
 }
-.intro__play:hover { transform: scale(1.04); box-shadow: 0 22px 60px rgba(0,0,0,.6); }
-.intro__play:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-.intro__play-tri {
-  width: 0; height: 0; flex: none;
-  border-left: 15px solid #1D0E05;
-  border-top: 9px solid transparent; border-bottom: 9px solid transparent;
-}
-#intro.is-waiting .intro__video { opacity: 1; }
-#intro.is-waiting .intro__stage { visibility: hidden; }
-#intro.is-waiting .intro__play { display: inline-flex; animation: studioIntroFadeIn .32s ease .2s forwards; }
-#intro.is-waiting .intro__skip { animation: studioIntroFadeIn .32s ease .35s forwards; }
-#intro.is-wiping .intro__play { animation: studioIntroContentOut .28s ease forwards; }
+.intro__sound:hover { border-color: rgba(242,236,226,.5); background: var(--bg3); }
+.intro__sound:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+#intro.has-video .intro__sound { opacity: 1; pointer-events: auto; }
+#intro.sound-on .intro__sound { opacity: 0; pointer-events: none; }
+#intro.is-wiping .intro__sound { animation: studioIntroContentOut .28s ease forwards; }
+@media (max-width: 760px) { .intro__sound { bottom: 20px; left: 16px; } }
