@@ -14,6 +14,13 @@
   <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../brand/fonts.css">
   <link rel="stylesheet" href="../studio/studio.css">
+<style>
+  .intro-video { margin: 26px auto 6px; max-width: 340px; text-align: center; }
+  .intro-video__frame { border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(0,0,0,.45); background: #000; }
+  .intro-video video { display: block; width: 100%; height: auto; }
+  .intro-video__row { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  .intro-video__skip { color: inherit; opacity: .75; }
+</style>
 </head>
 <body class="intro" style="--accent:#FFD23E;--on-accent:#1D1805">
   <a class="skip" href="#main">Skip to content</a>
@@ -45,6 +52,15 @@
           <a class="pill" href="story/" style="margin-left:10px">Read the story</a>
           <a class="pill" href="https://www.youtube.com/watch?v=iQOGv76qpPw" style="margin-left:10px">Watch the story</a>
         </div>
+        </div>
+        <div class="intro-video">
+          <div class="intro-video__frame">
+            <video src="vmessages-intro.mp4" poster="intro-poster.jpg" controls playsinline preload="metadata" aria-label="vMessages intro video"></video>
+          </div>
+          <div class="intro-video__row">
+            <a class="btn-open" href="app/">Open the app <span aria-hidden="true">→</span></a>
+            <a class="pill intro-video__skip" href="#whatH">Skip intro ↓</a>
+          </div>
         </div>
         <figure class="preview">
           <div class="preview__frame">
