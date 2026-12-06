@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cutline: local video tools an agent can drive, in progress | 7EightMade Studio</title>
+  <meta name="description" content="Cutline is a 7EightMade Studio project in progress: a local video editor for coding agents, built on FFmpeg, with an MCP server. Based on open-source kajisho5/ffmpeg-skill (MIT).">
+  <link rel="canonical" href="https://dom1w0w.github.io/7EightMadeConsultation/studio/software/cutline/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dom1w0w.github.io/7EightMadeConsultation/studio/software/cutline/">
+  <meta property="og:title" content="Cutline · 7EightMade Studio">
+  <meta property="og:description" content="Cutline is a 7EightMade Studio project in progress: a local video editor for coding agents, built on FFmpeg, with an MCP server. Based on open-source kajisho5/ffmpeg-skill (MIT).">
+  <meta property="og:image" content="https://dom1w0w.github.io/7EightMadeConsultation/studio/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0B0F">
+  <link rel="icon" href="../../../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../brand/fonts.css">
+  <link rel="stylesheet" href="../../studio.css">
+  <link rel="stylesheet" href="../software.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="snav">
+    <div class="snav__in">
+      <a class="snav__brand" href="../../"><b>7EightMade</b> Studio</a>
+      <nav class="snav__links" aria-label="Studio">
+        <a href="../../#works">Works</a>
+        <a href="../../#apps">Apps</a>
+        <a href="../../art/">Art</a>
+        <a href="../" aria-current="page">Software</a>
+        <a href="../../#about">About</a>
+        <span class="snav__sep" aria-hidden="true"></span>
+        <a class="snav__back" href="../../../">← 7EightMade</a>
+      </nav>
+      <a class="pill pill--fill snav__cta" href="../../../#contact">Book an audit</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Studio</a><span aria-hidden="true">/</span><a href="../">Software</a><span aria-hidden="true">/</span><span aria-current="page">Cutline</span></nav>
+    </div>
+    <section class="shead">
+      <div class="wrap">
+        <p class="eyebrow">7EightMade Software</p>
+        <h1>Cutline</h1>
+        <p class="proverb">Cut. Measure. Ship.</p>
+        <div class="statusrow"><span class="badge">Status: In progress</span><small>Not released. Nothing to download yet.</small></div>
+        <p class="lead">A local video editor for coding agents. 41 FFmpeg tools, an MCP server, and a probe, edit, check, verify workflow.</p>
+      </div>
+    </section>
+    <div class="wrap">
+    <section class="sec" aria-labelledby="whatH">
+      <h2 id="whatH">What it is</h2>
+      <p class="lead">Cutline is a video editor that an agent drives. It is built on local FFmpeg: cut, join, silence removal, captions, reframing, loudness and delivery checks, as typed tools the agent can call from the command line or over MCP.</p>
+      <p class="lead">It is agent-first and local. Per the upstream project, there is no cloud and no API keys, and your footage stays on your machine. Optional speech-to-text for captions needs a local speech engine installed separately.</p>
+    </section>
+    <section class="sec" aria-labelledby="howH">
+      <h2 id="howH">How it works <span class="caps" style="font-style:normal;font-family:var(--sans);color:var(--muted);margin-left:8px">In progress</span></h2>
+      <ol class="steps">
+        <li><b>Probe</b>The agent reads the facts of your footage first: length, size, frame rate, audio.</li>
+        <li><b>Edit</b>It calls typed FFmpeg tools to cut, join, caption, reframe and balance loudness, editing losslessly where it can.</li>
+        <li><b>Check and verify</b>Each step reports a structured result, and the finished file is measured against the target before it ships.</li>
+      </ol>
+      <p class="note">These steps describe what the upstream project does. 7EightMade's version is still being built and may differ.</p>
+    </section>
+    <div class="backrow">
+      <a class="pill pill--fill" href="../">← All software</a>
+      <a class="pill" href="../../">← Studio</a>
+    </div>
+    <p class="credit">Powered by / based on open-source <a href="https://github.com/kajisho5/ffmpeg-skill" rel="noopener">kajisho5/ffmpeg-skill</a> (MIT, © kajisho5). 7EightMade rebrand and agent pipeline integration in progress. Not affiliated. Not endorsed by the upstream author. The MIT license text is in the upstream repository.</p>
+    </div>
+  </main>
+  <footer class="sfoot">
+    <div class="sfoot__in">
+      <div class="sfoot__links"><a href="../../">← Studio</a><a href="../">Software</a><a href="../../../">← 7EightMade</a></div>
+      <span class="sfoot__proverb">Fall down seven. Stand up eight.</span>
+    </div>
+  </footer>
+</body>
+</html>

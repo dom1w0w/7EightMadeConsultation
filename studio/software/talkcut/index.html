@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Talkcut: transcript-driven video editor, in progress | 7EightMade Studio</title>
+  <meta name="description" content="Talkcut is a 7EightMade Studio project in progress: a transcript-driven video editor with silence removal and captions, via CLI, MCP and a browser timeline over FFmpeg. Based on open-source MakeMyClip/editor (MIT).">
+  <link rel="canonical" href="https://dom1w0w.github.io/7EightMadeConsultation/studio/software/talkcut/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dom1w0w.github.io/7EightMadeConsultation/studio/software/talkcut/">
+  <meta property="og:title" content="Talkcut · 7EightMade Studio">
+  <meta property="og:description" content="Talkcut is a 7EightMade Studio project in progress: a transcript-driven video editor with silence removal and captions, via CLI, MCP and a browser timeline over FFmpeg. Based on open-source MakeMyClip/editor (MIT).">
+  <meta property="og:image" content="https://dom1w0w.github.io/7EightMadeConsultation/studio/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0B0F">
+  <link rel="icon" href="../../../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../brand/fonts.css">
+  <link rel="stylesheet" href="../../studio.css">
+  <link rel="stylesheet" href="../software.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="snav">
+    <div class="snav__in">
+      <a class="snav__brand" href="../../"><b>7EightMade</b> Studio</a>
+      <nav class="snav__links" aria-label="Studio">
+        <a href="../../#works">Works</a>
+        <a href="../../#apps">Apps</a>
+        <a href="../../art/">Art</a>
+        <a href="../" aria-current="page">Software</a>
+        <a href="../../#about">About</a>
+        <span class="snav__sep" aria-hidden="true"></span>
+        <a class="snav__back" href="../../../">← 7EightMade</a>
+      </nav>
+      <a class="pill pill--fill snav__cta" href="../../../#contact">Book an audit</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Studio</a><span aria-hidden="true">/</span><a href="../">Software</a><span aria-hidden="true">/</span><span aria-current="page">Talkcut</span></nav>
+    </div>
+    <section class="shead">
+      <div class="wrap">
+        <p class="eyebrow">7EightMade Software</p>
+        <h1>Talkcut</h1>
+        <p class="proverb">Silence out. Captions on.</p>
+        <div class="statusrow"><span class="badge">Status: In progress</span><small>Not released. Nothing to download yet.</small></div>
+        <p class="lead">A transcript-driven video editor. Cut silence and retakes, edit by words, add captions, export to a pro editor. CLI, MCP and a browser timeline over FFmpeg.</p>
+      </div>
+    </section>
+    <div class="wrap">
+    <section class="sec" aria-labelledby="whatH">
+      <h2 id="whatH">What it is</h2>
+      <p class="lead">Talkcut turns a raw talking-head recording into a clean, captioned cut. You ask an agent, or use the command line or the browser timeline. It transcribes the recording, cuts the pauses and repeated takes, and burns in captions.</p>
+      <p class="lead">It runs over FFmpeg on your machine. Per the upstream project, transcription is local with whisper.cpp, which you install separately, and nothing needs an API key. Finished cuts can render to mp4 or export as a project for Final Cut Pro, DaVinci Resolve or Premiere Pro.</p>
+    </section>
+    <section class="sec" aria-labelledby="howH">
+      <h2 id="howH">How it works <span class="caps" style="font-style:normal;font-family:var(--sans);color:var(--muted);margin-left:8px">In progress</span></h2>
+      <ol class="steps">
+        <li><b>Transcribe</b>A word-level transcript is made locally, with a time for every word.</li>
+        <li><b>Cut</b>Remove silences, repeated takes, or any range of words. Every edit is one undoable step on a timeline.</li>
+        <li><b>Caption and export</b>Add captions timed to the words, then render an mp4 or export a project file.</li>
+      </ol>
+      <p class="note">These steps describe what the upstream project does. 7EightMade's version is still being built and may differ.</p>
+    </section>
+    <div class="backrow">
+      <a class="pill pill--fill" href="../">← All software</a>
+      <a class="pill" href="../../">← Studio</a>
+    </div>
+    <p class="credit">Powered by / based on open-source <a href="https://github.com/MakeMyClip/editor" rel="noopener">MakeMyClip/editor</a> (MIT, © MakeMyClip). 7EightMade rebrand and agent pipeline integration in progress. Not affiliated. Not endorsed by the upstream author. The MIT license text is in the upstream repository.</p>
+    </div>
+  </main>
+  <footer class="sfoot">
+    <div class="sfoot__in">
+      <div class="sfoot__links"><a href="../../">← Studio</a><a href="../">Software</a><a href="../../../">← 7EightMade</a></div>
+      <span class="sfoot__proverb">Fall down seven. Stand up eight.</span>
+    </div>
+  </footer>
+</body>
+</html>
