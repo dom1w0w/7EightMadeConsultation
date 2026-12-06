@@ -70,15 +70,17 @@ body { background: var(--bg); }
   .ghcard { padding: 22px; }
 }
 
-.credit { margin-top: 56px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); font-size: 14px; max-width: 78ch; }
-.credit a { color: var(--cobalt-text); text-underline-offset: 3px; }
-.credit a:hover { color: var(--ink); }
-.credit + .credit { margin-top: 12px; }
-.credits { list-style: none; display: grid; gap: 10px; margin-top: 6px; }
-.credits li { padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); font-size: 14px; }
-.credits li b { color: var(--ink); font-weight: 600; }
-.credits a, .ghlinks a { color: var(--cobalt-text); text-underline-offset: 3px; min-height: 44px; }
+/* GitHub section links stay visible; legal credits are styled below. */
+.ghlinks a { color: var(--cobalt-text); text-underline-offset: 3px; min-height: 44px; }
 .ghlinks { list-style: none; display: grid; gap: 2px; margin-top: 14px; font-size: 14px; color: var(--muted); }
 .ghlinks li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; min-height: 36px; }
 .ghlinks li span { color: var(--muted); }
-.pipe { margin-top: 18px; color: var(--muted); font-size: 14px; }
+
+/* Quiet legal line at the very bottom. #8A8794 on #0B0B0F = 5.59:1, WCAG AA at 12px. Solid color, no opacity. */
+.sfoot__legal { max-width: 1120px; margin: 0 auto; padding: 8px 24px 28px; font-size: 12px; font-weight: 400; line-height: 1.5; color: #8A8794; }
+.sfoot__legal p { margin: 0; }
+.sfoot__legal a { color: #8A8794; text-decoration: none; font-weight: 400; }
+.sfoot__legal a:hover, .sfoot__legal a:focus-visible { text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 860px) {
+  .sfoot__legal { padding-left: 18px; padding-right: 18px; }
+}
