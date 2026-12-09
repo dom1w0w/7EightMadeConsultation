@@ -1,0 +1,41 @@
+/* 7EightMade Studio · Cozy Eight pages. Builds on ../studio.css (dark studio look, Anton display,
+   warm ember accent). Fonts: ../../brand/fonts.css (Fraunces, Inter). Self-hosted, no external assets. */
+
+/* Breadcrumb */
+.crumbs { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; padding: 28px 0 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.crumbs a:hover { color: var(--ink); text-decoration: underline; }
+.crumbs span[aria-hidden] { opacity: .5; }
+
+/* Page head */
+.shead { position: relative; padding: 40px 0 28px; overflow: hidden; }
+.shead::before { content: ""; position: absolute; right: -12%; top: -40%; width: 62vw; height: 62vw; max-width: 780px; max-height: 780px; background: radial-gradient(closest-side, rgba(238,122,60,.18), transparent); pointer-events: none; }
+.shead .wrap { position: relative; }
+.shead h1 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(56px, 11vw, 124px); line-height: .9; letter-spacing: .01em; margin: 6px 0 14px; }
+.shead h1 em { font-family: var(--serif); font-style: italic; font-weight: 500; text-transform: none; letter-spacing: -.01em; color: var(--ember); }
+.proverb { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.25; color: var(--ink); margin-bottom: 14px; max-width: 28ch; }
+.shead .lead { font-size: clamp(16px, 1.6vw, 19px); max-width: 60ch; }
+.lead strong { color: var(--ink); font-weight: 600; }
+
+/* Sections */
+.sec { margin-top: 64px; }
+.sec h2 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin-bottom: 14px; }
+
+/* Status badge */
+.badge { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--ember); border: 1px solid rgba(238,122,60,.5); background: rgba(238,122,60,.1); border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ember); flex: none; }
+
+/* Book card */
+.bookcard { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: flex-start; justify-content: space-between; padding: 28px; border: 1px solid var(--line2); border-radius: 20px; background: radial-gradient(120% 160% at 0% 0%, rgba(238,122,60,.14), transparent 60%), var(--bg2); }
+.bookcard h2 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin-bottom: 10px; }
+.bookcard p { color: var(--muted); max-width: 54ch; }
+.bookcard .facts { max-width: 640px; }
+
+/* Back row */
+.backrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+
+@media (max-width: 860px) {
+  .shead { padding-top: 24px; }
+  .bookcard { padding: 22px; }
+  .badge { white-space: normal; }
+}
