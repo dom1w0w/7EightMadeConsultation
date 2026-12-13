@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Depth of Field Simulator — 7EightMade</title>
+<meta name="description" content="See blur before you shoot. Drag the sliders and watch the background melt or sharpen — focal length, aperture, distance and sensor size, explained in plain words. A free 7EightMade Studio tool.">
+<meta name="theme-color" content="#0E0D0C">
+<style>
+  :root{
+    --bg:#0E0D0C; --bg2:#171513; --bg3:#211D19;
+    --ink:#F2ECE2; --muted:#A69C90;
+    --line:rgba(242,236,226,.12); --line2:rgba(242,236,226,.24);
+    --ember:#EE7A3C; --accent:#A78BFA; --on-accent:#171029;
+    --focus:#4D7CF6;
+    --display:Impact,'Arial Narrow Bold','Franklin Gothic Medium',sans-serif;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --navh:64px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{min-height:100vh;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:999px;font-weight:700;text-decoration:none}
+  .skip:focus{top:12px}
+  .caps{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);border:1px solid var(--line2);background:transparent;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+  .pill:hover{border-color:rgba(242,236,226,.5);background:rgba(242,236,226,.06)}
+  .pill--fill{background:var(--ember);border-color:var(--ember);color:#1D0E05}
+  /* Studio nav (family pattern, self-contained copy) */
+  .snav{position:sticky;top:0;z-index:40;background:rgba(14,13,12,.86);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .snav__in{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:18px;min-height:var(--navh)}
+  .snav__brand{text-decoration:none;color:var(--ink);font-family:var(--serif);font-style:italic;font-weight:500;font-size:20px;white-space:nowrap;display:inline-flex;gap:6px;min-height:44px;align-items:center;border-radius:6px}
+  .snav__brand b{font-family:var(--display);font-style:normal;font-weight:400;letter-spacing:.06em;font-size:15px;color:var(--ember);text-transform:uppercase}
+  .snav__links{display:flex;align-items:center;gap:2px;margin-left:auto}
+  .snav__links a{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+  .snav__links a:hover{color:var(--ink)}
+  .snav__links .snav__back{color:var(--ink);opacity:.82}
+  .snav__sep{width:1px;height:20px;background:var(--line2);margin:0 6px}
+  @media (max-width:860px){
+    :root{--navh:104px}
+    .snav__in{flex-wrap:wrap;gap:4px 12px;padding:6px 16px 4px}
+    .snav__brand{font-size:18px}
+    .snav__cta{margin-left:auto;min-height:40px;padding:8px 14px;font-size:11px}
+    .snav__links{order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
+    .snav__links::-webkit-scrollbar{display:none}
+    .snav__links a{padding:8px 10px}
+    .snav__sep{display:none}
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  @media (max-width:640px){.wrap{padding:0 18px}}
+  .backlink{color:var(--muted);text-decoration:none;font-size:13px;font-weight:600}
+  .backlink:hover{color:var(--ink)}
+  /* Hero */
+  .hero{padding:44px 0 8px}
+  .hero h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(42px,8vw,84px);line-height:.95;letter-spacing:.01em}
+  .hero h1 em{font-family:var(--serif);font-style:italic;text-transform:none;font-weight:500;color:var(--accent)}
+  .oneliner{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.6vw,24px);color:var(--ink);margin-top:12px}
+  .hero p.sub{color:var(--muted);font-size:16px;max-width:58ch;margin-top:10px}
+  /* Simulator shell */
+  .sim{margin-top:30px;background:var(--bg2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .sim__tabs{display:flex;gap:6px;padding:12px 12px 0;flex-wrap:wrap}
+  .sim__tab{flex:1 1 100px;min-height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--bg3);color:var(--muted);font:700 13px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:10px 8px;transition:all .15s}
+  .sim__tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .stage{position:relative;margin:12px;border-radius:16px;overflow:hidden;background:#0a0f1a;aspect-ratio:3/2}
+  .stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .stage svg[hidden]{display:none!important}
+  .stage .layer-bg{will-change:filter,transform}
+  .stage .layer-subject{will-change:transform}
+  .focus-bracket{position:absolute;width:34%;height:62%;left:33%;top:24%;border:2px solid rgba(242,236,226,.0);border-radius:10px;pointer-events:none;transition:border-color .3s}
+  .focus-bracket::before,.focus-bracket::after{content:"";position:absolute;width:18px;height:18px;border-color:rgba(167,139,250,.9);border-style:solid}
+  .focus-bracket::before{left:-2px;top:-2px;border-width:3px 0 0 3px;border-radius:10px 0 0 0}
+  .focus-bracket::after{right:-2px;bottom:-2px;border-width:0 3px 3px 0;border-radius:0 0 10px 0}
+  .focus-tag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(10,10,10,.72);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);white-space:nowrap}
+  .verdict{margin:0 12px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg3);font-size:15px}
+  .verdict b{color:var(--accent)}
+  .readouts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px}
+  @media (min-width:760px){.readouts{grid-template-columns:repeat(4,1fr)}}
+  .readout{background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .readout .k{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .readout .v{font-size:19px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+  .readout .v small{font-size:12px;color:var(--muted);font-weight:600}
+  .readout .hint{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45}
+  /* Controls */
+  .controls{padding:6px 16px 18px;display:grid;gap:18px}
+  @media (min-width:760px){.controls{grid-template-columns:1fr 1fr}}
+  .ctl label{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .ctl label output{font-size:17px;color:var(--ink);letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+  .ctl .why{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+  input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:transparent;cursor:pointer;--p:50%}
+  input[type="range"]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(to right,var(--accent) var(--p),#3a352f var(--p))}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--ink);border:3px solid var(--accent);margin-top:-11px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+  input[type="range"]::-moz-range-track{height:8px;border-radius:99px;background:#3a352f}
+  input[type="range"]::-moz-range-progress{height:8px;border-radius:99px;background:var(--accent)}
+  input[type="range"]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ink);border:3px solid var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.5)}
+  .ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+  .sensors{display:flex;gap:6px;flex-wrap:wrap}
+  .sensors button{flex:1 1 30%;min-height:48px;padding:9px 6px;border-radius:12px;border:1px solid var(--line2);background:var(--bg3);color:var(--muted);font:700 12.5px/1.25 var(--sans);cursor:pointer;transition:all .15s}
+  .sensors button small{display:block;font-weight:600;font-size:10.5px;opacity:.75;margin-top:2px}
+  .sensors button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .frame-note{grid-column:1/-1;font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line2);padding-top:12px;line-height:1.55}
+  .frame-note b{color:var(--ink)}
+  /* Why it matters */
+  .isec{padding:44px 0 4px}
+  .isec h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,4.6vw,48px);line-height:1;margin-bottom:8px}
+  .isec .lead{color:var(--muted);font-size:16.5px;max-width:60ch}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:22px}
+  .wcard{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .wcard .kick{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .wcard h3{font-size:20px;line-height:1.25}
+  .wcard p{color:var(--muted);font-size:14.5px;line-height:1.6}
+  .wcard .settings{font-size:13.5px;color:var(--ink);background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.55}
+  .wcard .settings b{color:var(--accent)}
+  .wcard button{margin-top:auto;align-self:flex-start}
+  .howto{margin-top:20px;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px}
+  .howto h3{font-size:18px;margin-bottom:8px}
+  .howto p{color:var(--muted);font-size:14.5px;line-height:1.65;max-width:68ch}
+  .howto p + p{margin-top:8px}
+  .howto b{color:var(--ink)}
+  /* Footer */
+  .sfoot{margin-top:56px;border-top:1px solid var(--line);background:var(--bg2)}
+  .sfoot__in{max-width:1120px;margin:0 auto;padding:26px 24px 34px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  .sfoot__links{display:flex;gap:18px;flex-wrap:wrap}
+  .sfoot__links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:600}
+  .sfoot__links a:hover{color:var(--ink)}
+  .sfoot__proverb{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+  .fine{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="snav">
+    <div class="snav__in">
+      <a class="snav__brand" href="../studio/"><b>7EightMade</b> Studio</a>
+      <nav class="snav__links" aria-label="Studio">
+        <a href="../studio/#works">Works</a>
+        <a href="../studio/#apps">Apps</a>
+        <a href="../studio/art/">Art</a>
+        <a href="../studio/#about">About</a>
+        <span class="snav__sep" aria-hidden="true"></span>
+        <a class="snav__back" href="../">← 7EightMade</a>
+      </nav>
+      <a class="pill pill--fill snav__cta" href="../#contact">Book an audit</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="appH">
+        <a class="backlink" href="../studio/">← Studio</a>
+        <p class="eyebrow" style="margin-top:18px">Studio tool · See blur before you shoot</p>
+        <h1 id="appH">Depth of Field <em>Simulator</em></h1>
+        <p class="oneliner">Why do pro photos melt the background into cream while yours stays busy?</p>
+        <p class="sub">It is one setting deep. Drag the sliders below and watch the background blur change in real time. No camera needed, no jargon without a translation. Depth of field just means <b style="color:var(--ink)">how much of your shot stays sharp, front to back</b>.</p>
+      </section>
+
+      <section class="sim" aria-label="Depth of field simulator">
+        <div class="sim__tabs" role="tablist" aria-label="Scene">
+          <button class="sim__tab" role="tab" id="tab-portrait" aria-selected="true" data-scene="portrait">Portrait</button>
+          <button class="sim__tab" role="tab" id="tab-desk" aria-selected="false" data-scene="desk">Desk setup</button>
+          <button class="sim__tab" role="tab" id="tab-product" aria-selected="false" data-scene="product">Product shot</button>
+        </div>
+
+        <div class="stage" id="stage">
+          <!-- PORTRAIT background: park / street -->
+          <svg class="layer-bg" data-bg="portrait" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="skyP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2e0"/><stop offset=".7" stop-color="#cfe4f7"/><stop offset="1" stop-color="#e8f0e4"/></linearGradient></defs>
+            <rect width="800" height="600" fill="url(#skyP)"/>
+            <circle cx="660" cy="90" r="46" fill="#ffd968"/>
+            <rect x="30" y="150" width="110" height="230" rx="6" fill="#8d9bb5"/>
+            <rect x="160" y="110" width="90" height="270" rx="6" fill="#7488a8"/>
+            <rect x="560" y="130" width="120" height="250" rx="6" fill="#93a5c0"/>
+            <g fill="#5d84ad"><rect x="48" y="175" width="18" height="24"/><rect x="82" y="175" width="18" height="24"/><rect x="48" y="220" width="18" height="24"/><rect x="82" y="220" width="18" height="24"/><rect x="178" y="140" width="16" height="22"/><rect x="208" y="140" width="16" height="22"/><rect x="178" y="185" width="16" height="22"/><rect x="580" y="160" width="20" height="26"/><rect x="620" y="160" width="20" height="26"/><rect x="580" y="210" width="20" height="26"/></g>
+            <circle cx="330" cy="230" r="85" fill="#4e9b47"/><circle cx="420" cy="200" r="65" fill="#5fae57"/><circle cx="270" cy="270" r="55" fill="#43853e"/>
+            <rect x="368" y="270" width="16" height="120" fill="#7a5a3a"/>
+            <rect y="390" width="800" height="210" fill="#79b06a"/>
+            <path d="M330 600 L430 392 L500 392 L620 600 Z" fill="#d8cfc0"/>
+            <g fill="#3f7d39"><ellipse cx="90" cy="430" rx="55" ry="26"/><ellipse cx="720" cy="450" rx="65" ry="30"/><ellipse cx="640" cy="415" rx="40" ry="20"/></g>
+          </svg>
+          <!-- DESK background: room with shelves -->
+          <svg class="layer-bg" data-bg="desk" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" hidden>
+            <rect width="800" height="600" fill="#2e2a33"/>
+            <rect width="800" height="430" fill="#3a3542"/>
+            <rect x="40" y="60" width="200" height="240" rx="8" fill="#8fb6cf"/>
+            <rect x="40" y="60" width="200" height="240" rx="8" fill="none" stroke="#57505f" stroke-width="10"/>
+            <line x1="140" y1="60" x2="140" y2="300" stroke="#57505f" stroke-width="8"/>
+            <rect x="520" y="70" width="240" height="18" fill="#6b543a"/>
+            <rect x="520" y="170" width="240" height="18" fill="#6b543a"/>
+            <g><rect x="535" y="105" width="26" height="65" fill="#c4553b"/><rect x="565" y="98" width="22" height="72" fill="#3f7fae"/><rect x="591" y="110" width="30" height="60" fill="#d9a441"/><rect x="640" y="100" width="24" height="70" fill="#5fae57"/><rect x="690" y="112" width="34" height="58" fill="#8d6fc4"/></g>
+            <g><rect x="540" y="205" width="44" height="55" rx="4" fill="#4e4a57"/><rect x="600" y="212" width="60" height="48" rx="4" fill="#63594a"/><circle cx="705" cy="232" r="26" fill="#c9b458"/></g>
+            <rect x="60" y="330" width="150" height="100" rx="10" fill="#4a4453"/>
+            <circle cx="330" cy="150" r="34" fill="#f2c14e" opacity=".85"/>
+            <rect y="430" width="800" height="170" fill="#241f28"/>
+          </svg>
+          <!-- PRODUCT background: shop counter -->
+          <svg class="layer-bg" data-bg="product" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" hidden>
+            <rect width="800" height="600" fill="#33261d"/>
+            <rect width="800" height="380" fill="#473729"/>
+            <rect x="60" y="90" width="680" height="16" fill="#6b543a"/>
+            <rect x="60" y="220" width="680" height="16" fill="#6b543a"/>
+            <g fill="#7d8a99"><rect x="90" y="30" width="42" height="60" rx="8"/><rect x="150" y="42" width="36" height="48" rx="8"/><rect x="620" y="34" width="40" height="56" rx="8"/><rect x="676" y="44" width="34" height="46" rx="8"/></g>
+            <g fill="#99a3ad"><rect x="100" y="160" width="46" height="60" rx="8"/><rect x="640" y="158" width="44" height="62" rx="8"/><rect x="580" y="168" width="36" height="52" rx="8"/></g>
+            <g fill="#b08954"><rect x="230" y="48" width="90" height="42" rx="6"/><rect x="480" y="50" width="80" height="40" rx="6"/></g>
+            <rect x="300" y="130" width="200" height="52" rx="10" fill="#5d4a36"/>
+            <text x="400" y="166" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="30" fill="#e8d9b8">the shop</text>
+            <circle cx="140" cy="330" r="20" fill="#f2c14e" opacity=".8"/><circle cx="660" cy="330" r="20" fill="#f2c14e" opacity=".8"/>
+            <rect y="380" width="800" height="220" fill="#2a1e16"/>
+          </svg>
+
+          <!-- PORTRAIT subject: person bust -->
+          <svg class="layer-subject" data-subject="portrait" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <ellipse cx="400" cy="640" rx="240" ry="215" fill="#31456b"/>
+            <path d="M400 268 c-105 10 -168 84 -176 190 l352 0 c-8 -106 -71 -180 -176 -190z" fill="#31456b"/>
+            <rect x="368" y="238" width="64" height="72" rx="20" fill="#d9a37e"/>
+            <circle cx="400" cy="180" r="86" fill="#e8b58c"/>
+            <path d="M314 178 c-4 -78 40 -118 86 -118 c46 0 90 40 86 118 c-1 22 -8 40 -14 52 c-4 -44 -14 -84 -34 -104 c-26 12 -52 14 -76 4 c-20 20 -30 60 -34 104 c-6 -12 -13 -30 -14 -52z" fill="#3a2a20"/>
+            <circle cx="368" cy="182" r="8" fill="#26221f"/><circle cx="432" cy="182" r="8" fill="#26221f"/>
+            <path d="M382 224 q18 12 36 0" stroke="#a06a44" stroke-width="6" fill="none" stroke-linecap="round"/>
+          </svg>
+          <!-- DESK subject: desk with monitor -->
+          <svg class="layer-subject" data-subject="desk" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" hidden>
+            <rect x="90" y="392" width="620" height="26" rx="6" fill="#7a5a3a"/>
+            <rect x="120" y="418" width="22" height="120" fill="#5d4630"/><rect x="658" y="418" width="22" height="120" fill="#5d4630"/>
+            <rect x="255" y="168" width="290" height="185" rx="12" fill="#14161c"/>
+            <rect x="269" y="182" width="262" height="157" rx="6" fill="#274b63"/>
+            <g fill="#57c7e3" opacity=".85"><rect x="288" y="205" width="120" height="14" rx="4"/><rect x="288" y="232" width="180" height="10" rx="4" opacity=".6"/><rect x="288" y="252" width="150" height="10" rx="4" opacity=".6"/><rect x="288" y="282" width="70" height="26" rx="5" fill="#ee7a3c"/></g>
+            <rect x="385" y="353" width="30" height="28" fill="#23252c"/><rect x="340" y="381" width="120" height="11" rx="5" fill="#23252c"/>
+            <rect x="238" y="362" width="180" height="26" rx="8" fill="#1d1f26"/>
+            <rect x="586" y="330" width="52" height="62" rx="8" fill="#c4553b"/>
+            <path d="M638 344 q26 8 0 30" stroke="#c4553b" stroke-width="9" fill="none"/>
+            <rect x="150" y="330" width="46" height="62" rx="6" fill="#3f7fae"/>
+          </svg>
+          <!-- PRODUCT subject: jar on counter -->
+          <svg class="layer-subject" data-subject="product" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" hidden>
+            <rect x="130" y="420" width="540" height="30" rx="8" fill="#54382a"/>
+            <rect x="130" y="450" width="540" height="150" fill="#3d2a20"/>
+            <rect x="322" y="196" width="156" height="36" rx="10" fill="#2f2a26"/>
+            <path d="M330 232 h140 c14 0 22 10 22 24 v128 c0 26 -20 44 -46 44 h-92 c-26 0 -46 -18 -46 -44 v-128 c0 -14 8 -24 22 -24z" fill="#c9853b"/>
+            <rect x="330" y="300" width="140" height="86" rx="8" fill="#f2ece2"/>
+            <text x="400" y="338" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="24" fill="#5d4630">honey</text>
+            <text x="400" y="366" text-anchor="middle" font-family="Verdana,sans-serif" font-size="12" letter-spacing="2" fill="#8a7a68">RAW · LOCAL</text>
+            <ellipse cx="356" cy="262" rx="26" ry="12" fill="#e8a854" opacity=".8"/>
+          </svg>
+
+          <div class="focus-bracket" id="focusBracket" aria-hidden="true"></div>
+          <div class="focus-tag" id="focusTag">In focus: your subject</div>
+        </div>
+
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+
+        <div class="readouts" aria-label="Depth of field numbers">
+          <div class="readout"><div class="k">Sharp from</div><div class="v" id="roNear">–</div><div class="hint">The closest point that stays sharp.</div></div>
+          <div class="readout"><div class="k">Sharp until</div><div class="v" id="roFar">–</div><div class="hint">The farthest point that stays sharp.</div></div>
+          <div class="readout"><div class="k">Total depth of field</div><div class="v" id="roTotal">–</div><div class="hint">Your sharp zone, front to back.</div></div>
+          <div class="readout"><div class="k">Hyperfocal distance</div><div class="v" id="roHyper">–</div><div class="hint">Focus here and everything from half this distance on stays sharp.</div></div>
+        </div>
+
+        <div class="controls">
+          <div class="ctl">
+            <label for="focal">Lens (focal length) <output id="focalOut">85 mm</output></label>
+            <input type="range" id="focal" min="0" max="1000" value="620" step="1">
+            <div class="ticks"><span>17 mm wide</span><span>50 mm</span><span>200 mm zoomed</span></div>
+            <p class="why">Longer lens, tighter view, and the background melts faster. This is the portrait photographer's cheat code.</p>
+          </div>
+          <div class="ctl">
+            <label for="aperture">Aperture <output id="apertureOut">f/1.8</output></label>
+            <input type="range" id="aperture" min="0" max="9" value="2" step="1">
+            <div class="ticks"><span>f/1.2 wide open</span><span>f/5.6</span><span>f/16 stopped down</span></div>
+            <p class="why">The aperture is the hole the light comes through. Smaller f-number, bigger hole, blurrier background.</p>
+          </div>
+          <div class="ctl">
+            <label for="distance">Distance to subject <output id="distanceOut">1.5 m</output></label>
+            <input type="range" id="distance" min="0" max="1000" value="460" step="1">
+            <div class="ticks"><span>0.3 m close</span><span>2 m</span><span>10 m far</span></div>
+            <p class="why">Get closer and the sharp zone gets thinner. Step back and more of the scene stays sharp.</p>
+          </div>
+          <div class="ctl">
+            <label id="sensorLabel">Sensor size</label>
+            <div class="sensors" role="group" aria-labelledby="sensorLabel" id="sensors">
+              <button data-coc="0.029" data-crop="1" aria-pressed="true">Full Frame<small>the pro standard</small></button>
+              <button data-coc="0.019" data-crop="1.5" aria-pressed="false">APS-C<small>most mirrorless</small></button>
+              <button data-coc="0.015" data-crop="2" aria-pressed="false">Micro 4/3<small>compact systems</small></button>
+              <button data-coc="0.011" data-crop="2.7" aria-pressed="false">1-inch<small>premium compacts</small></button>
+              <button data-coc="0.005" data-crop="5.8" aria-pressed="false">Phone<small>tiny sensor</small></button>
+            </div>
+            <p class="why">Bigger sensors blur more at the same settings. This is why phones fake blur with software.</p>
+          </div>
+          <p class="frame-note" id="frameNote"></p>
+        </div>
+      </section>
+
+      <section class="isec" aria-labelledby="whyH">
+        <h2 id="whyH">Why it matters</h2>
+        <p class="lead">Three shots you probably take every week, and the settings that make each one look expensive. Tap a button and the simulator loads the recipe so you can see it happen.</p>
+        <div class="cards">
+          <article class="wcard">
+            <p class="kick">Shop pages</p>
+            <h3>Product photos for your shop page</h3>
+            <p>A listing photo where the product is tack sharp and the counter behind it melts away reads as "real business" in half a second. Get close, open the aperture up, and let the background go.</p>
+            <p class="settings">Try it: <b>85 mm · f/1.8 · 0.4 m away</b>, product scene</p>
+            <button class="pill" data-preset="product">Load this recipe</button>
+          </article>
+          <article class="wcard">
+            <p class="kick">Content</p>
+            <h3>Portrait blur for content</h3>
+            <p>The creamy background behind every good talking-head video is not a filter. It is a long lens, a wide aperture, and a little distance between your subject and whatever is behind them.</p>
+            <p class="settings">Try it: <b>85 mm · f/1.8 · 1.5 m away</b>, portrait scene</p>
+            <button class="pill" data-preset="portrait">Load this recipe</button>
+          </article>
+          <article class="wcard">
+            <p class="kick">Streaming &amp; calls</p>
+            <h3>Desk setups that look expensive</h3>
+            <p>Close the aperture down a touch and the whole desk stays sharp, keyboard to monitor, while the room behind you softens just enough to hide the laundry chair.</p>
+            <p class="settings">Try it: <b>35 mm · f/4 · 0.8 m away</b>, desk scene</p>
+            <button class="pill" data-preset="desk">Load this recipe</button>
+          </article>
+        </div>
+
+        <div class="howto">
+          <h3>How to read the numbers</h3>
+          <p><b>Sharp from / sharp until</b> is your sharp zone. Anything inside it renders crisp, anything outside it softens, and the farther outside, the softer it gets. <b>Total depth of field</b> is just the size of that zone.</p>
+          <p><b>Hyperfocal distance</b> is the landscape trick: focus exactly there and everything from half that distance to the horizon stays sharp. And if your phone has a Portrait mode, it is faking exactly this math with software, guessing which parts of the scene sit at which depth.</p>
+        </div>
+      </section>
+
+      <p style="margin-top:34px"><a class="backlink" href="../studio/">← Back to the Studio</a></p>
+      <p class="fine" style="margin-top:10px">A 7EightMade Studio tool. The blur is real optics math, simplified to one background plane per scene, so treat the numbers as a close guide, not a lab measurement.</p>
+    </div>
+  </main>
+
+  <footer class="sfoot">
+    <div class="sfoot__in">
+      <div class="sfoot__links"><a href="../studio/">← Studio</a><a href="../studio/#apps">All apps</a><a href="../studio/art/">Art</a><a href="../">7EightMade</a></div>
+      <span class="sfoot__proverb">Fall down seven. Stand up eight.</span>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  "use strict";
+  var STOPS = [1.2, 1.4, 1.8, 2, 2.8, 4, 5.6, 8, 11, 16];
+  var SCENES = {
+    portrait: { dist: 1.5, bgBehind: 6.0, focal: 85,  stopIdx: 2, tag: "In focus: your subject" },
+    desk:     { dist: 0.8, bgBehind: 2.5, focal: 35,  stopIdx: 5, tag: "In focus: the desk" },
+    product:  { dist: 0.4, bgBehind: 1.2, focal: 60,  stopIdx: 4, tag: "In focus: the product" }
+  };
+  var state = { scene: "portrait", focal: 85, stopIdx: 2, dist: 1.5, coc: 0.029, crop: 1, sensorName: "Full Frame" };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var focalEl = $("focal"), apEl = $("aperture"), distEl = $("distance");
+  var focalOut = $("focalOut"), apOut = $("apertureOut"), distOut = $("distanceOut");
+
+  // log mappings so the useful ranges get more thumb room
+  function sliderToFocal(v){ return 17 * Math.pow(200/17, v/1000); }
+  function focalToSlider(f){ return Math.round(1000 * Math.log(f/17) / Math.log(200/17)); }
+  function sliderToDist(v){ return 0.3 * Math.pow(10/0.3, v/1000); }
+  function distToSlider(d){ return Math.round(1000 * Math.log(d/0.3) / Math.log(10/0.3)); }
+
+  function fmtM(mm){
+    if (!isFinite(mm)) return "∞";
+    if (mm < 10) return mm.toFixed(1) + " mm";
+    var m = mm/1000;
+    if (m < 1) return Math.round(mm/10) + " cm";
+    return (m < 10 ? m.toFixed(2) : m.toFixed(1)) + " m";
+  }
+  function fmtImp(mm){
+    if (!isFinite(mm)) return "to the horizon";
+    var inches = mm/25.4;
+    if (inches < 12) return inches.toFixed(1) + " in";
+    var ft = Math.floor(inches/12), rest = Math.round(inches - ft*12);
+    if (rest === 12){ ft += 1; rest = 0; }
+    return ft + " ft " + rest + " in";
+  }
+  function both(mm){ return fmtM(mm) + "  ·  " + fmtImp(mm); }
+
+  function update(){
+    var f = state.focal, N = STOPS[state.stopIdx], c = state.coc;
+    var s = state.dist * 1000;                    // subject distance, mm
+    var x = SCENES[state.scene].bgBehind * 1000;  // background plane behind subject, mm
+
+    var H = (f*f)/(N*c) + f;                      // hyperfocal, mm
+    var Dn = s * (H - f) / (H + s - 2*f);         // near limit
+    var Df = (s < H) ? s * (H - f) / (H - s) : Infinity; // far limit
+    var b = (f*f/N) * x / ((s + x) * (s - f));    // background blur disk, mm on sensor
+    var blurPx = Math.min(16, 2.6 * Math.log2(1 + b/c));
+
+    // scene layers: background blurs; both layers zoom gently with focal length
+    var zoom = Math.pow(f/35, 0.18);
+    var bgZoom = Math.pow(f/35, 0.26);
+    var bgs = document.querySelectorAll(".layer-bg");
+    for (var i=0;i<bgs.length;i++){
+      var isActive = bgs[i].getAttribute("data-bg") === state.scene;
+      bgs[i].style.filter = isActive ? "blur(" + blurPx.toFixed(1) + "px)" : "";
+      bgs[i].style.transform = isActive ? "scale(" + (bgZoom*1.18).toFixed(3) + ")" : "";
+    }
+    var subs = document.querySelectorAll(".layer-subject");
+    for (var j=0;j<subs.length;j++){
+      var act = subs[j].getAttribute("data-subject") === state.scene;
+      subs[j].style.transform = act ? "scale(" + zoom.toFixed(3) + ")" : "";
+    }
+    $("stage").style.setProperty("--blur", blurPx.toFixed(1) + "px");
+
+    // readouts
+    $("roNear").innerHTML = fmtM(Dn) + " <small>(" + fmtImp(Dn) + ")</small>";
+    $("roFar").innerHTML = isFinite(Df) ? fmtM(Df) + " <small>(" + fmtImp(Df) + ")</small>" : "∞ <small>(to the horizon)</small>";
+    $("roTotal").innerHTML = !isFinite(Df) ? "∞ <small>(everything past " + fmtM(Dn) + ")</small>"
+      : (Df - Dn < 10 ? fmtM(Df - Dn) + " <small>(razor thin)</small>" : both(Df - Dn));
+    $("roHyper").innerHTML = both(H);
+
+    // verdict in plain words
+    var v;
+    if (blurPx < 1.5) v = "<b>Background stays readable.</b> Almost everything is sharp — great for landscapes and group shots, busy for portraits.";
+    else if (blurPx < 5) v = "<b>Background softens a little.</b> The subject separates from the scene without losing the story of where they are.";
+    else if (blurPx < 10) v = "<b>Background nicely blurred.</b> The subject pops and the scene turns into color and shapes. This is the content look.";
+    else v = "<b>Background melts away.</b> Full bokeh. Nothing behind the subject survives as detail — pure portrait-magazine territory.";
+    $("verdict").innerHTML = v;
+
+    // outputs + slider fill
+    focalOut.textContent = Math.round(f) + " mm";
+    apOut.textContent = "f/" + N;
+    distOut.textContent = (state.dist < 1 ? state.dist.toFixed(2) : state.dist.toFixed(1)) + " m (" + fmtImp(s) + ")";
+    focalEl.style.setProperty("--p", (focalEl.value/10) + "%");
+    apEl.style.setProperty("--p", (apEl.value/9*100) + "%");
+    distEl.style.setProperty("--p", (distEl.value/10) + "%");
+
+    // framing note (sensor crop)
+    var eq = Math.round(f * state.crop);
+    $("frameNote").innerHTML = "On <b>" + state.sensorName + "</b>, this " + Math.round(f) +
+      " mm lens frames like a <b>" + eq + " mm</b> lens on full frame — same lens, tighter crop on smaller sensors. " +
+      "Focus is set " + fmtM(s) + " away, and this scene's background sits " + fmtM(x) + " behind the subject.";
+  }
+
+  function setScene(name, applyDefaults){
+    state.scene = name;
+    var tabs = document.querySelectorAll(".sim__tab");
+    for (var i=0;i<tabs.length;i++) tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-scene") === name ? "true" : "false");
+    var bgs = document.querySelectorAll(".layer-bg"), subs = document.querySelectorAll(".layer-subject");
+    // NOTE: the hidden IDL property does not reflect to the attribute on SVG elements — toggle the attribute directly.
+    for (var k=0;k<bgs.length;k++){ if (bgs[k].getAttribute("data-bg") !== name) bgs[k].setAttribute("hidden",""); else bgs[k].removeAttribute("hidden"); }
+    for (var m=0;m<subs.length;m++){ if (subs[m].getAttribute("data-subject") !== name) subs[m].setAttribute("hidden",""); else subs[m].removeAttribute("hidden"); }
+    $("focusTag").textContent = SCENES[name].tag;
+    if (applyDefaults){
+      state.focal = SCENES[name].focal;
+      state.stopIdx = SCENES[name].stopIdx;
+      state.dist = SCENES[name].dist;
+      focalEl.value = focalToSlider(state.focal);
+      apEl.value = state.stopIdx;
+      distEl.value = distToSlider(state.dist);
+    }
+    update();
+  }
+
+  focalEl.addEventListener("input", function(){ state.focal = sliderToFocal(+focalEl.value); update(); });
+  apEl.addEventListener("input", function(){ state.stopIdx = +apEl.value; update(); });
+  distEl.addEventListener("input", function(){ state.dist = sliderToDist(+distEl.value); update(); });
+
+  var tabs = document.querySelectorAll(".sim__tab");
+  for (var i=0;i<tabs.length;i++){
+    tabs[i].addEventListener("click", function(){ setScene(this.getAttribute("data-scene"), true); });
+  }
+
+  var sensorBtns = document.querySelectorAll("#sensors button");
+  for (var s2=0;s2<sensorBtns.length;s2++){
+    sensorBtns[s2].addEventListener("click", function(){
+      for (var q=0;q<sensorBtns.length;q++) sensorBtns[q].setAttribute("aria-pressed","false");
+      this.setAttribute("aria-pressed","true");
+      state.coc = parseFloat(this.getAttribute("data-coc"));
+      state.crop = parseFloat(this.getAttribute("data-crop"));
+      state.sensorName = this.childNodes[0].textContent.trim();
+      update();
+    });
+  }
+
+  var PRESETS = {
+    product:  { scene:"product",  focal:85, stopIdx:2, dist:0.4 },
+    portrait: { scene:"portrait", focal:85, stopIdx:2, dist:1.5 },
+    desk:     { scene:"desk",     focal:35, stopIdx:5, dist:0.8 }
+  };
+  var presetBtns = document.querySelectorAll("[data-preset]");
+  for (var p=0;p<presetBtns.length;p++){
+    presetBtns[p].addEventListener("click", function(){
+      var pr = PRESETS[this.getAttribute("data-preset")];
+      setScene(pr.scene, false);
+      state.focal = pr.focal; state.stopIdx = pr.stopIdx; state.dist = pr.dist;
+      focalEl.value = focalToSlider(pr.focal);
+      apEl.value = pr.stopIdx;
+      distEl.value = distToSlider(pr.dist);
+      update();
+      document.querySelector(".sim").scrollIntoView({ behavior:"smooth", block:"start" });
+    });
+  }
+
+  setScene("portrait", true);
+})();
+</script>
+</body>
+</html>

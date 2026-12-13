@@ -126,9 +126,9 @@
       <div class="pin">
         <div class="works__grid">
           <div class="works__text">
-            <p class="eyebrow">Featured · 09</p>
-            <h2 class="sec" id="worksH">Nine works</h2>
-            <p class="lead">A heartbeat read by your phone camera, a register you can rehearse on, a one-minute breath, a map of the Philippines, a way to see inside any software, a wall of ink drawings, a time loop with no beginning, a trip back to a 1950s Philippine town to stop your own grandfather, and a flashlight that speaks in Morse. Pick one.</p>
+            <p class="eyebrow">Featured · 10</p>
+            <h2 class="sec" id="worksH">Ten works</h2>
+            <p class="lead">A heartbeat read by your phone camera, a register you can rehearse on, a one-minute breath, a map of the Philippines, a way to see inside any software, a wall of ink drawings, a time loop with no beginning, a trip back to a 1950s Philippine town to stop your own grandfather, a flashlight that speaks in Morse, and a camera lesson that shows you blur before you shoot. Pick one.</p>
             <ol class="works__list">
               <li><a href="../pulse/"><span>01</span> Pulse</a></li>
               <li><a href="../till/"><span>02</span> Till</a></li>
@@ -139,6 +139,7 @@
               <li><a href="../bootstrap-paradox/"><span>07</span> Bootstrap Paradox</a></li>
               <li><a href="../grandfather-paradox/"><span>08</span> Grandfather Paradox</a></li>
               <li><a href="../vmessages/"><span>09</span> vMessages</a></li>
+              <li><a href="../depth-of-field/"><span>10</span> Depth of Field Simulator</a></li>
             </ol>
           </div>
           <div class="diamond" id="diamond">
@@ -154,8 +155,11 @@
             <a class="tile" href="art/" style="--c:var(--art)" data-pos="bottom" tabindex="-1" aria-hidden="true">
               <span class="tile__in"><img src="art/drawing-03.webp" alt="" width="800" height="1000"><span class="tile__lab"><b>Art</b><small>Memento Mori</small></span></span>
             </a>
-            <a class="tile" href="../till/" style="--c:var(--till)" data-pos="center" tabindex="-1" aria-hidden="true">
+            <a class="tile" href="../till/" style="--c:var(--till)" data-pos="centerL" tabindex="-1" aria-hidden="true">
               <span class="tile__in"><img src="img/feat-till.webp" alt="" width="1280" height="800"><span class="tile__lab"><b>Till</b><small>Tap to pay, rehearsed</small></span></span>
+            </a>
+            <a class="tile" href="../depth-of-field/" style="--c:#A78BFA" data-pos="centerR" tabindex="-1" aria-hidden="true">
+              <span class="tile__in"><img src="img/feat-depth-of-field.webp" alt="" width="1280" height="800"><span class="tile__lab"><b>Depth of Field</b><small>See blur before you shoot</small></span></span>
             </a>
             <a class="tile" href="glassbox/" style="--c:var(--glassbox)" data-pos="sat2" tabindex="-1" aria-hidden="true">
               <span class="tile__in"><img src="img/feat-glassbox.webp" alt="" width="1280" height="800"><span class="tile__lab"><b>Glassbox</b><small>Every app has secrets</small></span></span>
@@ -207,7 +211,7 @@
     <!-- 5 · Full index -->
     <section class="index wrap" id="apps" aria-labelledby="appsH">
       <div class="index__head">
-        <p class="eyebrow">Index · 10 apps + art</p>
+        <p class="eyebrow">Index · 11 apps + art</p>
         <h2 class="sec" id="appsH">Everything in the Studio</h2>
         <p class="lead">Each app has a short page that says what it is, and the app itself one click further. No sign-up, no price.</p>
       </div>
@@ -313,6 +317,15 @@
               <div class="card__links"><a class="pill pill--fill" href="glassbox/">About</a></div>
             </div>
           </article>
+        <article id="depth-of-field-card" class="card" style="--c:#A78BFA">
+            <a class="card__img" href="../depth-of-field/" tabindex="-1" aria-hidden="true"><img src="img/feat-depth-of-field.webp" alt="" width="1280" height="800" loading="lazy"></a>
+            <div class="card__body">
+              <p class="card__kick">Studio tool · See blur before you shoot</p>
+              <h3 class="card__title"><a href="../depth-of-field/">Depth of Field Simulator</a></h3>
+              <p>Why do pro photos melt the background while yours stays busy? Drag the sliders — focal length, aperture, distance, sensor size — and watch the blur change in real time. The camera lesson you can play with.</p>
+              <div class="card__links"><a class="pill pill--fill" href="../depth-of-field/">Open the tool</a></div>
+            </div>
+          </article>
         <article id="art" class="card card--art">
             <a class="card__img" href="art/" tabindex="-1" aria-hidden="true"><img src="art/drawing-04.webp" alt="" loading="lazy"></a>
             <div class="card__body">
@@ -344,6 +357,7 @@
               <option>Atlas</option>
               <option>Till</option>
               <option>Pulse</option>
+              <option>Depth of Field Simulator</option>
               <option>Art</option>
               <option>Something of my own</option>
             </select>
