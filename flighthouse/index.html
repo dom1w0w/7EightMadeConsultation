@@ -89,6 +89,9 @@
   .brk--ember:hover{background:var(--ember);color:#22100A}
   .brk--light{color:var(--on-dark)}
   .brk--light:hover{background:var(--on-dark);color:var(--dark)}
+  .brk--class{padding:9px 18px}
+  .brk__stack{display:inline-flex;flex-direction:column;align-items:center;gap:2px;line-height:1.3;white-space:normal;text-align:center}
+  .brk__sub{font-size:9px;letter-spacing:.14em;font-weight:600;opacity:.72}
   /* ---------- HERO ---------- */
   .hero{min-height:calc(100svh - 104px);display:flex;flex-direction:column;background:#E9E2D2}
   .hero__media{position:absolute;inset:0;overflow:hidden}
@@ -291,7 +294,7 @@
         <span class="snav__sep" aria-hidden="true"></span>
         <a href="../">← 7EightMade</a>
       </nav>
-      <a class="brk brk--ember" href="../#contact"><i aria-hidden="true"></i>Book an audit</a>
+      <a class="brk brk--ember brk--class" href="mailto:lina@flight.house?cc=nuguiddom@gmail.com&amp;subject=Book%20a%20class"><i aria-hidden="true"></i><span class="brk__stack"><span>Book a class</span><span class="brk__sub">With Lina</span><span class="brk__sub">LA and in Roselle</span></span></a>
     </div>
   </header>
 
