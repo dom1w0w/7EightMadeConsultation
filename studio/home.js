@@ -61,13 +61,14 @@
     top:    { lx: 0,     ly: -.87, ex: -1.6, ey: -1.4, er: -70, dx: -.25, dy: -1.0, sp: 1.0 },
     left:   { lx: -1.30, ly: 0,    ex: -2.2, ey: .8,   er: 50,  dx: -1.0, dy: -.35, sp: 1.25 },
     right:  { lx: 1.30,  ly: 0,    ex: 2.0,  ey: -1.1, er: -40, dx: 1.0,  dy: -.6,  sp: .85 },
-    bottom: { lx: 0,     ly: .87,  ex: 1.3,  ey: 1.9,  er: 80,  dx: .3,   dy: .9,   sp: 1.12 },
     centerL: { lx: -.435, ly: 0,   ex: 0,    ey: -2.4, er: 0,   dx: .8,   dy: -1.2, sp: 1.1 },
     centerR: { lx: .435,  ly: 0,   ex: .4,   ey: -2.2, er: 30,  dx: .5,   dy: -1.1, sp: .95 },
-    sat:    { lx: .87,   ly: .87,  ex: 1.8,  ey: 2.2,  er: 55,  dx: .8,   dy: 1.0,  sp: 1.05 },
-    sat2:   { lx: -.87,  ly: .87,  ex: -1.8, ey: 2.2,  er: -55, dx: -.8,  dy: 1.0,  sp: 1.05 },
     sat3:   { lx: .87,   ly: -.87, ex: 1.8,  ey: -2.2, er: -55, dx: .8,   dy: -1.0, sp: 1.05 },
-    sat4:   { lx: -.87,  ly: -.87, ex: -1.8, ey: -2.2, er: 55,  dx: -.8,  dy: -1.0, sp: 1.05 }
+    sat4:   { lx: -.87,  ly: -.87, ex: -1.8, ey: -2.2, er: 55,  dx: -.8,  dy: -1.0, sp: 1.05 },
+    sat5:   { lx: -1.30, ly: .87,  ex: -2.4, ey: 2.2,  er: -55, dx: -.9,  dy: 1.0,  sp: 1.05 },
+    bottomL: { lx: -.435, ly: .87, ex: -.6,  ey: 2.0,  er: 60,  dx: -.2,  dy: .95, sp: 1.08 },
+    bottomR: { lx: .435,  ly: .87, ex: 1.6,  ey: 2.0,  er: 70,  dx: .45,  dy: .95, sp: 1.15 },
+    sat6:   { lx: 1.30,  ly: .87,  ex: 2.4,  ey: 2.2,  er: 55,  dx: .9,   dy: 1.0,  sp: 1.05 }
   };
   function works(p) {
     var a = easeIO(seg(p, .02, .38));   // lock in
