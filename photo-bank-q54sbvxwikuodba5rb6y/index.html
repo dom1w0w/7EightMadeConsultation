@@ -23,6 +23,8 @@
   .tile.burned{outline:2px solid #d33;background:#241416}
   .tile.burned .status{background:#d33;color:#fff;font-weight:700}
   .tile.burned img{filter:saturate(.55)}
+  .tile video{width:100%;height:320px;object-fit:contain;display:block;background:#000}
+  .tile .open{display:inline-block;margin-top:6px;margin-left:4px;font-size:10.5px;color:#9a9aa2}
   .err{color:#f88;padding:20px}
   footer{max-width:1200px;margin:0 auto;padding:0 20px 30px;color:#777;font-size:12px}
 </style>
@@ -39,7 +41,8 @@ var SECTIONS = [
   {key: "ready",  title: "Ready Composites — unposted"},
   {key: "raw",    title: "Raw Stills Bank — unposted"},
   {key: "insets", title: "Dom's Insets"},
-  {key: "burned", title: "Burned — Do Not Post"}
+  {key: "burned", title: "Burned — Do Not Post"},
+  {key: "clips",  title: "Video Clips"}
 ];
 function esc(s){return String(s).replace(/[&<>"']/g, function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 fetch("bank.json", {cache: "no-store"})
@@ -59,12 +62,18 @@ fetch("bank.json", {cache: "no-store"})
       items.forEach(function(e){
         var fig = document.createElement("figure");
         fig.className = "tile" + (sec.key === "burned" ? " burned" : "");
+        var isVideo = /\.mp4$/i.test(e.file || "");
+        var media = isVideo
+          ? '<video src="' + esc(e.file) + '" controls preload="metadata" playsinline></video>'
+          : '<a href="' + esc(e.file) + '" target="_blank" rel="noopener">' +
+            '<img src="' + esc(e.file) + '" alt="' + esc(e.label) + '" loading="lazy"></a>';
         fig.innerHTML =
-          '<a href="' + esc(e.file) + '" target="_blank" rel="noopener">' +
-          '<img src="' + esc(e.file) + '" alt="' + esc(e.label) + '" loading="lazy"></a>' +
+          media +
           '<figcaption><span class="lbl">' + esc(e.label) + "</span>" +
           '<span class="status">' + esc(e.status) + "</span>" +
-          '<span class="by">by ' + esc(e.contributor) + "</span></figcaption>";
+          '<span class="by">by ' + esc(e.contributor) + "</span>" +
+          (isVideo ? '<a class="open" href="' + esc(e.file) + '" target="_blank" rel="noopener">open file</a>' : "") +
+          "</figcaption>";
         grid.appendChild(fig);
       });
       s.appendChild(grid);
