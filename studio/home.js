@@ -59,6 +59,7 @@
   // tile entry offsets (in tile sizes) and drift directions/speeds
   var TILE = {
     top:    { lx: 0,     ly: -.87, ex: -1.6, ey: -1.4, er: -70, dx: -.25, dy: -1.0, sp: 1.0 },
+    bottom: { lx: 0,     ly: .87,  ex: 0,    ey: 2.4,  er: 0,   dx: 0,    dy: 1.0,  sp: 1.0 },
     left:   { lx: -1.30, ly: 0,    ex: -2.2, ey: .8,   er: 50,  dx: -1.0, dy: -.35, sp: 1.25 },
     right:  { lx: 1.30,  ly: 0,    ex: 2.0,  ey: -1.1, er: -40, dx: 1.0,  dy: -.6,  sp: .85 },
     centerL: { lx: -.435, ly: 0,   ex: 0,    ey: -2.4, er: 0,   dx: .8,   dy: -1.2, sp: 1.1 },
