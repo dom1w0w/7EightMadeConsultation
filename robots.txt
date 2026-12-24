@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dom1w0w.github.io/7EightMadeConsultation/sitemap.xml
