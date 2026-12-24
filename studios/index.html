@@ -156,6 +156,39 @@
     .footer__links a { color: var(--muted); text-decoration: none; }
     .footer__links a:hover { color: var(--ink); }
 
+
+    /* Lina links — our link tree, same content and destinations as /lina/ */
+    .lt { --lt-bg:#17130f; --lt-bg2:#221b14; --lt-card:#f6efe4; --lt-ink:#f6efe4; --lt-card-ink:#221a12; --lt-muted:#b8a88f; --lt-accent:#e8b04b; --lt-accent2:#d96f4e; }
+    .lt__panel {
+      max-width: 480px; margin: 0 auto; padding: 40px 22px 28px; border-radius: var(--radius-lg);
+      color: var(--lt-ink); font-family: ui-rounded, 'Segoe UI', system-ui, sans-serif;
+      background:
+        radial-gradient(120% 60% at 50% -10%, rgba(232,176,75,.22), transparent 60%),
+        radial-gradient(90% 50% at 85% 30%, rgba(217,111,78,.14), transparent 60%),
+        var(--lt-bg);
+      border: 1px solid var(--line);
+    }
+    .lt__avatar-wrap { display: flex; justify-content: center; }
+    .lt__avatar { width: 108px; height: 108px; border-radius: 50%; object-fit: cover; border: 3px solid var(--lt-accent); box-shadow: 0 0 0 6px rgba(232,176,75,.15), 0 18px 40px rgba(0,0,0,.5); }
+    .lt__name { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; font-size: 34px; text-align: center; margin: 18px 0 0; letter-spacing: .01em; }
+    .lt__tag { text-align: center; color: var(--lt-muted); font-size: 14.5px; margin: 10px 0 0; line-height: 1.55; }
+    .lt__socials { display: flex; justify-content: center; gap: 10px; margin: 22px 0 6px; }
+    .lt__socials a { color: var(--lt-ink); text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: .05em; border: 1px solid rgba(246,239,228,.28); border-radius: 999px; padding: 9px 16px; transition: all .2s; }
+    .lt__socials a:hover { border-color: var(--lt-accent); color: var(--lt-accent); transform: translateY(-1px); }
+    .lt__kick { text-align: center; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--lt-muted); margin: 30px 0 14px; }
+    .lt__deal { display: flex; align-items: center; gap: 14px; text-decoration: none; background: var(--lt-card); color: var(--lt-card-ink); border-radius: 18px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 10px 26px rgba(0,0,0,.35); transition: transform .18s, box-shadow .18s; }
+    a.lt__deal:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 16px 34px rgba(0,0,0,.45); }
+    .lt__brand { flex: 1; min-width: 0; }
+    .lt__dealname { display: block; font-weight: 800; font-size: 16.5px; letter-spacing: .01em; }
+    .lt__off { display: block; color: #7a6a52; font-size: 13px; margin-top: 2px; }
+    .lt__code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 700; font-size: 13.5px; background: var(--lt-bg2); color: var(--lt-accent); border: 1.5px dashed rgba(232,176,75,.65); padding: 8px 11px; border-radius: 10px; white-space: nowrap; }
+    .lt__go { color: var(--lt-accent2); font-size: 19px; font-weight: 800; }
+    .lt__note { text-align: center; color: var(--lt-muted); font-size: 12.5px; margin: 8px 0 0; }
+    .lt__book { display: block; text-align: center; text-decoration: none; margin-top: 22px; background: var(--cobalt); color: #fff; font-weight: 700; font-size: 16px; padding: 14px 18px; border-radius: 999px; }
+    .lt__book:hover { background: #3B71FF; }
+    .lt__book small { display: block; font-weight: 500; font-size: 12.5px; opacity: .9; margin-top: 2px; }
+    .lt__foot { margin: 28px 0 0; text-align: center; color: rgba(184,168,143,.75); font-size: 11.5px; }
+
     @media (max-width: 820px) {
       .services { grid-template-columns: 1fr 1fr; }
       .split { grid-template-columns: 1fr; gap: 8px; }
@@ -259,6 +292,62 @@
       <h2>Taught by Lina.</h2>
       <p class="section__intro">Choreography classes at 7EightMade Studios are led by our instructor Lina, teaching hip-hop and commercial styles. Schedules will be announced ahead of the 2027 opening — follow along on Google for opening dates, class schedules, and booking info.</p>
       <a class="btn btn--ghost" href="https://g.page/r/CQs3Q_WXn8T3ECE">Find us on Google</a>
+    </div>
+  </section>
+
+  <section class="section section--band lt" id="links">
+    <div class="container">
+      <p class="section__eyebrow">Links</p>
+      <h2>Lina's links.</h2>
+      <p class="section__intro">Book a class with Lina, or shop her codes.</p>
+      <div class="lt__panel">
+        <div class="lt__avatar-wrap"><img class="lt__avatar" src="../lina/avatar.jpg" alt="Lina Kim" width="108" height="108"></div>
+        <p class="lt__name">Lina Kim</p>
+        <p class="lt__tag">Dance, fashion, and the fit check.<br>New videos every week.</p>
+
+        <nav class="lt__socials" aria-label="Lina's socials">
+          <a href="https://www.tiktok.com/@lina.sunme">TikTok</a>
+          <a href="https://www.instagram.com/linasunme">Instagram</a>
+          <a href="https://linktr.ee/lina.sunme">Facebook</a>
+        </nav>
+
+        <a class="lt__book" href="mailto:lina@flight.house?cc=nuguiddom@gmail.com&amp;subject=Book%20a%20class">Book a class<small>With Lina · LA and in Roselle</small></a>
+
+        <p class="lt__kick">What I teach</p>
+        <div class="lt__deal">
+          <span class="lt__brand"><span class="lt__dealname">Choreography — hip-hop / commercial</span></span>
+        </div>
+
+        <p class="lt__kick">My codes · tap to shop</p>
+
+        <a class="lt__deal" href="https://linktr.ee/lina.sunme">
+          <span class="lt__brand"><span class="lt__dealname">The Supermade</span><span class="lt__off">15% off, on me</span></span>
+          <span class="lt__code">LINA15</span><span class="lt__go">→</span>
+        </a>
+        <a class="lt__deal" href="https://www.aelfriceden.com">
+          <span class="lt__brand"><span class="lt__dealname">Aelfric Eden</span><span class="lt__off">15% off streetwear staples</span></span>
+          <span class="lt__code">LINA15</span><span class="lt__go">→</span>
+        </a>
+        <a class="lt__deal" href="https://edikted.co.uk/">
+          <span class="lt__brand"><span class="lt__dealname">Edikted</span><span class="lt__off">10% off your next haul</span></span>
+          <span class="lt__code">LINASUNMEE10</span><span class="lt__go">→</span>
+        </a>
+        <a class="lt__deal" href="https://www.shopcider.com">
+          <span class="lt__brand"><span class="lt__dealname">Cider</span><span class="lt__off">Extra 15% off, stacked</span></span>
+          <span class="lt__code">LINASUNMEE15</span><span class="lt__go">→</span>
+        </a>
+        <a class="lt__deal" href="https://inprintwetrust.co/en-us">
+          <span class="lt__brand"><span class="lt__dealname">In Print We Trust</span><span class="lt__off">My discount, storewide</span></span>
+          <span class="lt__code">LINAK58416</span><span class="lt__go">→</span>
+        </a>
+        <a class="lt__deal" href="https://lewkin.com">
+          <span class="lt__brand"><span class="lt__dealname">Lewkin</span><span class="lt__off">K-fashion, with my code</span></span>
+          <span class="lt__code">LINASUNMEE</span><span class="lt__go">→</span>
+        </a>
+
+        <p class="lt__note">Codes apply at checkout on each brand's site.</p>
+        <p class="lt__foot">Links page by 7EightMade</p>
+      </div>
     </div>
   </section>
 
