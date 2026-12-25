@@ -19,7 +19,12 @@ html.motion [data-fx], html.motion .frag, html.motion .tile, html.motion .ln { w
 .hero__big { position: absolute; left: 50%; top: 47%; z-index: 1; transform: translate(-50%, -50%); font-family: var(--display); text-transform: uppercase; font-size: clamp(96px, 17.5vw, 340px); line-height: .84; white-space: nowrap; color: #DDCBB2; letter-spacing: .005em; text-align: center; }
 .hero__serif { position: absolute; left: 50%; top: 66%; z-index: 4; transform: translate(-50%, -50%); font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(40px, 7vw, 120px); line-height: 1; white-space: nowrap; color: var(--ink); text-shadow: 0 6px 40px rgba(14,13,12,.85), 0 0 2px rgba(14,13,12,.6); }
 .hero__serif::first-letter { color: inherit; }
-.hero__fig { position: absolute; left: 50%; bottom: 0; z-index: 3; height: 88%; width: auto; max-width: none; transform: translateX(-50%); filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }
+/* Figure + pre-baked shadow sprite (was: live drop-shadow() filter on the img,
+   re-filtered every scroll frame). The wrapper carries the old .hero__fig box and
+   the data-fx transform; both layers inside move together by transform only. */
+.hero__fig { position: absolute; left: 50%; bottom: 0; z-index: 3; height: 88%; aspect-ratio: 1200 / 2000; max-width: none; transform: translateX(-50%); }
+.hero__fig-img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero__fig-shadow { position: absolute; left: -14.1667%; top: -8.5%; width: 128.3333%; height: 120.8%; display: block; pointer-events: none; }
 .frags { position: absolute; inset: 0; pointer-events: none; }
 .frags--back { z-index: 2; }
 .frags--front { z-index: 5; }
@@ -75,7 +80,11 @@ html.motion .scrub__text .ln { opacity: .18; }
 .finale__glow { position: absolute; left: 50%; bottom: -38vh; width: 150vmax; height: 150vmax; max-width: 2200px; max-height: 2200px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(238,122,60,.75) 0%, rgba(214,96,40,.45) 22%, rgba(154,67,23,.22) 45%, rgba(14,13,12,0) 72%); pointer-events: none; }
 .finale__big { position: absolute; left: 50%; top: 44%; z-index: 1; transform: translate(-50%, -50%); font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(96px, 18.5vw, 360px); line-height: .84; white-space: nowrap; color: var(--ink); text-align: center; }
 /* figure-finale.webp fills only ~76% of its canvas height (open arms), so scale it 1.3x to read at hero scale */
-.finale__fig { --fin-scale: 1.3; position: absolute; left: 50%; bottom: 0; z-index: 2; height: calc(80% * var(--fin-scale)); width: auto; max-width: none; transform: translateX(-50%); filter: drop-shadow(0 0 40px rgba(238,122,60,.35)); }
+/* Same baked-shadow treatment as the hero figure: the ember glow is a
+   pre-rendered sprite under the figure (was: live drop-shadow() filter). */
+.finale__fig { --fin-scale: 1.3; position: absolute; left: 50%; bottom: 0; z-index: 2; height: calc(80% * var(--fin-scale)); aspect-ratio: 1200 / 2000; max-width: none; transform: translateX(-50%); }
+.finale__fig-img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.finale__fig-shadow { position: absolute; left: -11.6667%; top: -7%; width: 123.3333%; height: 114%; display: block; pointer-events: none; }
 .finale__row { position: absolute; z-index: 3; left: 50%; bottom: max(6%, 64px); transform: translateX(-50%); display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100% - 32px); }
 .finale__row .pill:not(.pill--fill) { background: rgba(14,13,12,.7); }
 
