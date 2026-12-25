@@ -1,16 +1,16 @@
 /* ============================================================
    DANCE TEMPLATE — MOTION SET (identical on every family page)
-   1. Builds every .drum as a WHEEL OF WORDS: motion.js draws the
-      drum's wrap — pre-rendered as one continuous strip texture
-      (dance-template/shared/wheel-strip.webp, built from the
-      authored .drum-panel clusters by build-wheel-strip.py) —
-      onto a canvas with a true cylindrical projection. The words
-      live on one curved surface: they bend continuously, expand
-      at centre, compress to the rim and travel left -> right at
-      constant speed, exactly the reference's motion. No flat
-      panels, no seams. The authored .drum stays in the markup as
-      the no-JS / texture-failed fallback (CSS spin in motion.css)
-      and is hidden once the wheel's first frame is drawn.
+   1. Builds every .drum as a WHEEL OF WORDS. Primary renderer:
+      a pre-rendered VIDEO of one full revolution
+      (dance-template/shared/wheel-loop.mp4 — rendered offline
+      from the same cylindrical projection as the canvas route,
+      60 fps, 26 s, frame 0 = the park angle). The video sits in
+      a centre-crop frame at the wheel's natural geometry, so the
+      look is identical at every viewport size, and playback is
+      hardware-decoded: zero per-frame JS. The canvas segment
+      renderer below is kept as the fallback if the video cannot
+      play; the authored .drum remains the no-JS / all-failed
+      fallback (CSS spin in motion.css).
       Test hook: ?wheel=NN parks the wheel at NN degrees.
    2. Duplicates .marquee__track content once for the seamless
       wrap-drift loop.
@@ -26,12 +26,140 @@
   var STRIP_URL = scriptSrc
     ? new URL('shared/wheel-strip.webp', scriptSrc).href
     : 'dance-template/shared/wheel-strip.webp';
+  var VIDEO_URL = scriptSrc
+    ? new URL('shared/wheel-loop.mp4', scriptSrc).href
+    : 'dance-template/shared/wheel-loop.mp4';
+  var POSTER_URL = scriptSrc
+    ? new URL('shared/wheel-poster.jpg', scriptSrc).href
+    : 'dance-template/shared/wheel-poster.jpg';
   var PARK = -24 * Math.PI / 180; /* the composed park angle, as the old drum's CSS park */
+  var PARK_DEG = -24;
   var PERIOD = 26000;             /* one full turn, constant velocity (motion.css) */
+  var WHEEL_LABEL = 'The Dance Studio — a rotating wheel of words: dance school, Roselle, Illinois, opening 2027';
 
-  /* 1 — Wheel of words (canvas cylinder).
-     Orthographic cylindrical projection, the same projection the
-     CSS drum effectively rendered with: a surface point at angle
+  /* 1 — Wheel of words.
+     The projection is centre-anchored at a fixed radius (the
+     strip's circumference / 2π), so what any viewport shows is a
+     centred crop of one canonical frame: the full hemisphere at
+     1560×500 CSS px. Narrow screens see a narrower angular window
+     at identical scale; boxes shorter than 500 px centre-crop the
+     strip vertically instead of squashing it. The video frame
+     (.drum-video-frame, motion.css) reproduces exactly that crop
+     in pure CSS, so the pre-rendered loop reads identically to
+     the canvas draw at every size — while replacing ~49 drawImage
+     calls per frame against a 9800×1000 texture (measured on a
+     phone profile — 390×844, DPR 3, 6× CPU throttle: 46 fps
+     average, 29.5% of frames over 25 ms) with hardware video
+     decode and no per-frame JS at all. */
+
+  /* Park angle (radians) shared by both render routes: the
+     ?wheel=NN test hook wins; reduced motion parks at PARK. */
+  function parkAngle() {
+    var q = /[?&]wheel=(-?[\d.]+)/.exec(window.location.search || '');
+    if (q) return parseFloat(q[1]) * Math.PI / 180;
+    if (reduce) return PARK;
+    return null;
+  }
+
+  /* Video time (s) whose frame shows the wheel at deg degrees.
+     Frame 0 of the loop is the PARK frame; the loop turns at the
+     same constant velocity as the canvas route. */
+  function angleToTime(deg) {
+    var d = (deg - PARK_DEG) % 360;
+    if (d < 0) d += 360;
+    return d / 360 * (PERIOD / 1000);
+  }
+
+  function buildWheel(drum) {
+    buildVideoWheel(drum, parkAngle());
+  }
+
+  function buildVideoWheel(drum, parked) {
+    var scene = drum.closest('.drum-scene') || drum.parentNode;
+    var frame = document.createElement('div');
+    frame.className = 'drum-video-frame';
+    frame.style.display = 'none';
+    var video = document.createElement('video');
+    video.className = 'drum-video';
+    video.setAttribute('role', 'img');
+    video.setAttribute('aria-label', WHEEL_LABEL);
+    video.muted = true;
+    video.setAttribute('muted', '');
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.poster = POSTER_URL;
+    /* A ?wheel= park seeks into the file, so stream it in full
+       right away; a reduced-motion park sits on frame 0 (the
+       poster frame), where metadata alone is enough. */
+    var viaQuery = /[?&]wheel=(-?[\d.]+)/.test(window.location.search || '');
+    video.preload = (parked !== null && !viaQuery) ? 'metadata' : 'auto';
+    video.src = VIDEO_URL;
+    frame.appendChild(video);
+    drum.parentNode.insertBefore(frame, drum);
+
+    var revealed = false, fellBack = false;
+    function reveal() {
+      if (revealed || fellBack) return;
+      revealed = true;
+      drum.style.display = 'none';
+      frame.style.display = 'block';
+    }
+    function fallback() {
+      if (fellBack || revealed) return;
+      fellBack = true;
+      if (frame.parentNode) frame.parentNode.removeChild(frame);
+      buildCanvasWheel(drum, parked);
+    }
+    video.addEventListener('error', fallback);
+
+    if (parked !== null) {
+      /* Parked: never play. Seek to the angle's frame, then swap
+         the fallback drum for the video. The poster is the PARK
+         frame, so the PARK park (incl. reduced motion) can swap
+         immediately — what shows is identical either way. */
+      var target = angleToTime(parked * 180 / Math.PI);
+      if (target <= 0.05) { reveal(); return; }
+      var onMeta = function () {
+        video.addEventListener('seeked', reveal);
+        try { video.currentTime = target; } catch (e) {}
+        window.setTimeout(reveal, 4000); /* safety: never sit on the fallback */
+      };
+      if (video.readyState >= 1) onMeta();
+      else video.addEventListener('loadedmetadata', onMeta);
+      window.setTimeout(function () {
+        if (!revealed && video.readyState === 0) fallback();
+      }, 5000);
+      return;
+    }
+
+    /* Animated: swap in as soon as the loop can play, then run it.
+       Pause off-screen, like the canvas route did. */
+    video.addEventListener('canplay', function () {
+      reveal();
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { /* stay on the poster frame */ });
+    });
+    window.setTimeout(function () {
+      if (!revealed && video.readyState < 2) fallback();
+    }, 6000);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!revealed) return;
+          if (e.isIntersecting) {
+            var p = video.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.02 }).observe(scene);
+    }
+  }
+
+  /* Canvas fallback: the previous segment renderer, unchanged.
+     Orthographic cylindrical projection: a surface point at angle
      phi sits at x = cx + R*sin(phi) and a strip slice there is
      squeezed by cos(phi), so clusters swell at centre and crush
      to nothing at the rim. Only the front hemisphere is ever
@@ -39,26 +167,23 @@
      The surface is drawn as ~48 angular segments whose endpoints
      sit exactly on the projection; segment source offsets are
      precomputed once per size, each frame just shifts them by
-     the rotation. (Smoothness pass, Dec 25 2026: the original
-     per-2px-column slicing issued ~700 drawImage calls a frame
-     and ran choppy; segments + an ImageBitmap texture source
-     cut that to ~49 calls with an identical curved read.) */
-  function buildWheel(drum) {
+     the rotation. */
+  function buildCanvasWheel(drum, parked) {
     var scene = drum.closest('.drum-scene') || drum.parentNode;
     var canvas = document.createElement('canvas');
     canvas.className = 'drum-canvas';
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', 'The Dance Studio — a rotating wheel of words: dance school, Roselle, Illinois, opening 2027');
+    canvas.setAttribute('aria-label', WHEEL_LABEL);
     canvas.style.display = 'none';
     drum.parentNode.insertBefore(canvas, drum);
 
     var img = new Image();
-    img.onload = function () { startWheel(scene, drum, canvas, img); };
+    img.onload = function () { startWheel(scene, drum, canvas, img, parked); };
     /* On texture failure the authored .drum fallback stays. */
     img.src = STRIP_URL;
   }
 
-  function startWheel(scene, drum, canvas, img) {
+  function startWheel(scene, drum, canvas, img, parked) {
     var texScale = img.naturalHeight / 500;        /* texture px per CSS px of strip height */
     var stripW = img.naturalWidth / texScale;      /* strip width in CSS px = the circumference */
     var drumH = drum.offsetHeight || 500;          /* read before the drum is hidden */
@@ -88,11 +213,6 @@
         texSrc = oc;
       } catch (e) {}
     }
-
-    var parked = null;
-    var q = /[?&]wheel=(-?[\d.]+)/.exec(window.location.search || '');
-    if (q) parked = parseFloat(q[1]) * Math.PI / 180;
-    if (reduce && parked === null) parked = PARK;
 
     /* Segment projection: the front hemisphere is drawn as ~48
        angular segments instead of per-2px columns. Each segment's

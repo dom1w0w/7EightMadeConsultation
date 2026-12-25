@@ -25,6 +25,33 @@
 }
 .drum { animation: drum-spin 26s linear infinite; }
 
+/* 1b — WHEEL VIDEO FRAME: motion.js's primary wheel renderer is a
+   pre-rendered looping video of one full revolution
+   (shared/wheel-loop.mp4). This frame centre-crops it: the video
+   keeps the wheel's natural geometry — 1560×500 CSS px, the full
+   hemisphere at strip scale — centred in the drum box, and the
+   frame clips the overflow. Because the projection is
+   centre-anchored at a fixed radius, that centred crop is exactly
+   what the canvas renderer drew at every viewport size: narrow
+   screens see a narrower angular window at identical scale, and
+   boxes shorter than 500 px centre-crop vertically (the mobile
+   behaviour) instead of squashing the type. */
+.drum-video-frame {
+  position: relative;
+  height: var(--drum-h);
+  overflow: hidden;
+  background: var(--black);
+}
+.drum-video {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1560px;
+  height: 500px;
+  transform: translate(-50%, -50%);
+  display: block;
+}
+
 /* 2 — WRAP DRIFT: the badge line as a flattened drum surface.
    Same constant-speed travel, seamless -50% loop (track content
    is duplicated once by motion.js). */
