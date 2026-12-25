@@ -43,7 +43,7 @@
     var canvas = document.createElement('canvas');
     canvas.className = 'drum-canvas';
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', '7EightMade Studios — a rotating wheel of words: dance school, Roselle, Illinois, opening 2027');
+    canvas.setAttribute('aria-label', 'The Dance Studio — a rotating wheel of words: dance school, Roselle, Illinois, opening 2027');
     canvas.style.display = 'none';
     drum.parentNode.insertBefore(canvas, drum);
 
