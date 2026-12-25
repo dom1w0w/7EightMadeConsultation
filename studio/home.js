@@ -24,6 +24,7 @@
   var rFalls = $("#rFalls"), rRises = $("#rRises"), rBar = $("#rBar"), readout = $(".readout"), indexEl = $("#apps");
 
   var vw = 0, vh = 0, docH = 0, motion = false, ticking = false, last = {};
+  var chromeTotal = 1, indexTop = Infinity;
 
   function measure() {
     vw = window.innerWidth; vh = window.innerHeight;
@@ -34,6 +35,11 @@
       s.len = Math.max(1, s.el.offsetHeight - s.el.querySelector(".pin").offsetHeight);
     }
     frags.forEach(function (f) { var w = Math.max(f.front ? 54 : 40, f.w / 100 * Math.min(vw, 1500)); f.el.style.width = w + "px"; f.px = w; });
+    /* Cache the chrome() layout reads here (measure runs on load/resize
+       only) — reading offsetTop/getBoundingClientRect every scroll frame
+       forced a synchronous reflow per frame and dropped frames. */
+    chromeTotal = Math.max(1, (indexEl ? indexEl.offsetTop - vh * .4 : docH - vh));
+    indexTop = indexEl ? indexEl.getBoundingClientRect().top + window.scrollY : Infinity;
   }
   function prog(k, y) { var s = secs[k]; return s ? clamp((y - s.top) / s.len, 0, 1) : 0; }
   function set(el, t, o) {
@@ -94,13 +100,13 @@
     set(fx.finRow, "translate3d(-50%," + ((1 - ease(seg(p, .55, .85))) * 24).toFixed(1) + "px,0)", ease(seg(p, .55, .85)).toFixed(3));
   }
   function chrome(y) {
-    var total = Math.max(1, (indexEl ? indexEl.offsetTop - vh * .4 : docH - vh));
-    var g = clamp(y / total, 0, 1);
+    var g = clamp(y / chromeTotal, 0, 1);
     var falls = Math.round(clamp(g / .5, 0, 1) * 7), rises = Math.round(clamp((g - .5) / .5, 0, 1) * 8);
     if (last.f !== falls) { rFalls.textContent = falls; last.f = falls; }
     if (last.r !== rises) { rRises.textContent = rises; last.r = rises; }
     rBar.style.transform = (vw <= 760 ? "scaleX(" : "scaleY(") + g.toFixed(4) + ")";
-    readout.classList.toggle("is-off", indexEl && indexEl.getBoundingClientRect().top < vh * .6);
+    var off = indexEl && (indexTop - y) < vh * .6;
+    if (last.off !== off) { readout.classList.toggle("is-off", !!off); last.off = off; }
   }
 
   function frame() {
