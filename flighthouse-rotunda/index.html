@@ -43,6 +43,13 @@ h2 em, .landing h1 em{font-family:var(--serif);font-style:italic;text-transform:
 .well-track{position:relative;height:560vh;background:var(--ink)}
 .well-stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,#3a2413 0%,var(--ink) 55%)}
 .well-glow{position:absolute;left:50%;bottom:-22vh;width:120vmin;height:120vmin;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(238,122,60,.34) 0%,rgba(238,122,60,0) 62%);opacity:.35;pointer-events:none}
+/* ---------- INTRO — the drop into the well ---------- */
+.intro-glow{position:absolute;left:50%;top:54%;width:64vmin;height:64vmin;transform:translate(-50%,-50%) scale(.75);border-radius:50%;background:radial-gradient(circle,rgba(238,150,70,.85) 0%,rgba(238,122,60,.38) 42%,rgba(238,122,60,0) 68%);opacity:0;pointer-events:none}
+.well-head,.well-foot{transition:opacity .7s ease,transform .7s ease}
+.well-stage.intro .well-head,.well-stage.intro .well-foot{opacity:0;transform:translateY(10px)}
+@keyframes introSafety{to{opacity:1;transform:none}}
+.well-stage.intro .well-head{animation:introSafety .8s ease 4.5s forwards}
+.well-stage.intro .well-foot{animation:introSafety .8s ease 4.5s forwards}
 .well-head{position:absolute;top:64px;left:0;right:0;text-align:center;color:var(--paper);z-index:5;pointer-events:none;padding:0 16px}
 .well-head .wm{width:min(300px,62vw);height:auto;display:block;margin:0 auto 10px}
 .well-head p{opacity:.75}
@@ -197,8 +204,9 @@ footer .proof{max-width:1120px;margin:22px auto 0;font-size:12px;opacity:.5;text
 
 <!-- ================= THE WELL ================= -->
 <div class="well-track" id="wellTrack">
-  <section class="well-stage static" id="wellStage" aria-label="The well — a rotunda of screens. Scroll to fall through it; select any screen to pull it off the wall.">
+  <section class="well-stage static intro" id="wellStage" aria-label="The well — a rotunda of screens. Scroll to fall through it; select any screen to pull it off the wall.">
     <div class="well-glow" id="wellGlow"></div>
+    <div class="intro-glow" id="introGlow"></div>
     <div class="well-head">
       <img class="wm" src="../flighthouse/fh-media-white.svg" alt="Flighthouse Media">
       <p class="mono">Dance content — in collaboration with Lina</p>
@@ -270,7 +278,7 @@ footer .proof{max-width:1120px;margin:22px auto 0;font-size:12px;opacity:.5;text
   <div class="glow"></div>
   <img class="wm" src="../flighthouse/fh-media-white.svg" alt="Flighthouse Media">
   <p class="credit mono">In collaboration — introduced by Lina</p>
-  <figure><img src="../flighthouse/assets/hero.jpg" alt="Lina dancing — the lone figure at the bottom of the well"></figure>
+  <figure><img src="../flighthouse/assets/about-2.jpg" alt="Lina dancing — the lone figure at the bottom of the well"></figure>
   <h1>The dance floor<br>is <em>our</em> loudest lane.</h1>
   <p class="sub"><a class="fm" href="https://flighthousemedia.com" target="_blank" rel="noopener">Flighthouse Media</a> is a social-first media publisher and a full-service social agency. 78M’s dance videos in collaboration with Lina are the lane with the volume turned up — and the studio supports the house behind the feed, 24/7.</p>
   <div class="cta">
@@ -363,7 +371,7 @@ footer .proof{max-width:1120px;margin:22px auto 0;font-size:12px;opacity:.5;text
     <p class="lede">An independent studio for apps, art and video — small on purpose, and run end to end by its founder and principal. Asked who the studio is, he keeps it simple.</p>
     <p class="mono" style="margin-top:14px">— Dom, founder &amp; principal, 7EightMade Studios</p>
     <div class="stills">
-      <figure><img src="../flighthouse/assets/studio-1.jpg" alt="Lina dancing — a still from the studio's dance catalogue"><figcaption>The dance floor — after dark</figcaption></figure>
+      <figure><img src="../flighthouse/assets/about-1.jpg" style="object-position:50% 24%" alt="Lina dancing — a still from the studio's dance catalogue"><figcaption>The dance floor — after dark</figcaption></figure>
       <figure><img src="../flighthouse/assets/studio-2.jpg" alt="Lina dancing — a still from the studio's dance catalogue"><figcaption>The dance floor — by day</figcaption></figure>
     </div>
     <div class="cards">
@@ -504,7 +512,8 @@ footer .proof{max-width:1120px;margin:22px auto 0;font-size:12px;opacity:.5;text
       reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (reduced || !("transform" in stage.style && "perspective" in stage.style)) {
-    /* static grid fallback — screens stay readable, videos get controls */
+    /* static grid fallback — screens stay readable, videos get controls, no intro */
+    stage.classList.remove("intro");
     Array.prototype.forEach.call(document.querySelectorAll(".wellvid"), function(v){
       v.removeAttribute("autoplay"); v.setAttribute("controls","");
     });
@@ -531,6 +540,53 @@ footer .proof{max-width:1120px;margin:22px auto 0;font-size:12px;opacity:.5;text
     return total > 0 ? done/total : 0;
   }
   var wellVids = document.querySelectorAll(".wellvid");
+
+  /* ---------- intro — open looking down the shaft, then drop in ---------- */
+  var introGlow = document.getElementById("introGlow"),
+      introDur = 2400, introStart = performance.now(),
+      introK = 1, introDone = false, headShown = false,
+      fastFrom = -1, fastAt = 0;
+  function easeInOut(t){ return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
+  function easeOut(t){ return 1 - Math.pow(1 - t, 3); }
+  function showHead(){ if (!headShown){ headShown = true; stage.classList.remove("intro"); } }
+  function finishIntroFast(){
+    if (introDone || fastFrom >= 0) return;
+    fastFrom = introK; fastAt = performance.now(); showHead();
+  }
+  if (window.scrollY > 6){ introK = 0; introDone = true; showHead(); introGlow.style.opacity = "0"; }
+  /* hold the well reels while the intro plays — decode starts at the handoff */
+  var vidsHeld = false;
+  if (!introDone){
+    vidsHeld = true;
+    Array.prototype.forEach.call(wellVids, function(v){ v.removeAttribute("autoplay"); v.pause(); });
+  }
+  function releaseVids(){
+    if (!vidsHeld) return; vidsHeld = false;
+    if (!running) return;
+    Array.prototype.forEach.call(wellVids, function(v){
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+    });
+  }
+  ["wheel","touchmove","pointerdown","keydown"].forEach(function(ev){
+    window.addEventListener(ev, finishIntroFast, {passive:true});
+  });
+  function introStep(now){
+    if (introDone) return 0;
+    if (fastFrom >= 0){
+      var fp = Math.min((now - fastAt) / 300, 1);
+      introK = fastFrom * (1 - easeOut(fp));
+      if (fp >= 1){ introK = 0; introDone = true; }
+    } else {
+      if (window.scrollY > 6) finishIntroFast();
+      var ip = Math.min((now - introStart) / introDur, 1);
+      introK = 1 - easeInOut(ip);
+      if (ip >= 1){ introK = 0; introDone = true; }
+    }
+    if (introK < 0.45) showHead();   /* captions fade in while the fall settles */
+    if (introDone){ introGlow.style.opacity = "0"; releaseVids(); }
+    return introK;
+  }
+
   function frame(now){
     if (!running){ lastT = now; requestAnimationFrame(frame); return; }
     var dt = Math.min(now - lastT, 64); lastT = now;
@@ -538,10 +594,19 @@ footer .proof{max-width:1120px;margin:22px auto 0;font-size:12px;opacity:.5;text
     vel = vel * 0.88 + Math.abs(y - lastY) * 0.12; lastY = y;
     var p = progress();
     angle += (hovering ? 0 : dt * 0.0075) + vel * 0.012; /* slow roll + scroll feeds the roll; hover holds it */
+    var k = introStep(now);
     var ty = 6 - p * 15;                               /* the fall */
     var rx = 9 - p * 15;                               /* looking up, then level */
-    ring.style.transform = "translateY("+ty.toFixed(2)+"vh) rotateX("+rx.toFixed(2)+"deg) rotateY("+angle.toFixed(2)+"deg)";
-    glow.style.opacity = (0.35 + p * 0.65).toFixed(3);
+    if (k > 0){                                        /* intro framing: above the rim, looking down into the well */
+      ty += (-2 - ty) * k;
+      rx += (44 - rx) * k;
+      ring.style.transform = "translateY("+ty.toFixed(2)+"vh) rotateX("+rx.toFixed(2)+"deg) rotateY("+angle.toFixed(2)+"deg) scale("+(1 - 0.18 * k).toFixed(3)+")";
+      introGlow.style.opacity = (0.9 * k).toFixed(3);
+      introGlow.style.transform = "translate(-50%,-50%) scale("+(0.75 + 0.25 * (1 - k)).toFixed(3)+")";
+    } else {
+      ring.style.transform = "translateY("+ty.toFixed(2)+"vh) rotateX("+rx.toFixed(2)+"deg) rotateY("+angle.toFixed(2)+"deg)";
+    }
+    glow.style.opacity = ((0.35 + p * 0.65) * (1 - k)).toFixed(3);
     depthPct.textContent = Math.round(p * 100) + "%";
     var rate = 1 + Math.min(1.6, vel * 0.02);          /* recordings speed up as you scroll */
     for (var i=0;i<wellVids.length;i++){
@@ -555,7 +620,7 @@ footer .proof{max-width:1120px;margin:22px auto 0;font-size:12px;opacity:.5;text
     new IntersectionObserver(function(en){
       running = en[0].isIntersecting;
       Array.prototype.forEach.call(wellVids, function(v){
-        if (running){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+        if (running && introDone){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
         else v.pause();
       });
     }, {threshold: 0.02}).observe(track);
