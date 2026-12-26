@@ -394,6 +394,12 @@
 
   /* 4 — Intro overlay */
   var intro = document.querySelector('.dt-intro');
+  if (intro && reduce) {
+    /* Reduced motion: never play the intro — the wheel and marquees
+       already hold still for this setting; the intro honors it too. */
+    intro.style.display = 'none';
+    intro = null;
+  }
   if (intro) {
     var video = intro.querySelector('video');
     var skip = intro.querySelector('.dt-intro__skip');
