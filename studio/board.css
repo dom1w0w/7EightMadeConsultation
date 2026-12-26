@@ -105,7 +105,14 @@
 .panel__text { font-size: clamp(19px, 2.1vw, 29px); line-height: 1.55; font-weight: 600; margin-top: 30px; }
 .panel__cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(20px, 4vw, 60px); align-items: start; }
 .panel__fig { width: 100%; max-height: 62vh; object-fit: contain; object-position: top right; }
-.panel__fig--fin { max-height: 38vh; width: auto; margin-top: 26px; opacity: .8; }
+.panel__fig--fin {
+  flex: 1 1 0; min-height: 160px; align-self: center;
+  width: 100%; max-width: 440px; max-height: none;
+  object-fit: contain; object-position: center bottom;
+  margin-top: 26px; opacity: .8;
+}
+/* The finale's ember glow, as the old page's finale had it — behind the figure. */
+#panel-finale { background: radial-gradient(120% 95% at 50% 108%, rgba(238,122,60,.32), rgba(238,122,60,0) 58%), var(--pb); }
 .panel__row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 .panel .pill { color: var(--pi); border-color: var(--line2); }
 .panel .pill--fill { background: var(--ember); border-color: transparent; color: #1D0E05; }
@@ -135,7 +142,9 @@
 .irows { margin-top: 14px; }
 .irow { display: grid; grid-template-columns: 250px 1fr; gap: clamp(16px, 3vw, 34px); padding: 22px 0; border-top: 1px solid var(--line); }
 .irow__img { display: block; }
-.irow__img img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; background: rgba(0,0,0,.18); }
+.irow__img img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; background: rgba(0,0,0,.18); }
+/* The Memento Mori thumbnail is a portrait drawing — show it whole, matted, never sliced. */
+#art .irow__img img { object-fit: contain; }
 .irow__kick { font: 700 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; opacity: .72; }
 .irow__badge { margin: 10px 0 2px; }
 .irow__badge span { display: inline-block; background: #2f6bff; color: #fff; font-weight: 700; font-size: 12px; letter-spacing: 2px; padding: 5px 12px; border-radius: 999px; }
@@ -168,7 +177,7 @@
 }
 .viewer[hidden] { display: none; }
 .viewer.open { opacity: 1; transform: scale(1); }
-.viewer__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.viewer__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .viewer__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,4,3,.9) 0%, rgba(5,4,3,.28) 46%, rgba(5,4,3,.16) 100%); }
 .viewer__top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 18px; }
 .viewer__nav { display: flex; align-items: stretch; gap: 8px; }
@@ -192,8 +201,8 @@
   .tile--paper .tile__foot { max-width: 57%; }
   .panel__cols { grid-template-columns: 1fr; }
   .panel__fig { max-height: 30vh; object-position: top left; }
+  .panel__fig--fin { object-position: center bottom; }
   .irow { grid-template-columns: 1fr; }
-  .irow__img img { aspect-ratio: 16/9; }
   .letter__two { grid-template-columns: 1fr; }
   .viewer__title { font-size: clamp(32px, 10vw, 54px); }
 }
