@@ -4,10 +4,15 @@
       a pre-rendered VIDEO of one full revolution
       (dance-template/shared/wheel-loop.mp4 — rendered offline
       from the same cylindrical projection as the canvas route,
-      60 fps, 26 s, frame 0 = the park angle). The video sits in
+      60 fps, 26 s, frame 0 = the park angle). Viewports up to
+      1000 px get a mobile-weight centre crop of the same loop
+      (shared/wheel-loop-mobile.mp4). The video sits in
       a centre-crop frame at the wheel's natural geometry, so the
       look is identical at every viewport size, and playback is
-      hardware-decoded: zero per-frame JS. The canvas segment
+      hardware-decoded: zero per-frame JS. While the page is
+      being scrolled, the wheel (and the marquee, via CSS) pause
+      so animated layers never compete with the scroll gesture.
+      The canvas segment
       renderer below is kept as the fallback if the video cannot
       play; the authored .drum remains the no-JS / all-failed
       fallback (CSS spin in motion.css).
@@ -32,10 +37,53 @@
   var POSTER_URL = scriptSrc
     ? new URL('shared/wheel-poster.jpg', scriptSrc).href
     : 'dance-template/shared/wheel-poster.jpg';
+  /* Mobile-weight loop: a centre crop of the same revolution
+     (shared/wheel-loop-mobile.mp4, 2000×840 = the stage's centre
+     1000×420 CSS px at the same 2× scale), served to viewports up
+     to 1000 px wide. Every such viewport's visible window fits
+     inside the crop (width ≤ 1000 CSS px; --drum-h there is
+     42vw ≤ 420 px), so phones see pixel-identical framing while
+     decoding 46% fewer pixels per frame and compositing a layer
+     1000×420 CSS px instead of 1560×500. Wider viewports keep
+     the full-stage file. */
+  var MOBILE_VIDEO_URL = scriptSrc
+    ? new URL('shared/wheel-loop-mobile.mp4', scriptSrc).href
+    : 'dance-template/shared/wheel-loop-mobile.mp4';
+  var MOBILE_POSTER_URL = scriptSrc
+    ? new URL('shared/wheel-poster-mobile.jpg', scriptSrc).href
+    : 'dance-template/shared/wheel-poster-mobile.jpg';
+  var MOBILE_WHEEL = window.matchMedia('(max-width: 1000px)').matches;
   var PARK = -24 * Math.PI / 180; /* the composed park angle, as the old drum's CSS park */
   var PARK_DEG = -24;
   var PERIOD = 26000;             /* one full turn, constant velocity (motion.css) */
   var WHEEL_LABEL = 'The Dance Studio — a rotating wheel of words: dance school, Roselle, Illinois, opening 2027';
+
+  /* Scroll state: while the page is actively scrolling, the
+     animated renderers pause — the wheel video, the canvas
+     fallback's draw loop, and (via the .is-scrolling class on
+     <html>, see motion.css) the marquee and the CSS drum — so
+     the compositor is not asked to update large animated layers
+     mid-gesture. That competition was the wheel section's scroll
+     chop on phones: measured during scroll on a phone profile,
+     pausing the wheel took the wheel-section scroll from ~28 fps
+     with long tasks to ~45 fps with none. Playback resumes
+     ~200 ms after the last scroll event. */
+  var pageScrolling = false;
+  var scrollEndTimer = 0;
+  var scrollWatchers = [];
+  function setScrolling(on) {
+    if (pageScrolling === on) return;
+    pageScrolling = on;
+    document.documentElement.classList.toggle('is-scrolling', on);
+    for (var i = 0; i < scrollWatchers.length; i++) {
+      try { scrollWatchers[i](); } catch (e) {}
+    }
+  }
+  window.addEventListener('scroll', function () {
+    setScrolling(true);
+    window.clearTimeout(scrollEndTimer);
+    scrollEndTimer = window.setTimeout(function () { setScrolling(false); }, 200);
+  }, { passive: true });
 
   /* 1 — Wheel of words.
      The projection is centre-anchored at a fixed radius (the
@@ -81,6 +129,7 @@
     frame.style.display = 'none';
     var video = document.createElement('video');
     video.className = 'drum-video';
+    if (MOBILE_WHEEL) video.classList.add('drum-video--crop');
     video.setAttribute('role', 'img');
     video.setAttribute('aria-label', WHEEL_LABEL);
     video.muted = true;
@@ -88,13 +137,13 @@
     video.loop = true;
     video.playsInline = true;
     video.setAttribute('playsinline', '');
-    video.poster = POSTER_URL;
+    video.poster = MOBILE_WHEEL ? MOBILE_POSTER_URL : POSTER_URL;
     /* A ?wheel= park seeks into the file, so stream it in full
        right away; a reduced-motion park sits on frame 0 (the
        poster frame), where metadata alone is enough. */
     var viaQuery = /[?&]wheel=(-?[\d.]+)/.test(window.location.search || '');
     video.preload = (parked !== null && !viaQuery) ? 'metadata' : 'auto';
-    video.src = VIDEO_URL;
+    video.src = MOBILE_WHEEL ? MOBILE_VIDEO_URL : VIDEO_URL;
     frame.appendChild(video);
     drum.parentNode.insertBefore(frame, drum);
 
@@ -133,12 +182,25 @@
       return;
     }
 
-    /* Animated: swap in as soon as the loop can play, then run it.
-       Pause off-screen, like the canvas route did. */
+    /* Animated: swap in as soon as the loop can play, then run it
+       whenever it is on screen, the page is not being scrolled,
+       and the tab is visible — and pause it otherwise, so a
+       playing video never competes with a scroll gesture. */
+    var inView = false;
+    function updatePlay() {
+      if (!revealed || fellBack) return;
+      if (inView && !pageScrolling && !document.hidden) {
+        var p = video.play();
+        if (p && p.catch) p.catch(function () { /* stay on the poster frame */ });
+      } else {
+        video.pause();
+      }
+    }
+    scrollWatchers.push(updatePlay);
+    document.addEventListener('visibilitychange', updatePlay);
     video.addEventListener('canplay', function () {
       reveal();
-      var p = video.play();
-      if (p && p.catch) p.catch(function () { /* stay on the poster frame */ });
+      updatePlay();
     });
     window.setTimeout(function () {
       if (!revealed && video.readyState < 2) fallback();
@@ -146,15 +208,12 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (!revealed) return;
-          if (e.isIntersecting) {
-            var p = video.play();
-            if (p && p.catch) p.catch(function () {});
-          } else {
-            video.pause();
-          }
+          inView = e.isIntersecting;
+          updatePlay();
         });
       }, { threshold: 0.02 }).observe(scene);
+    } else {
+      inView = true;
     }
   }
 
@@ -282,11 +341,14 @@
       window.addEventListener('resize', function () { resize(); draw(parked); });
       return;
     }
-    var running = true, raf = 0, t0 = performance.now();
+    var running = true, raf = 0, lastT = performance.now();
+    var angle = parked !== null ? parked : PARK;
     function frame(now) {
-      if (running) {
-        draw(PARK + ((now - t0) / PERIOD) * Math.PI * 2);
+      if (running && !pageScrolling) {
+        angle += ((now - lastT) / PERIOD) * Math.PI * 2;
+        draw(angle);
       }
+      lastT = now;
       raf = window.requestAnimationFrame(frame);
     }
     raf = window.requestAnimationFrame(frame);

@@ -51,6 +51,23 @@
   transform: translate(-50%, -50%);
   display: block;
 }
+/* Mobile-weight loop (motion.js serves shared/wheel-loop-mobile.mp4
+   to viewports up to 1000 px and adds this class): the file is a
+   centre crop of the same revolution at the same scale, so the
+   element carries the crop's own geometry — 1000×420 CSS px —
+   and the centre-crop law above is unchanged. The visible window
+   of every viewport that gets this file fits inside the crop
+   (width ≤ 1000 px; --drum-h there is 42vw ≤ 420 px), while the
+   decoded frame and the composited layer shrink by ~half. */
+.drum-video--crop { width: 1000px; height: 420px; }
+
+/* While the page is actively scrolling, motion.js sets
+   .is-scrolling on <html>: the marquee and the CSS drum freeze
+   (the wheel video and canvas pause in JS) so no large animated
+   layer updates mid-gesture. Everything resumes when scrolling
+   stops; nothing about the resting look changes. */
+.is-scrolling .marquee__track { animation-play-state: paused; }
+.is-scrolling .drum { animation-play-state: paused; }
 
 /* 2 — WRAP DRIFT: the badge line as a flattened drum surface.
    Same constant-speed travel, seamless -50% loop (track content

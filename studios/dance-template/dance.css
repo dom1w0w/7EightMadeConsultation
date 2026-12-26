@@ -238,7 +238,12 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .collage figure { margin: 0; position: relative; }
 .collage img.ph {
   width: 100%; height: clamp(300px, 52vw, 620px); object-fit: cover; display: block;
-  filter: grayscale(1) contrast(1.14);
+  /* No CSS filter here: the grayscale+contrast treatment is baked
+     into the served photo (assets/room-back-display.jpg). A live
+     filter on a full-bleed photo forces the browser to re-filter
+     it as it scrolls — measured as a chunk of this page's scroll
+     long tasks on a phone profile. Baked pixels paint like any
+     other photo and look identical. */
 }
 .collage__word {
   position: absolute; left: 0; bottom: 8%;
@@ -257,7 +262,8 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .floor-strip { position: relative; }
 .floor-strip img {
   width: 100%; height: clamp(170px, 26vw, 300px); object-fit: cover; display: block;
-  filter: contrast(1.05) saturate(.92);
+  /* Filter (contrast/saturate) baked into assets/room-front-display.jpg
+     — see the collage note above. */
 }
 .floor-strip .rev { position: absolute; left: 20px; bottom: 16px; font-size: clamp(15px, 1.8vw, 21px); }
 
