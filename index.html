@@ -30,6 +30,19 @@
   <meta name="apple-mobile-web-app-title" content="7EightMade">
   <link rel="stylesheet" href="dance-template/dance.css">
   <link rel="stylesheet" href="dance-template/motion.css">
+  <style>
+    /* Contact form success state — restored with the Formspree wiring (Dec 26, 2026) */
+    #contactForm.is-sent > label,
+    #contactForm.is-sent > button { display: none !important; }
+    .form-success.is-visible { display: block !important; animation: formSuccessIn .55s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes formSuccessIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .form-success.is-visible { animation: none; }
+    }
+  </style>
 </head>
 <body id="top">
 
@@ -362,7 +375,7 @@
       <div class="grid-2" style="margin-top:30px; align-items:start;">
         <div>
           <p class="body-copy"><b style="color:var(--ink);">Send a message</b><br>Or email us at <a href="mailto:nuguidd@icloud.com">nuguidd@icloud.com</a></p>
-          <form id="contactForm" style="margin-top:18px; display:grid; gap:12px;" onsubmit="return false;">
+          <form id="contactForm" action="https://formspree.io/f/xbldzknn" method="POST" style="margin-top:18px; display:grid; gap:12px;">
             <label style="display:grid; gap:6px; font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--grey);">Name
               <input type="text" name="name" placeholder="Your name" required autocomplete="name" style="background:var(--panel); border:1px solid var(--line-strong); color:var(--ink); padding:13px 14px; font-size:16px; font-family:var(--font-body); text-transform:none; letter-spacing:normal;">
             </label>
@@ -372,7 +385,7 @@
             <label style="display:grid; gap:6px; font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--grey);">What do you want to automate?
               <textarea name="message" rows="5" placeholder="Describe your workflow, tool stack, or pain point..." required style="background:var(--panel); border:1px solid var(--line-strong); color:var(--ink); padding:13px 14px; font-size:16px; font-family:var(--font-body); text-transform:none; letter-spacing:normal;"></textarea>
             </label>
-            <button class="btn-drum" type="submit" style="border:0; cursor:pointer; justify-self:start;">Send message</button>
+            <button class="btn-drum" type="submit" id="contactSubmit" style="border:0; cursor:pointer; justify-self:start;">Send message</button>
             <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
               <p style="color:var(--gold); font-size:12px; font-weight:700; letter-spacing:.3em; text-transform:uppercase; margin:18px 0 6px;">Received</p>
               <p style="color:var(--ink); font-size:19px; margin:0 0 6px;">Message sent — we’ll follow up soon.</p>
@@ -429,6 +442,42 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    (function() {
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+      const submitBtn = document.getElementById('contactSubmit');
+      if (!form || !success) return;
+      async function onContactSubmit(e) {
+        e.preventDefault();
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('is-sending');
+          submitBtn.textContent = 'Sending…';
+        }
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (!res.ok) throw new Error('Formspree error');
+          form.classList.add('is-sent');
+          success.hidden = false;
+          success.classList.add('is-visible');
+          form.reset();
+        } catch (err) {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('is-sending');
+            submitBtn.textContent = 'Send message';
+          }
+          form.removeEventListener('submit', onContactSubmit);
+          HTMLFormElement.prototype.submit.call(form);
+        }
+      }
+      form.addEventListener('submit', onContactSubmit);
+    })();
   </script>
   <script src="dance-template/motion.js"></script>
 </body>
