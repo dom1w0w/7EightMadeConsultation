@@ -86,6 +86,7 @@ h2 em, .landing h1 em{font-family:var(--serif);font-style:italic;text-transform:
 .well-stage.static .ring{position:static;width:auto;height:auto;transform:none!important;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
 .well-stage.static .screen{position:relative;left:auto;top:auto;margin:0;transform:none!important}
 .well-stage.static .well-foot{position:static;margin-top:28px;padding:0}
+.well-stage.static .well-head{position:static;margin:0 auto 26px;padding:0 16px}
 
 /* ---------- LANDING ---------- */
 .landing{position:relative;background:var(--ink);color:var(--paper);overflow:hidden;text-align:center;padding:110px 20px 90px}
@@ -515,9 +516,33 @@ footer .proof{max-width:1120px;margin:22px auto 0;font-size:12px;opacity:.5;text
       N = screens.length,
       reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (reduced || !("transform" in stage.style && "perspective" in stage.style)) {
+  if (!("transform" in stage.style && "perspective" in stage.style)) {
     /* static grid fallback — screens stay readable, videos get controls, no intro */
     stage.classList.remove("intro");
+    Array.prototype.forEach.call(document.querySelectorAll(".wellvid"), function(v){
+      v.removeAttribute("autoplay"); v.setAttribute("controls","");
+    });
+    return;
+  }
+  if (reduced) {
+    /* Reduced motion: the drum stands composed and still — the full 3D
+       layout at its resting framing (translateY 6vh / rotateX 9deg),
+       parked at -24deg like the family wheel. No roll, no fall, no
+       intro drop; the scroll track collapses to one stage so the page
+       does not scroll through 560vh of stillness, and the well videos
+       wait for a deliberate tap. */
+    stage.classList.remove("static");
+    stage.classList.remove("intro");
+    layout();
+    window.addEventListener("resize", layout);
+    ring.style.transform = "translateY(6vh) rotateX(9deg) rotateY(-24deg)";
+    track.style.height = "auto";
+    stage.style.position = "relative";
+    stage.style.height = "100vh";
+    stage.style.height = "100dvh";
+    if (glow) glow.style.opacity = "0.35";
+    var ig = document.getElementById("introGlow");
+    if (ig) ig.style.opacity = "0";
     Array.prototype.forEach.call(document.querySelectorAll(".wellvid"), function(v){
       v.removeAttribute("autoplay"); v.setAttribute("controls","");
     });
