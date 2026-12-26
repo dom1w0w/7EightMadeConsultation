@@ -210,3 +210,41 @@
   .js .tile { animation: none; }
   .panel, .viewer, .tile__big, .tile__go { transition: none; }
 }
+
+/* ============ SCAN FIXES (Dec 26, 2026) ============ */
+/* Header overflow: the full nav + CTA is ~1,338px of min-content, but the
+   shared .snav__in caps at 1,200px — above the 860px wrap breakpoint the
+   CTA spilled out of the header (clipped under ~1,482px viewport width,
+   fully off-screen at 861–1,200px). Widen the container on this page,
+   compact the nav on mid widths, and let the link row scroll internally
+   (CTA pinned) where it still cannot fit. */
+@media (min-width: 861px) {
+  .boardpage .snav__in { max-width: 1460px; }
+}
+@media (min-width: 861px) and (max-width: 1459px) {
+  .boardpage .snav__in { padding-left: 16px; padding-right: 16px; gap: 10px; }
+  .boardpage .snav__links { gap: 0; }
+  .boardpage .snav__links a { padding: 8px; font-size: 10px; letter-spacing: .12em; }
+  .boardpage .snav__brand { font-size: 18px; }
+  .boardpage .snav__brand b { font-size: 14px; }
+  .boardpage .snav__cta { padding: 10px 14px; font-size: 11px; flex: 0 0 auto; }
+}
+@media (min-width: 861px) and (max-width: 1120px) {
+  .boardpage .snav__links { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .boardpage .snav__links::-webkit-scrollbar { display: none; }
+  .boardpage .snav__group { position: static; display: inline-flex; }
+  .boardpage .snav__drop { position: static; display: inline-flex; flex-direction: row; min-width: 0; background: none; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
+  .boardpage .snav__drop a:first-child { display: none; }
+}
+/* vMessages banner: the whole banner is the tap target — the bare inline
+   link is only a 19px-tall target on one-line (desktop) widths. */
+#vmessages-banner a { display: block; margin: -12px -16px; padding: 12px 16px; }
+/* Index panel on the ember field: the muted lead (68% mix = 3.84:1), the
+   row kickers (72% opacity = 4.19:1), the ember tile's footer line
+   (75% opacity = 4.46:1) and the cobalt focus ring (1.35:1 on ember) all
+   fell short. Darken this panel's secondary text and give it an ink
+   focus ring; same footer fix on the ember tile. */
+#panel-index { --muted: color-mix(in srgb, var(--pi) 84%, transparent); }
+#panel-index .irow__kick { opacity: .88; }
+#panel-index :focus-visible { outline-color: #1D0E05; }
+.tile--ember .tile__foot { opacity: .88; }
