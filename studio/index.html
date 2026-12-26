@@ -24,21 +24,10 @@
   <link rel="stylesheet" href="../brand/fonts.css">
   <link rel="stylesheet" href="studio.css">
   <link rel="preload" href="fonts/anton-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="board.css">
   <link rel="stylesheet" href="intro.css">
-  <style>
-    .danceband { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; max-width: 1120px; margin: 56px auto 0; padding: 46px 24px 42px; border: 1px solid var(--line); border-radius: 20px; background: radial-gradient(120% 160% at 50% 0%, rgba(238,122,60,.20), rgba(238,122,60,.04) 55%, transparent); text-decoration: none; transition: border-color .25s, transform .25s; }
-    .danceband:hover, .danceband:focus-visible { border-color: var(--ember); transform: translateY(-2px); }
-    .danceband__kick { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--ember); font-weight: 600; }
-    .danceband__title { font-family: var(--display); font-size: clamp(38px, 6vw, 64px); line-height: 1; color: var(--ink); text-transform: uppercase; }
-    .danceband__title em { font-family: var(--serif); font-style: italic; text-transform: none; font-weight: 400; }
-    .danceband__sub { color: var(--muted); font-size: 15px; max-width: 46ch; }
-    .danceband__cta { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; background: var(--ember); color: #1D0E05; font-weight: 700; font-size: 15px; padding: 12px 26px; border-radius: 999px; transition: gap .2s; }
-    .danceband:hover .danceband__cta { gap: 14px; }
-    .danceband-wrap { padding: 0 24px; }
-  </style>
 </head>
-<body class="home">
+<body class="boardpage">
   <a class="skip" href="#main">Skip to content</a>
   <!-- Cinematic intro — autoplays muted; sound switches on at the first touch anywhere (or the Sound button); once per session via sessionStorage 78-studio-intro-seen -->
   <div id="intro" role="dialog" aria-modal="true" aria-label="7EightMade Studio loading" hidden>
@@ -76,331 +65,355 @@
     </div>
   </header>
   <!-- VMESSAGES LAUNCH BANNER: links to the vMessages landing page, which opens with the Reel as an intro video (skippable). -->
-  <div id="vmessages-banner" style="margin-top:calc(var(--navh) + 1px);background:#111827;color:#fbbf24;text-align:center;font-weight:700;font-size:15px;padding:12px 16px;letter-spacing:.3px"><a href="../vmessages/" style="color:#fbbf24;text-decoration:underline">VMESSAGES IS LIVE — Your flashlight talks in Morse. Type it. Flash it. Read it back. Watch the intro →</a></div>
-  <!-- Small scroll readout -->
-  <div class="readout" aria-hidden="true">
-    <span class="readout__row"><span class="readout__k">Falls</span><b id="rFalls">0</b><span class="readout__of">/7</span></span>
-    <span class="readout__bar"><i id="rBar"></i></span>
-    <span class="readout__row"><span class="readout__k">Rises</span><b id="rRises">0</b><span class="readout__of">/8</span></span>
-  </div>
+  <div id="vmessages-banner" style="background:#111827;color:#fbbf24;text-align:center;font-weight:700;font-size:15px;padding:12px 16px;letter-spacing:.3px"><a href="../vmessages/" style="color:#fbbf24;text-decoration:underline">VMESSAGES IS LIVE — Your flashlight talks in Morse. Type it. Flash it. Read it back. Watch the intro →</a></div>
 
-  <main id="main">
-    <!-- 1 · The story opening: pinned hero -->
-    <section class="pinsec hero" id="story" data-pin="hero" aria-labelledby="heroH">
-      <div class="pin">
-        <div class="hero__stage">
-          <h1 id="heroH" class="hero__h1">
-            <span class="sr-only">7EightMade Studio. </span>
-            <span class="hero__big" data-fx="bigFall">Fall down 7</span>
-            <span class="hero__serif" data-fx="serif">and get back up</span>
-          </h1>
-          <div class="frags frags--back" aria-hidden="true">
-            <img class="frag" src="assets/shard-1.webp" alt="" width="371" height="408" data-x="18" data-y="78" data-s="1.05" data-r="-30" data-w="11">
-            <img class="frag" src="assets/shard-3.webp" alt="" width="468" height="154" data-x="58" data-y="95" data-s="1.25" data-r="40" data-w="12">
-            <img class="frag" src="assets/shard-2.webp" alt="" width="260" height="328" data-x="40" data-y="120" data-s="1.45" data-r="-55" data-w="8">
-            <img class="frag" src="assets/shard-5.webp" alt="" width="296" height="348" data-x="76" data-y="70" data-s="0.95" data-r="25" data-w="8">
-            <img class="frag" src="assets/shard-4.webp" alt="" width="186" height="428" data-x="50" data-y="140" data-s="1.6" data-r="70" data-w="5">
+  <main id="main" class="boardmain">
+    <h1 class="sr-only">7EightMade Studio. Fall down 7, and get back up.</h1>
+    <div class="boardwrap" id="boardwrap">
+      <div class="board" id="board" role="list" aria-label="Studio sections">
+
+        <!-- 01 · The story -->
+        <section class="tile tile--paper" role="listitem" id="about" style="--tb:#F2ECE2;--ti:#171310;--tm:rgba(23,19,16,.55)">
+          <button type="button" class="tile__face" data-panel="panel-story" aria-haspopup="dialog" aria-expanded="false">
+            <span class="tile__top"><span class="tile__num">01</span><span class="tile__go" aria-hidden="true">↗</span></span>
+            <span class="tile__title">Fall<br>down 7</span>
+            <span class="tile__serif">and get back up</span>
+            <span class="tile__foot">The Studio · the idea behind the name</span>
+            <span class="tile__big" aria-hidden="true">1</span>
+            <img class="tile__fig" src="assets/figure.webp" width="1200" height="2000" alt="" aria-hidden="true">
+          </button>
+        </section>
+
+        <!-- 02 · Featured works -->
+        <section class="tile tile--ink" role="listitem" id="works" style="--tb:#141210;--ti:#F2ECE2;--tm:rgba(242,236,226,.4)">
+          <button type="button" class="tile__face" data-panel="panel-featured" aria-haspopup="dialog" aria-expanded="false">
+            <span class="tile__top"><span class="tile__num">02</span><span class="tile__go" aria-hidden="true">↗</span></span>
+            <span class="tile__title">Featured<br>works</span>
+            <span class="tile__chip">Featured · 12</span>
+            <span class="tile__foot">Twelve works · pick one</span>
+            <span class="tile__big" aria-hidden="true">2</span>
+          </button>
+        </section>
+
+        <!-- 03 · The index -->
+        <section class="tile tile--ember" role="listitem" id="apps" style="--tb:#EE7A3C;--ti:#1D0E05;--tm:rgba(29,14,5,.5)">
+          <button type="button" class="tile__face" data-panel="panel-index" aria-haspopup="dialog" aria-expanded="false">
+            <span class="tile__top"><span class="tile__num">03</span><span class="tile__go" aria-hidden="true">↗</span></span>
+            <span class="tile__title">The<br>index</span>
+            <span class="tile__foot">Index · 13 apps + art · everything in the Studio</span>
+            <span class="tile__big" aria-hidden="true">3</span>
+          </button>
+        </section>
+
+        <!-- 04 · Dance videos (link tile) -->
+        <section class="tile tile--photo" role="listitem" style="--tb:#171310;--ti:#F2ECE2;--tm:rgba(242,236,226,.45)">
+          <a class="tile__face tile__face--link" href="../lina/" aria-label="Watch the dance videos">
+            <img class="tile__bg" src="assets/intro/intro-poster.jpg" alt="" aria-hidden="true">
+            <span class="tile__top"><span class="tile__num">04</span><span class="tile__go" aria-hidden="true">↗</span></span>
+            <span class="tile__title">Dance<br>videos</span>
+            <span class="tile__foot">In collaboration · with Lina →</span>
+            <span class="tile__big" aria-hidden="true">4</span>
+          </a>
+        </section>
+
+        <!-- 05 · Finale -->
+        <section class="tile tile--finale" role="listitem" id="rise" style="--tb:#100E0C;--ti:#F2ECE2;--tm:rgba(242,236,226,.4)">
+          <button type="button" class="tile__face" data-panel="panel-finale" aria-haspopup="dialog" aria-expanded="false">
+            <span class="tile__top"><span class="tile__num">05</span><span class="tile__go" aria-hidden="true">↗</span></span>
+            <span class="tile__title">Stand<br>up 8</span>
+            <span class="tile__foot">Every app · see the art</span>
+            <span class="tile__big" aria-hidden="true">5</span>
+            <img class="tile__fig tile__fig--fin" src="assets/figure-finale.webp" width="1200" height="2000" alt="" aria-hidden="true">
+          </button>
+        </section>
+
+        <!-- 06 · Contact -->
+        <section class="tile tile--check" role="listitem" id="contact" style="--tb:#E9E2D4;--ti:#171310;--tm:rgba(23,19,16,.55)">
+          <button type="button" class="tile__face" data-panel="panel-contact" aria-haspopup="dialog" aria-expanded="false">
+            <span class="tile__top"><span class="tile__num">06</span><span class="tile__go" aria-hidden="true">↗</span></span>
+            <span class="tile__title">Contact</span>
+            <span class="tile__foot tile__foot--big">Write →</span>
+            <span class="tile__big" aria-hidden="true">6</span>
+          </button>
+        </section>
+      </div>
+
+      <!-- ======= PANELS (opened tiles) ======= -->
+
+      <!-- Story panel -->
+      <div class="panel" id="panel-story" role="dialog" aria-modal="true" aria-labelledby="storyH" hidden style="--pb:#F2ECE2;--pi:#171310">
+        <div class="panel__bar">
+          <span class="panel__num">01</span>
+          <button type="button" class="panel__close" data-close aria-label="Close">✕</button>
+        </div>
+        <div class="panel__scroll">
+          <div class="panel__cols">
+            <div>
+              <h2 class="panel__h" id="storyH">Fall down seven.<br>Stand up eight.</h2>
+              <p class="panel__lead">An old proverb about getting back up, and the idea that inspired the name 7EightMade. The Studio is where Dom keeps trying things.</p>
+              <p class="panel__text">This is the Studio.<br>
+              Dom's side projects, made in the open.<br>
+              Free apps that turn an idea into an instrument.<br>
+              Ink drawings, hung on their own wall.<br>
+              No sign-up. No price.<br>
+              The free side of 7EightMade, separate from the consulting.</p>
+            </div>
+            <img class="panel__fig" src="assets/figure.webp" width="1200" height="2000" alt="A marble statue of a young man rising from one knee on a rough stone base, one arm reaching straight up">
           </div>
-          <span class="hero__fig" data-fx="fig"><img class="hero__fig-shadow" src="assets/figure-shadow.webp" width="1540" height="2416" alt="" aria-hidden="true"><img class="hero__fig-img" src="assets/figure.webp" width="1200" height="2000" alt="A marble statue of a young man rising from one knee on a rough stone base, one arm reaching straight up"></span>
-          <div class="frags frags--front" aria-hidden="true">
-            <img class="frag" src="assets/shard-5.webp" alt="" width="296" height="348" data-x="30" data-y="105" data-s="2.1" data-r="-80" data-w="14" data-blur="1">
-            <img class="frag" src="assets/shard-2.webp" alt="" width="260" height="328" data-x="64" data-y="125" data-s="2.4" data-r="60" data-w="10">
-            <img class="frag" src="assets/shard-1.webp" alt="" width="371" height="408" data-x="86" data-y="150" data-s="2.7" data-r="-45" data-w="19" data-blur="1">
-            <img class="frag" src="assets/shard-4.webp" alt="" width="186" height="428" data-x="10" data-y="160" data-s="2.2" data-r="35" data-w="4">
-          </div>
-          <div class="hero__story" data-fx="story">
-            <p class="caps">Fall down seven. Stand up eight.</p>
-            <p>An old proverb about getting back up, and the idea that inspired the name 7EightMade. The Studio is where Dom keeps trying things.</p>
-          </div>
-          <p class="hero__cue caps" data-fx="cue" aria-hidden="true">Scroll</p>
         </div>
       </div>
-    </section>
 
-    <!-- Dance videos banner: the collaboration, off to the full set. -->
-    <div class="danceband-wrap">
-      <a class="danceband" href="../lina/" aria-label="Watch the dance videos">
-        <span class="danceband__kick">In collaboration</span>
-        <span class="danceband__title">Dance <em>videos</em></span>
-        <span class="danceband__sub">The dances behind the Studio's moving pictures, all in one place.</span>
-        <span class="danceband__cta">Watch them all <span aria-hidden="true">→</span></span>
-      </a>
+      <!-- Featured panel -->
+      <div class="panel" id="panel-featured" role="dialog" aria-modal="true" aria-labelledby="worksH" hidden style="--pb:#141210;--pi:#F2ECE2">
+        <div class="panel__bar">
+          <span class="panel__num">02 · Featured · 12</span>
+          <button type="button" class="panel__close" data-close aria-label="Close">✕</button>
+        </div>
+        <div class="panel__scroll">
+          <h2 class="panel__h" id="worksH">Twelve works</h2>
+          <p class="panel__lead">A heartbeat read by your phone camera, a register you can rehearse on, a one-minute breath, a map of the Philippines, a way to see inside any software, a wall of ink drawings, a time loop with no beginning, a trip back to a 1950s Philippine town to stop your own grandfather, a flashlight that speaks in Morse, a camera lesson that shows you blur before you shoot, and a media house whose OpenClaw bot, running on their own stack, handles their email and their website, and a motherboard you build with your own hands, down to one working transistor. Pick one.</p>
+          <ol class="wlist">
+            <li><button type="button" class="wrow" data-view="0"><span class="wrow__n">01</span><span class="wrow__t"><b>Pulse</b><small>Your camera is the sensor</small></span><span class="wrow__go" aria-hidden="true">→</span></button></li>
+            <li><button type="button" class="wrow" data-view="1"><span class="wrow__n">02</span><span class="wrow__t"><b>Till</b><small>Tap to pay, rehearsed</small></span><span class="wrow__go" aria-hidden="true">→</span></button></li>
+            <li><button type="button" class="wrow" data-view="2"><span class="wrow__n">03</span><span class="wrow__t"><b>Vortex Breath</b><small>One free minute</small></span><span class="wrow__go" aria-hidden="true">→</span></button></li>
+            <li><button type="button" class="wrow" data-view="3"><span class="wrow__n">04</span><span class="wrow__t"><b>Atlas</b><small>Philippines map</small></span><span class="wrow__go" aria-hidden="true">→</span></button></li>
+            <li><button type="button" class="wrow" data-view="4"><span class="wrow__n">05</span><span class="wrow__t"><b>Glassbox</b><small>Every app has secrets</small></span><span class="wrow__go" aria-hidden="true">→</span></button></li>
+            <li><button type="button" class="wrow" data-view="5"><span class="wrow__n">06</span><span class="wrow__t"><b>Art</b><small>Memento Mori</small></span><span class="wrow__go" aria-hidden="true">→</span></button></li>
+            <li><button type="button" class="wrow" data-view="6"><span class="wrow__n">07</span><span class="wrow__t"><b>Bootstrap Paradox</b><small>Who made the watch?</small></span><span class="wrow__go" aria-hidden="true">→</span></button></li>
+            <li><button type="button" class="wrow" data-view="7"><span class="wrow__n">08</span><span class="wrow__t"><b>Grandfather Paradox</b><small>Go back. Stop him.</small></span><span class="wrow__go" aria-hidden="true">→</span></button></li>
+            <li><button type="button" class="wrow" data-view="8"><span class="wrow__n">09</span><span class="wrow__t"><b>vMessages</b><small>We do flash</small></span><span class="wrow__go" aria-hidden="true">→</span></button></li>
+            <li><button type="button" class="wrow" data-view="9"><span class="wrow__n">10</span><span class="wrow__t"><b>Depth of Field Simulator</b><small>See blur before you shoot</small></span><span class="wrow__go" aria-hidden="true">→</span></button></li>
+            <li><button type="button" class="wrow" data-view="10"><span class="wrow__n">11</span><span class="wrow__t"><b>Flighthouse Media</b><small>In partnership with Flighthouse Media</small></span><span class="wrow__go" aria-hidden="true">→</span></button></li>
+            <li><button type="button" class="wrow" data-view="11"><span class="wrow__n">12</span><span class="wrow__t"><b>The Board</b><small>Build it yourself</small></span><span class="wrow__go" aria-hidden="true">→</span></button></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Index panel -->
+      <div class="panel" id="panel-index" role="dialog" aria-modal="true" aria-labelledby="appsH" hidden style="--pb:#EE7A3C;--pi:#1D0E05">
+        <div class="panel__bar">
+          <span class="panel__num">03 · Index · 13 apps + art</span>
+          <button type="button" class="panel__close" data-close aria-label="Close">✕</button>
+        </div>
+        <div class="panel__scroll">
+          <h2 class="panel__h" id="appsH">Everything in the Studio</h2>
+          <p class="panel__lead">Each app has a short page that says what it is, and the app itself one click further. No sign-up, no price.</p>
+          <div class="irows">
+            <article class="irow" id="pulse-card">
+              <a class="irow__img" href="../pulse/" tabindex="-1" aria-hidden="true"><img src="img/feat-pulse.webp" alt="" width="1280" height="800" loading="lazy"></a>
+              <div class="irow__body">
+                <p class="irow__kick">Studio demo · Your camera is the sensor</p>
+                <p class="irow__badge"><span>SOLD · NOV 2, 2026</span></p>
+                <h3 class="irow__title"><a href="../pulse/demo/" target="_blank" rel="noopener">Pulse</a></h3>
+                <p>Finger, flashlight, heartbeat — live. Heart rate, pulse waveform, and honest estimates, right from your phone camera. The Pulse idea has been sold — the demo stays up as a portfolio piece, so you can still try it.</p>
+                <div class="irow__links"><a class="pill pill--fill" href="../pulse/demo/" target="_blank" rel="noopener">Try it<span class="sr-only"> (opens in a new tab)</span></a><a class="pill" href="../pulse/">About</a></div>
+              </div>
+            </article>
+            <article class="irow" id="vmessages-card">
+              <a class="irow__img" href="../vmessages/" tabindex="-1" aria-hidden="true"><img src="img/feat-vmessages.webp" alt="" width="1280" height="800" loading="lazy"></a>
+              <div class="irow__body">
+                <p class="irow__kick">Studio beta · Your flashlight, in Morse</p>
+                <h3 class="irow__title"><a href="../vmessages/">vMessages</a></h3>
+                <p>Type a message and your phone blinks it out in Morse — the real torch where your browser allows it, a full-screen flash everywhere else. Tap out your own code on the key, and point your camera at a flashing light to read one back.</p>
+                <div class="irow__links"><a class="pill pill--fill" href="../vmessages/app/">Open the app</a><a class="pill" href="../vmessages/">About</a></div>
+              </div>
+            </article>
+            <article class="irow" id="business-tools">
+              <a class="irow__img" href="../till/" tabindex="-1" aria-hidden="true"><img src="img/feat-till.webp" alt="" width="1280" height="800" loading="lazy"></a>
+              <div class="irow__body">
+                <p class="irow__kick">Business tools · Tap to pay, rehearsed</p>
+                <h3 class="irow__title"><a href="../till/">Till</a></h3>
+                <p>Key a sale, add a tip, see the 1.99% fee before anyone taps. A rehearsal, so nothing is charged.</p>
+                <div class="irow__links"><a class="pill pill--fill" href="../till/register/">Open the app</a><a class="pill" href="../till/">About</a></div>
+              </div>
+            </article>
+            <article class="irow" id="wellness">
+              <a class="irow__img" href="../vortex-breath/" tabindex="-1" aria-hidden="true"><img src="img/feat-vortex-breath.webp" alt="" width="1280" height="800" loading="lazy"></a>
+              <div class="irow__body">
+                <p class="irow__kick">Wellness · One free minute</p>
+                <h3 class="irow__title"><a href="../vortex-breath/">Vortex Breath</a></h3>
+                <p>Breathe in and out with a golden spiral, 13 seconds down to 1, for exactly one minute.</p>
+                <div class="irow__links"><a class="pill pill--fill" href="../vortex-breath/practice/">Open the app</a><a class="pill" href="../vortex-breath/">About</a></div>
+              </div>
+            </article>
+            <article class="irow" id="maps-data">
+              <a class="irow__img" href="../archipelago/" tabindex="-1" aria-hidden="true"><img src="img/feat-atlas.webp" alt="" width="1280" height="800" loading="lazy"></a>
+              <div class="irow__body">
+                <p class="irow__kick">Maps &amp; data · Philippines map</p>
+                <h3 class="irow__title"><a href="../archipelago/">Atlas</a></h3>
+                <p>Seventeen regions, five readings. Switch the metric and the whole map recolors. Tap any region.</p>
+                <div class="irow__links"><a class="pill pill--fill" href="../archipelago/app.html">Open the app</a><a class="pill" href="../archipelago/">About</a></div>
+              </div>
+            </article>
+            <article class="irow" id="paradoxes">
+              <a class="irow__img" href="../dichotomy-zeno/" tabindex="-1" aria-hidden="true"><img src="img/feat-dichotomy-zeno.webp" alt="" width="1280" height="800" loading="lazy"></a>
+              <div class="irow__body">
+                <p class="irow__kick">Paradoxes · Zeno's paradox</p>
+                <h3 class="irow__title"><a href="../dichotomy-zeno/">Dichotomy Zeno</a></h3>
+                <p>Halve the gap between your thumb and finger, again and again. It never closes.</p>
+                <div class="irow__links"><a class="pill pill--fill" href="../dichotomy-zeno/play/">Open the app</a><a class="pill" href="../dichotomy-zeno/">About</a></div>
+              </div>
+            </article>
+            <article class="irow">
+              <a class="irow__img" href="../ship-of-theseus/" tabindex="-1" aria-hidden="true"><img src="img/feat-ship-of-theseus.webp" alt="" width="1280" height="800" loading="lazy"></a>
+              <div class="irow__body">
+                <p class="irow__kick">Paradoxes · A paradox you can play</p>
+                <h3 class="irow__title"><a href="../ship-of-theseus/">Ship of Theseus</a></h3>
+                <p>Swap every plank, rebuild the old ones into a second ship, then decide which is the real one.</p>
+                <div class="irow__links"><a class="pill pill--fill" href="../ship-of-theseus/app/">Open the app</a><a class="pill" href="../ship-of-theseus/">About</a></div>
+              </div>
+            </article>
+            <article class="irow">
+              <a class="irow__img" href="../bootstrap-paradox/" tabindex="-1" aria-hidden="true"><img src="img/feat-bootstrap-paradox.webp" alt="" width="1280" height="800" loading="lazy"></a>
+              <div class="irow__body">
+                <p class="irow__kick">Paradoxes · A paradox you can play</p>
+                <h3 class="irow__title"><a href="../bootstrap-paradox/">Bootstrap Paradox</a></h3>
+                <p>A watch with no maker, passed hand to hand forever. Step into the loop and find where it came from.</p>
+                <div class="irow__links"><a class="pill pill--fill" href="../bootstrap-paradox/app/">Open the app</a><a class="pill" href="../bootstrap-paradox/">About</a></div>
+              </div>
+            </article>
+            <article class="irow">
+              <a class="irow__img" href="../marys-room/" tabindex="-1" aria-hidden="true"><img src="img/feat-marys-room.webp" alt="" width="1280" height="800" loading="lazy"></a>
+              <div class="irow__body">
+                <p class="irow__kick">Paradoxes · A paradox you can play</p>
+                <h3 class="irow__title"><a href="../marys-room/">Mary's Room</a></h3>
+                <p>She knows everything about color and has never seen it. Step into the room, then leave it.</p>
+                <div class="irow__links"><a class="pill pill--fill" href="../marys-room/app/">Open the app</a><a class="pill" href="../marys-room/">About</a></div>
+              </div>
+            </article>
+            <article class="irow">
+              <a class="irow__img" href="../grandfather-paradox/" tabindex="-1" aria-hidden="true"><img src="img/feat-grandfather-paradox.webp" alt="" width="1280" height="800" loading="lazy"></a>
+              <div class="irow__body">
+                <p class="irow__kick">Paradoxes · A paradox you can play</p>
+                <h3 class="irow__title"><a href="../grandfather-paradox/">Grandfather Paradox</a></h3>
+                <p>Go back to a 1950s Philippine town, meet your young Lolo face to face, and stop him — then watch the family photo erase itself.</p>
+                <div class="irow__links"><a class="pill pill--fill" href="../grandfather-paradox/play/">Open the app</a><a class="pill" href="../grandfather-paradox/">About</a></div>
+              </div>
+            </article>
+            <article class="irow" id="the-board">
+              <a class="irow__img" href="../the-board/" tabindex="-1" aria-hidden="true"><img src="img/feat-the-board.webp" alt="" width="1280" height="800" loading="lazy"></a>
+              <div class="irow__body">
+                <p class="irow__kick">How things work · Hardware, first principles</p>
+                <h3 class="irow__title"><a href="../the-board/">The Board</a></h3>
+                <p>Build a real rig with your own hands — seat the CPU, pair the RAM in the right slots, wire the power, press the button and get graded by the POST. Then trace the power from the wall to the chip, and zoom down to one working transistor you flip yourself.</p>
+                <div class="irow__links"><a class="pill pill--fill" href="../the-board/play/">Open the app</a><a class="pill" href="../the-board/">About</a></div>
+              </div>
+            </article>
+            <article class="irow" id="glassbox">
+              <a class="irow__img" href="glassbox/" tabindex="-1" aria-hidden="true"><img src="img/feat-glassbox.webp" alt="" width="1280" height="800" loading="lazy"></a>
+              <div class="irow__body">
+                <p class="irow__kick">Investigations · We reverse engineer any software</p>
+                <h3 class="irow__title"><a href="glassbox/">Glassbox</a></h3>
+                <p>Every app has secrets. Hand it any software and see everything it's really doing.</p>
+                <div class="irow__links"><a class="pill pill--fill" href="glassbox/">About</a></div>
+              </div>
+            </article>
+            <article class="irow" id="depth-of-field-card" style="--c:#A78BFA">
+              <a class="irow__img" href="../depth-of-field/" tabindex="-1" aria-hidden="true"><img src="img/feat-depth-of-field.webp" alt="" width="1280" height="800" loading="lazy"></a>
+              <div class="irow__body">
+                <p class="irow__kick">Studio tool · See blur before you shoot</p>
+                <h3 class="irow__title"><a href="../depth-of-field/">Depth of Field Simulator</a></h3>
+                <p>Why do pro photos melt the background while yours stays busy? Drag the sliders — focal length, aperture, distance, sensor size — and watch the blur change in real time. The camera lesson you can play with.</p>
+                <div class="irow__links"><a class="pill pill--fill" href="../depth-of-field/">Open the tool</a></div>
+              </div>
+            </article>
+            <article class="irow" id="flighthouse-card" style="--c:#C9F158">
+              <a class="irow__img" href="../flighthouse/" tabindex="-1" aria-hidden="true"><img src="img/feat-flighthouse.webp" alt="" width="1280" height="800" loading="lazy"></a>
+              <div class="irow__body">
+                <p class="irow__kick">Client work · Their OpenClaw bot, their stack</p>
+                <h3 class="irow__title"><a href="../flighthouse/">Flighthouse Media</a></h3>
+                <p>A social-first media house runs an OpenClaw bot on their own stack — we don't touch it — and it automates their email and handles their website. In partnership with <a href="https://flighthousemedia.com" target="_blank" rel="noopener">Flighthouse Media</a>. The page tells the story at its true size, with the Studio's dance work alongside.</p>
+                <div class="irow__links"><a class="pill pill--fill" href="../flighthouse/">See the page</a></div>
+              </div>
+            </article>
+            <article class="irow" id="art">
+              <a class="irow__img" href="art/" tabindex="-1" aria-hidden="true"><img src="art/drawing-04.webp" alt="" loading="lazy"></a>
+              <div class="irow__body">
+                <p class="irow__kick">Art · Ink on paper · 2026</p>
+                <h3 class="irow__title"><a href="art/">Memento Mori</a></h3>
+                <p>Dom's own drawings, a series in black and white. The whole wall is on the Art page.</p>
+                <div class="irow__links"><a class="pill pill--fill" href="art/">See the art</a></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finale panel -->
+      <div class="panel" id="panel-finale" role="dialog" aria-modal="true" aria-labelledby="riseH" hidden style="--pb:#100E0C;--pi:#F2ECE2">
+        <div class="panel__bar">
+          <span class="panel__num">05</span>
+          <button type="button" class="panel__close" data-close aria-label="Close">✕</button>
+        </div>
+        <div class="panel__scroll panel__scroll--center">
+          <h2 class="panel__h panel__h--mega" id="riseH">Stand up 8</h2>
+          <p class="panel__lead">Fall down seven. Stand up eight.</p>
+          <div class="panel__row">
+            <button type="button" class="pill pill--fill" data-open-panel="panel-index">Every app ↓</button>
+            <a class="pill" href="art/">See the art</a>
+          </div>
+          <img class="panel__fig panel__fig--fin" src="assets/figure-finale.webp" width="1200" height="2000" alt="" aria-hidden="true">
+        </div>
+      </div>
+
+      <!-- Contact panel -->
+      <div class="panel" id="panel-contact" role="dialog" aria-modal="true" aria-labelledby="contactH" hidden style="--pb:#E9E2D4;--pi:#171310">
+        <div class="panel__bar">
+          <span class="panel__num">06 · Write</span>
+          <button type="button" class="panel__close" data-close aria-label="Close">✕</button>
+        </div>
+        <div class="panel__scroll">
+          <h2 class="panel__h" id="contactH">Contact</h2>
+          <p class="panel__lead">Found a bug, have an idea, or want an app or a map of your own? Write. We answer by email.</p>
+          <form id="letter" class="letter">
+            <div class="letter__two">
+              <label><span>Your name</span><input name="name" autocomplete="name"></label>
+              <label><span>About</span>
+                <select name="about">
+                  <option>Studio in general</option>
+                  <option>Dichotomy Zeno</option>
+                  <option>Ship of Theseus</option>
+                  <option>Mary's Room</option>
+                  <option>Grandfather Paradox</option>
+                  <option>Vortex Breath</option>
+                  <option>Atlas</option>
+                  <option>Till</option>
+                  <option>Pulse</option>
+                  <option>Depth of Field Simulator</option>
+                  <option>Flighthouse Media</option>
+                  <option>Art</option>
+                  <option>Something of my own</option>
+                </select>
+              </label>
+            </div>
+            <label><span>Your note</span><textarea name="note" required placeholder="What worked, what broke, what should exist…"></textarea></label>
+            <div><button class="pill pill--fill" type="submit">Open a letter</button></div>
+            <p class="fine">This opens your email to <a href="mailto:nuguidd@icloud.com?cc=nuguiddom@gmail.com&amp;subject=7EightMade%20Studio">nuguidd@icloud.com</a>, with a copy to nuguiddom@gmail.com.</p>
+          </form>
+        </div>
+      </div>
+
+      <!-- ======= WORK VIEWER (Featured gallery) ======= -->
+      <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
+        <img class="viewer__img" id="viewerImg" src="" alt="">
+        <div class="viewer__shade" aria-hidden="true"></div>
+        <div class="viewer__top">
+          <div class="viewer__nav">
+            <button type="button" class="viewer__btn" id="viewerPrev" aria-label="Previous work">←</button>
+            <span class="viewer__count" id="viewerCount">01 / 12</span>
+            <button type="button" class="viewer__btn" id="viewerNext" aria-label="Next work">→</button>
+          </div>
+          <button type="button" class="viewer__btn" id="viewerClose" aria-label="Close viewer">✕</button>
+        </div>
+        <div class="viewer__body">
+          <h3 class="viewer__title" id="viewerTitle"></h3>
+          <p class="viewer__tag" id="viewerTag"></p>
+          <p class="viewer__meta" id="viewerMeta"></p>
+          <a class="pill pill--fill viewer__open" id="viewerOpen" href="#">Open →</a>
+        </div>
+      </div>
+
     </div>
-
-    <!-- 2 · Featured works: the diamond -->
-    <section class="pinsec works" id="works" data-pin="works" aria-labelledby="worksH">
-      <div class="pin">
-        <div class="works__grid">
-          <div class="works__text">
-            <p class="eyebrow">Featured · 12</p>
-            <h2 class="sec" id="worksH">Twelve works</h2>
-            <p class="lead">A heartbeat read by your phone camera, a register you can rehearse on, a one-minute breath, a map of the Philippines, a way to see inside any software, a wall of ink drawings, a time loop with no beginning, a trip back to a 1950s Philippine town to stop your own grandfather, a flashlight that speaks in Morse, a camera lesson that shows you blur before you shoot, and a media house whose Claude bot, running on their own stack, handles their email and their website, and a motherboard you build with your own hands, down to one working transistor. Pick one.</p>
-            <ol class="works__list">
-              <li><a href="../pulse/"><span>01</span> Pulse</a></li>
-              <li><a href="../till/"><span>02</span> Till</a></li>
-              <li><a href="../vortex-breath/"><span>03</span> Vortex Breath</a></li>
-              <li><a href="../archipelago/"><span>04</span> Atlas</a></li>
-              <li><a href="glassbox/"><span>05</span> Glassbox</a></li>
-              <li><a href="art/"><span>06</span> Art</a></li>
-              <li><a href="../bootstrap-paradox/"><span>07</span> Bootstrap Paradox</a></li>
-              <li><a href="../grandfather-paradox/"><span>08</span> Grandfather Paradox</a></li>
-              <li><a href="../vmessages/"><span>09</span> vMessages</a></li>
-              <li><a href="../depth-of-field/"><span>10</span> Depth of Field Simulator</a></li>
-              <li><a href="../flighthouse/"><span>11</span> Flighthouse Media</a></li>
-              <li><a href="../the-board/"><span>12</span> The Board</a></li>
-            </ol>
-          </div>
-          <div class="diamond" id="diamond">
-            <a class="tile" href="../pulse/" style="--c:var(--pulse)" data-pos="top" tabindex="-1" aria-hidden="true">
-              <span class="tile__in"><img src="img/feat-pulse.webp" alt="" width="1280" height="800"><span class="tile__lab"><b>Pulse</b><small>Your camera is the sensor</small></span></span>
-            </a>
-            <a class="tile" href="../vortex-breath/" style="--c:var(--vortex)" data-pos="left" tabindex="-1" aria-hidden="true">
-              <span class="tile__in"><img src="img/feat-vortex-breath.webp" alt="" width="1280" height="800"><span class="tile__lab"><b>Vortex Breath</b><small>One free minute</small></span></span>
-            </a>
-            <a class="tile" href="../archipelago/" style="--c:var(--atlas)" data-pos="right" tabindex="-1" aria-hidden="true">
-              <span class="tile__in"><img src="img/feat-atlas.webp" alt="" width="1280" height="800"><span class="tile__lab"><b>Atlas</b><small>Philippines map</small></span></span>
-            </a>
-            <a class="tile" href="art/" style="--c:var(--art)" data-pos="bottomL" tabindex="-1" aria-hidden="true">
-              <span class="tile__in"><img src="art/drawing-03.webp" alt="" width="800" height="1000"><span class="tile__lab"><b>Art</b><small>Memento Mori</small></span></span>
-            </a>
-            <a class="tile" href="../till/" style="--c:var(--till)" data-pos="centerL" tabindex="-1" aria-hidden="true">
-              <span class="tile__in"><img src="img/feat-till.webp" alt="" width="1280" height="800"><span class="tile__lab"><b>Till</b><small>Tap to pay, rehearsed</small></span></span>
-            </a>
-            <a class="tile" href="../depth-of-field/" style="--c:#A78BFA" data-pos="centerR" tabindex="-1" aria-hidden="true">
-              <span class="tile__in"><img src="img/feat-depth-of-field.webp" alt="" width="1280" height="800"><span class="tile__lab"><b>Depth of Field</b><small>See blur before you shoot</small></span></span>
-            </a>
-            <a class="tile" href="../flighthouse/" style="--c:#C9F158" data-pos="bottomR" tabindex="-1" aria-hidden="true">
-              <span class="tile__in"><img src="img/feat-flighthouse.webp" alt="" width="1280" height="800"><span class="tile__lab"><b>Flighthouse</b><small>In partnership with Flighthouse Media</small></span></span>
-            </a>
-            <a class="tile" href="glassbox/" style="--c:var(--glassbox)" data-pos="sat5" tabindex="-1" aria-hidden="true">
-              <span class="tile__in"><img src="img/feat-glassbox.webp" alt="" width="1280" height="800"><span class="tile__lab"><b>Glassbox</b><small>Every app has secrets</small></span></span>
-            </a>
-            <a class="tile" href="../bootstrap-paradox/" style="--c:var(--paradox)" data-pos="sat6" tabindex="-1" aria-hidden="true">
-              <span class="tile__in"><img src="img/feat-bootstrap-paradox.webp" alt="" width="1280" height="800"><span class="tile__lab"><b>Bootstrap Paradox</b><small>Who made the watch?</small></span></span>
-            </a>
-            <a class="tile" href="../grandfather-paradox/" style="--c:#4338ca" data-pos="sat3" tabindex="-1" aria-hidden="true">
-              <span class="tile__in"><img src="img/feat-grandfather-paradox.webp" alt="" width="1280" height="800"><span class="tile__lab"><b>Grandfather Paradox</b><small>Go back. Stop him.</small></span></span>
-            </a>
-            <a class="tile" href="../vmessages/" style="--c:var(--morse)" data-pos="sat4" tabindex="-1" aria-hidden="true">
-              <span class="tile__in"><img src="img/feat-vmessages.webp" alt="" width="1280" height="800"><span class="tile__lab"><b>vMessages</b><small>We do flash</small></span></span>
-            </a>
-            <a class="tile" href="../the-board/" style="--c:var(--board)" data-pos="bottom" tabindex="-1" aria-hidden="true">
-              <span class="tile__in"><img src="img/feat-the-board.webp" alt="" width="1280" height="800"><span class="tile__lab"><b>The Board</b><small>Build it yourself</small></span></span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3 · About: text scrub -->
-    <section class="pinsec scrub" id="about" data-pin="scrub" aria-labelledby="aboutH">
-      <div class="pin">
-        <div class="scrub__in">
-          <h2 class="eyebrow" id="aboutH">About the Studio</h2>
-          <p class="scrub__text">
-            <span class="ln">This is the Studio.</span>
-            <span class="ln">Dom's side projects, made in the open.</span>
-            <span class="ln">Free apps that turn an idea into an instrument.</span>
-            <span class="ln">Ink drawings, hung on their own wall.</span>
-            <span class="ln">No sign-up. No price.</span>
-            <span class="ln">The free side of 7EightMade, separate from the consulting.</span>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 · Finale -->
-    <section class="pinsec finale" id="rise" data-pin="finale" aria-labelledby="riseH">
-      <div class="pin">
-        <div class="finale__glow" data-fx="glow" aria-hidden="true"></div>
-        <h2 class="finale__big" id="riseH" data-fx="bigRise">Stand up 8</h2>
-        <span class="finale__fig" aria-hidden="true"><img class="finale__fig-shadow" src="assets/figure-finale-shadow.webp" width="1480" height="2280" alt=""><img class="finale__fig-img" src="assets/figure-finale.webp" width="1200" height="2000" alt=""></span>
-        <div class="finale__row" data-fx="finRow">
-          <a class="pill pill--fill" href="#apps">Every app ↓</a>
-          <a class="pill" href="art/">See the art</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5 · Full index -->
-    <section class="index wrap" id="apps" aria-labelledby="appsH">
-      <div class="index__head">
-        <p class="eyebrow">Index · 13 apps + art</p>
-        <h2 class="sec" id="appsH">Everything in the Studio</h2>
-        <p class="lead">Each app has a short page that says what it is, and the app itself one click further. No sign-up, no price.</p>
-      </div>
-
-      <div class="cards index__cards">
-        <article id="pulse-card" class="card card--pulse">
-            <a class="card__img" href="../pulse/" tabindex="-1" aria-hidden="true"><img src="img/feat-pulse.webp" alt="" width="1280" height="800" loading="lazy"></a>
-            <div class="card__body">
-              <p class="card__kick">Studio demo · Your camera is the sensor</p>
-              <p style="margin:10px 0 2px"><span style="display:inline-block;background:#2f6bff;color:#fff;font-weight:700;font-size:12px;letter-spacing:2px;padding:5px 12px;border-radius:999px">SOLD · NOV 2, 2026</span></p>
-              <h3 class="card__title"><a href="../pulse/demo/" target="_blank" rel="noopener">Pulse</a></h3>
-              <p>Finger, flashlight, heartbeat — live. Heart rate, pulse waveform, and honest estimates, right from your phone camera. The Pulse idea has been sold — the demo stays up as a portfolio piece, so you can still try it.</p>
-              <div class="card__links"><a class="pill pill--fill" href="../pulse/demo/" target="_blank" rel="noopener">Try it<span class="sr-only"> (opens in a new tab)</span></a><a class="pill" href="../pulse/">About</a></div>
-            </div>
-          </article>
-        <article id="vmessages-card" class="card card--morse">
-            <a class="card__img" href="../vmessages/" tabindex="-1" aria-hidden="true"><img src="img/feat-vmessages.webp" alt="" width="1280" height="800" loading="lazy"></a>
-            <div class="card__body">
-              <p class="card__kick">Studio beta · Your flashlight, in Morse</p>
-              <h3 class="card__title"><a href="../vmessages/">vMessages</a></h3>
-              <p>Type a message and your phone blinks it out in Morse — the real torch where your browser allows it, a full-screen flash everywhere else. Tap out your own code on the key, and point your camera at a flashing light to read one back.</p>
-              <div class="card__links"><a class="pill pill--fill" href="../vmessages/app/">Open the app</a><a class="pill" href="../vmessages/">About</a></div>
-            </div>
-          </article>
-        <article id="business-tools" class="card card--till">
-            <a class="card__img" href="../till/" tabindex="-1" aria-hidden="true"><img src="img/feat-till.webp" alt="" width="1280" height="800" loading="lazy"></a>
-            <div class="card__body">
-              <p class="card__kick">Business tools · Tap to pay, rehearsed</p>
-              <h3 class="card__title"><a href="../till/">Till</a></h3>
-              <p>Key a sale, add a tip, see the 1.99% fee before anyone taps. A rehearsal, so nothing is charged.</p>
-              <div class="card__links"><a class="pill pill--fill" href="../till/register/">Open the app</a><a class="pill" href="../till/">About</a></div>
-            </div>
-          </article>
-        <article id="wellness" class="card card--vortex">
-            <a class="card__img" href="../vortex-breath/" tabindex="-1" aria-hidden="true"><img src="img/feat-vortex-breath.webp" alt="" width="1280" height="800" loading="lazy"></a>
-            <div class="card__body">
-              <p class="card__kick">Wellness · One free minute</p>
-              <h3 class="card__title"><a href="../vortex-breath/">Vortex Breath</a></h3>
-              <p>Breathe in and out with a golden spiral, 13 seconds down to 1, for exactly one minute.</p>
-              <div class="card__links"><a class="pill pill--fill" href="../vortex-breath/practice/">Open the app</a><a class="pill" href="../vortex-breath/">About</a></div>
-            </div>
-          </article>
-        <article id="maps-data" class="card card--atlas">
-            <a class="card__img" href="../archipelago/" tabindex="-1" aria-hidden="true"><img src="img/feat-atlas.webp" alt="" width="1280" height="800" loading="lazy"></a>
-            <div class="card__body">
-              <p class="card__kick">Maps &amp; data · Philippines map</p>
-              <h3 class="card__title"><a href="../archipelago/">Atlas</a></h3>
-              <p>Seventeen regions, five readings. Switch the metric and the whole map recolors. Tap any region.</p>
-              <div class="card__links"><a class="pill pill--fill" href="../archipelago/app.html">Open the app</a><a class="pill" href="../archipelago/">About</a></div>
-            </div>
-          </article>
-        <article id="paradoxes" class="card card--zeno">
-            <a class="card__img" href="../dichotomy-zeno/" tabindex="-1" aria-hidden="true"><img src="img/feat-dichotomy-zeno.webp" alt="" width="1280" height="800" loading="lazy"></a>
-            <div class="card__body">
-              <p class="card__kick">Paradoxes · Zeno's paradox</p>
-              <h3 class="card__title"><a href="../dichotomy-zeno/">Dichotomy Zeno</a></h3>
-              <p>Halve the gap between your thumb and finger, again and again. It never closes.</p>
-              <div class="card__links"><a class="pill pill--fill" href="../dichotomy-zeno/play/">Open the app</a><a class="pill" href="../dichotomy-zeno/">About</a></div>
-            </div>
-          </article>
-        <article class="card card--theseus">
-            <a class="card__img" href="../ship-of-theseus/" tabindex="-1" aria-hidden="true"><img src="img/feat-ship-of-theseus.webp" alt="" width="1280" height="800" loading="lazy"></a>
-            <div class="card__body">
-              <p class="card__kick">Paradoxes · A paradox you can play</p>
-              <h3 class="card__title"><a href="../ship-of-theseus/">Ship of Theseus</a></h3>
-              <p>Swap every plank, rebuild the old ones into a second ship, then decide which is the real one.</p>
-              <div class="card__links"><a class="pill pill--fill" href="../ship-of-theseus/app/">Open the app</a><a class="pill" href="../ship-of-theseus/">About</a></div>
-            </div>
-          </article>
-        <article class="card card--paradox">
-            <a class="card__img" href="../bootstrap-paradox/" tabindex="-1" aria-hidden="true"><img src="img/feat-bootstrap-paradox.webp" alt="" width="1280" height="800" loading="lazy"></a>
-            <div class="card__body">
-              <p class="card__kick">Paradoxes · A paradox you can play</p>
-              <h3 class="card__title"><a href="../bootstrap-paradox/">Bootstrap Paradox</a></h3>
-              <p>A watch with no maker, passed hand to hand forever. Step into the loop and find where it came from.</p>
-              <div class="card__links"><a class="pill pill--fill" href="../bootstrap-paradox/app/">Open the app</a><a class="pill" href="../bootstrap-paradox/">About</a></div>
-            </div>
-          </article>
-        <article class="card card--paradox">
-            <a class="card__img" href="../marys-room/" tabindex="-1" aria-hidden="true"><img src="img/feat-marys-room.webp" alt="" width="1280" height="800" loading="lazy"></a>
-            <div class="card__body">
-              <p class="card__kick">Paradoxes · A paradox you can play</p>
-              <h3 class="card__title"><a href="../marys-room/">Mary's Room</a></h3>
-              <p>She knows everything about color and has never seen it. Step into the room, then leave it.</p>
-              <div class="card__links"><a class="pill pill--fill" href="../marys-room/app/">Open the app</a><a class="pill" href="../marys-room/">About</a></div>
-            </div>
-          </article>
-        <article class="card card--paradox">
-            <a class="card__img" href="../grandfather-paradox/" tabindex="-1" aria-hidden="true"><img src="img/feat-grandfather-paradox.webp" alt="" width="1280" height="800" loading="lazy"></a>
-            <div class="card__body">
-              <p class="card__kick">Paradoxes · A paradox you can play</p>
-              <h3 class="card__title"><a href="../grandfather-paradox/">Grandfather Paradox</a></h3>
-              <p>Go back to a 1950s Philippine town, meet your young Lolo face to face, and stop him — then watch the family photo erase itself.</p>
-              <div class="card__links"><a class="pill pill--fill" href="../grandfather-paradox/play/">Open the app</a><a class="pill" href="../grandfather-paradox/">About</a></div>
-            </div>
-          </article>
-        <article id="the-board" class="card card--board">
-            <a class="card__img" href="../the-board/" tabindex="-1" aria-hidden="true"><img src="img/feat-the-board.webp" alt="" width="1280" height="800" loading="lazy"></a>
-            <div class="card__body">
-              <p class="card__kick">How things work · Hardware, first principles</p>
-              <h3 class="card__title"><a href="../the-board/">The Board</a></h3>
-              <p>Build a real rig with your own hands — seat the CPU, pair the RAM in the right slots, wire the power, press the button and get graded by the POST. Then trace the power from the wall to the chip, and zoom down to one working transistor you flip yourself.</p>
-              <div class="card__links"><a class="pill pill--fill" href="../the-board/play/">Open the app</a><a class="pill" href="../the-board/">About</a></div>
-            </div>
-          </article>
-          <article id="glassbox" class="card card--glassbox">
-            <a class="card__img" href="glassbox/" tabindex="-1" aria-hidden="true"><img src="img/feat-glassbox.webp" alt="" width="1280" height="800" loading="lazy"></a>
-            <div class="card__body">
-              <p class="card__kick">Investigations · We reverse engineer any software</p>
-              <h3 class="card__title"><a href="glassbox/">Glassbox</a></h3>
-              <p>Every app has secrets. Hand it any software and see everything it's really doing.</p>
-              <div class="card__links"><a class="pill pill--fill" href="glassbox/">About</a></div>
-            </div>
-          </article>
-        <article id="depth-of-field-card" class="card" style="--c:#A78BFA">
-            <a class="card__img" href="../depth-of-field/" tabindex="-1" aria-hidden="true"><img src="img/feat-depth-of-field.webp" alt="" width="1280" height="800" loading="lazy"></a>
-            <div class="card__body">
-              <p class="card__kick">Studio tool · See blur before you shoot</p>
-              <h3 class="card__title"><a href="../depth-of-field/">Depth of Field Simulator</a></h3>
-              <p>Why do pro photos melt the background while yours stays busy? Drag the sliders — focal length, aperture, distance, sensor size — and watch the blur change in real time. The camera lesson you can play with.</p>
-              <div class="card__links"><a class="pill pill--fill" href="../depth-of-field/">Open the tool</a></div>
-            </div>
-          </article>
-        <article id="flighthouse-card" class="card" style="--c:#C9F158">
-            <a class="card__img" href="../flighthouse/" tabindex="-1" aria-hidden="true"><img src="img/feat-flighthouse.webp" alt="" width="1280" height="800" loading="lazy"></a>
-            <div class="card__body">
-              <p class="card__kick">Client work · Their Claude bot, their stack</p>
-              <h3 class="card__title"><a href="../flighthouse/">Flighthouse Media</a></h3>
-              <p>A social-first media house runs a Claude bot on their own stack — we don't touch it — and it automates their email and handles their website. In partnership with <a href="https://flighthousemedia.com" target="_blank" rel="noopener">Flighthouse Media</a>. The page tells the story at its true size, with the Studio's dance work alongside.</p>
-              <div class="card__links"><a class="pill pill--fill" href="../flighthouse/">See the page</a></div>
-            </div>
-          </article>
-        <article id="art" class="card card--art">
-            <a class="card__img" href="art/" tabindex="-1" aria-hidden="true"><img src="art/drawing-04.webp" alt="" loading="lazy"></a>
-            <div class="card__body">
-              <p class="card__kick">Art · Ink on paper · 2026</p>
-              <h3 class="card__title"><a href="art/">Memento Mori</a></h3>
-              <p>Dom's own drawings, a series in black and white. The whole wall is on the Art page.</p>
-              <div class="card__links"><a class="pill pill--fill" href="art/">See the art</a></div>
-            </div>
-          </article>
-      </div>
-    </section>
-
-    <!-- 6 · Contact -->
-    <section class="contact wrap" id="contact" aria-labelledby="contactH">
-      <p class="eyebrow">Write</p>
-      <h2 class="sec" id="contactH">Contact</h2>
-      <p class="lead">Found a bug, have an idea, or want an app or a map of your own? Write. We answer by email.</p>
-      <form id="letter">
-        <div class="two">
-          <label><span>Your name</span><input name="name" autocomplete="name"></label>
-          <label><span>About</span>
-            <select name="about">
-              <option>Studio in general</option>
-              <option>Dichotomy Zeno</option>
-              <option>Ship of Theseus</option>
-              <option>Mary's Room</option>
-              <option>Grandfather Paradox</option>
-              <option>Vortex Breath</option>
-              <option>Atlas</option>
-              <option>Till</option>
-              <option>Pulse</option>
-              <option>Depth of Field Simulator</option>
-              <option>Flighthouse Media</option>
-              <option>Art</option>
-              <option>Something of my own</option>
-            </select>
-          </label>
-        </div>
-        <label><span>Your note</span><textarea name="note" required placeholder="What worked, what broke, what should exist…"></textarea></label>
-        <div><button class="pill pill--fill" type="submit">Open a letter</button></div>
-        <p class="fine">This opens your email to <a href="mailto:nuguidd@icloud.com?cc=nuguiddom@gmail.com&amp;subject=7EightMade%20Studio">nuguidd@icloud.com</a>, with a copy to nuguiddom@gmail.com.</p>
-      </form>
-    </section>
   </main>
 
   <footer class="sfoot">
@@ -412,7 +425,7 @@
   </footer>
 
   <script src="intro.js" defer></script>
-  <script src="home.js" defer></script>
+  <script src="board.js" defer></script>
 
 <!-- 7EightMade analytics: Cloudflare Web Analytics (privacy-friendly, no cookies). Token goes in on setup. -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "CF_BEACON_TOKEN_PASTE_HERE"}'></script>
