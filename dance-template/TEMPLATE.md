@@ -15,15 +15,6 @@ not a shared skin. The three template files (`dance.css`,
 `motion.css`, `motion.js`) are loaded by the Studios page unchanged;
 its content differs only in markup.
 
-**Scope update (Dom, Dec 25, 2026, late — via the YouTube Producer
-chat):** "The studio website template I want that for our
-consultation website. Don't lose anything." The consultation
-landing (repo root) now ALSO loads this template, from its own
-copy in `/dance-template/` at the repo root, with its own wheel
-strip/loop/poster built from consultation panels and its own
-wheel aria-label in `motion.js`. `/studio/` and `/flighthouse/`
-still keep their own distinct looks.
-
 ## Files
 
 - `dance.css` — tokens + all components below.
@@ -163,6 +154,29 @@ frame-sampled at 2 fps and measured):
    canvas renderer remains in motion.js as the fallback if the
    video cannot play. If the strip is ever rebuilt, the loop video
    must be re-rendered from the new strip.
+   Scroll-chop update (Dec 25, 2026, after Dom's second verdict —
+   "that scrolling section still kind of choppy," measured DURING
+   scroll on the phone profile this time): the wheel video itself
+   was the wheel-section cost (pausing it took wheel-section
+   scroll from ~28 fps with long tasks to ~45 fps with none), and
+   the rest of the page's scroll long tasks were the combined
+   paint cost of the live photo filters, the blend-mode collage
+   word, the always-running marquee, and reveal transitions.
+   Shipped fixes, look unchanged: (a) motion.js pauses the wheel
+   video, the canvas fallback, and (via an .is-scrolling class on
+   <html>) the marquee and CSS drum WHILE the page is scrolling,
+   resuming ~200 ms after the gesture ends; (b) viewports up to
+   1000 px get a mobile-weight loop — a centre crop of the same
+   revolution at the same scale (`shared/wheel-loop-mobile.mp4`,
+   2000×840, element geometry 1000×420 CSS px, poster
+   `shared/wheel-poster-mobile.jpg`) — 46% fewer decoded pixels
+   and a ~half-size composited layer; (c) the collage and
+   floor-strip photos carry their CSS filter treatments BAKED
+   into the served files (`assets/room-back-display.jpg`,
+   `assets/room-front-display.jpg`), and the two filter rules are
+   gone from dance.css. If the strip is rebuilt, re-render BOTH
+   loops (the mobile file is a centre crop of the desktop loop:
+   crop 2000×840 at 560,80 from the 3120×1000 master).
 2. **Wrap Drift** — the badge line as a flattened drum surface: constant
    linear travel, seamless −50% loop (content duplicated once by JS),
    30 s cycle. Same constant-speed law as the drum, no easing.
