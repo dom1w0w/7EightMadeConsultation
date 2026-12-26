@@ -51,6 +51,25 @@
 
   /* ---------------- Panels ---------------- */
   var openState = null; // { panel, face }
+  // Page chrome that must not stay reachable while a modal panel/viewer is
+  // open (the board itself is inerted in openPanel; the header, banner and
+  // footer were not — keyboard focus escaped the dialog into them).
+  var pageChrome = [].slice.call(document.querySelectorAll("a.skip, header.snav, #vmessages-banner, footer.sfoot"));
+
+  function dialogFocusables(root) {
+    return [].slice.call(root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), .panel__scroll')).filter(function (el) {
+      return el.getClientRects().length > 0;
+    });
+  }
+  function trapTab(e, root) {
+    var items = dialogFocusables(root);
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    var active = document.activeElement;
+    if (!root.contains(active)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+    else if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+  }
 
   function tileRectFor(panel) {
     var face = board.querySelector('[data-panel="' + panel.id + '"]');
@@ -77,6 +96,7 @@
     panel.classList.add("open");
     panel.style.transform = "";
     board.setAttribute("inert", "");
+    pageChrome.forEach(function (el) { el.setAttribute("inert", ""); });
     if (face) face.setAttribute("aria-expanded", "true");
     openState = { panel: panel, face: face || board.querySelector('[data-panel="' + panel.id + '"]') };
     var closeBtn = panel.querySelector("[data-close]");
@@ -88,6 +108,7 @@
     var panel = openState.panel, face = openState.face;
     openState = null;
     board.removeAttribute("inert");
+    pageChrome.forEach(function (el) { el.removeAttribute("inert"); });
     if (face) {
       face.setAttribute("aria-expanded", "false");
       face.focus({ preventScroll: true });
@@ -155,7 +176,7 @@
   var vMeta = document.getElementById("viewerMeta");
   var vCount = document.getElementById("viewerCount");
   var vOpen = document.getElementById("viewerOpen");
-  var current = 0, viewerOpen = false, lastRow = null;
+  var current = 0, viewerOpen = false, lastRow = null, viewerHost = null;
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function showWork(i) {
@@ -181,11 +202,14 @@
     void viewer.offsetWidth;
     viewer.classList.add("open");
     viewerOpen = true;
+    viewerHost = document.querySelector(".panel.open");
+    if (viewerHost) viewerHost.setAttribute("inert", "");
     document.getElementById("viewerClose").focus({ preventScroll: true });
   }
   function closeViewer() {
     viewer.classList.remove("open");
     viewerOpen = false;
+    if (viewerHost) { viewerHost.removeAttribute("inert"); viewerHost = null; }
     setTimeout(function () { viewer.hidden = true; }, reduce ? 0 : 280);
     if (lastRow) lastRow.focus({ preventScroll: true });
   }
@@ -197,6 +221,11 @@
   document.getElementById("viewerClose").addEventListener("click", closeViewer);
 
   document.addEventListener("keydown", function (e) {
+    if (e.key === "Tab") {
+      if (viewerOpen) trapTab(e, viewer);
+      else if (openState) trapTab(e, openState.panel);
+      return;
+    }
     if (viewerOpen) {
       if (e.key === "Escape") closeViewer();
       else if (e.key === "ArrowLeft") showWork(current - 1);
