@@ -8,7 +8,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dom1w0w.github.io/7EightMadeConsultation/flighthouse/">
 <meta property="og:title" content="Flighthouse Media — In collaboration — introduced by Lina">
-<meta property="og:description" content="A working relationship at its real size: their OpenClaw bot, on their own stack, automates their email and handles their website. In collaboration — introduced by Lina.">
+<meta property="og:description" content="Flighthouse Media — the social-first media publisher behind Flighthouse, Retirement House and Meme Network — runs an OpenClaw bot on their own stack that automates their email and handles their website. In collaboration — introduced by Lina.">
+<meta property="og:image" content="https://dom1w0w.github.io/7EightMadeConsultation/flighthouse/assets/hero.jpg">
+<meta property="og:image:alt" content="Lina, mid-dance with one arm raised — a still from the studio's dance work">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dom1w0w.github.io/7EightMadeConsultation/flighthouse/assets/hero.jpg">
+<meta name="twitter:image:alt" content="Lina, mid-dance with one arm raised — a still from the studio's dance work">
 <meta name="theme-color" content="#171310">
 <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
 <style>
@@ -214,7 +219,7 @@ footer .proof{max-width:1120px;margin:22px auto 0;font-size:12px;opacity:.5;text
     <div class="intro-glow" id="introGlow"></div>
     <div class="well-head">
       <img class="wm" src="fh-media-white.svg" alt="Flighthouse Media">
-      <p class="mono">Dance content — in collaboration with Lina</p>
+      <p class="mono">Dance content — In collaboration — introduced by Lina</p>
     </div>
     <div class="scene">
       <div class="ring" id="ring">
@@ -402,7 +407,7 @@ footer .proof{max-width:1120px;margin:22px auto 0;font-size:12px;opacity:.5;text
 <!-- ================= WATCH THE LANE ================= -->
 <section class="watch">
   <h2>Watch <em style="font-family:var(--serif);font-style:italic;text-transform:none">the lane</em></h2>
-  <p>See the dance work, then go see the media house. In collaboration with Lina Sunme Kim.</p>
+  <p>See the dance work, then go see the media house. In collaboration — introduced by Lina.</p>
   <div class="cta">
     <a class="btn solid" href="../lina/">The dance page</a>
     <a class="btn" href="https://flighthousemedia.com" target="_blank" rel="noopener">Flighthouse Media ↗</a>
@@ -417,7 +422,7 @@ footer .proof{max-width:1120px;margin:22px auto 0;font-size:12px;opacity:.5;text
     <a href="../lina/">The dance page</a>
     <a href="https://flighthousemedia.com" target="_blank" rel="noopener">Flighthouse Media ↗</a>
   </div>
-  <p class="proof">The Flighthouse Media page by 7EightMade Studios, in the Rotunda layout. In collaboration — introduced by Lina.</p>
+  <p class="proof">The <a class="fm" href="https://flighthousemedia.com" target="_blank" rel="noopener">Flighthouse Media</a> page by 7EightMade Studios, in the Rotunda layout. In collaboration — introduced by Lina.</p>
 </footer>
 
 <!-- ================= VIEWER ================= -->
@@ -546,6 +551,13 @@ footer .proof{max-width:1120px;margin:22px auto 0;font-size:12px;opacity:.5;text
     Array.prototype.forEach.call(document.querySelectorAll(".wellvid"), function(v){
       v.removeAttribute("autoplay"); v.setAttribute("controls","");
     });
+    /* Reduced-motion labels: the drum never falls in this mode, so the
+       foot hint trades the invitation for the resting state, and the
+       depth meter — a gauge of a journey this mode never takes — hides. */
+    var rmHint = stage.querySelector(".well-foot .hint");
+    if (rmHint) rmHint.innerHTML = "( The well, at rest ) —<br>Select a screen to pull it off the wall";
+    var rmDepth = stage.querySelector(".well-foot .depth");
+    if (rmDepth) rmDepth.style.display = "none";
     return;
   }
   stage.classList.remove("static");
