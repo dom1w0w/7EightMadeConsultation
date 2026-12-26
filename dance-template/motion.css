@@ -1,0 +1,77 @@
+/* ============================================================
+   DANCE TEMPLATE — MOTION SET (identical on every family page)
+   Reproduces the observed motion of the reference piece:
+   Nike "NY vs NY" typographic drum, recent.design item h3bg51x
+   (source video analyzed frame-by-frame; see TEMPLATE.md).
+
+   Observed: a typographic cylinder turning at CONSTANT angular
+   velocity — no easing, no pauses. Surface content travels
+   LEFT -> RIGHT across the front face: clusters enter compressed
+   at the left edge, expand to full width at center, compress and
+   exit at the right edge (cylindrical projection). One revolution
+   of the source wrap runs longer than the 26.43 s clip; the web
+   drum completes one full turn in 26 s, linear, seamless.
+   ============================================================ */
+
+/* 1 — DRUM SPIN: the rotating typographic cylinder.
+   rotateY 0 -> 360deg is what carries front-face content
+   left-to-right under CSS projection. This CSS spin drives the
+   authored .drum fallback; when JS runs, motion.js hides the
+   fallback and draws the same 26 s constant-velocity turn as a
+   true cylindrical projection on .drum-canvas (see motion.js). */
+@keyframes drum-spin {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+.drum { animation: drum-spin 26s linear infinite; }
+
+/* 1b — WHEEL VIDEO FRAME: motion.js's primary wheel renderer is a
+   pre-rendered looping video of one full revolution
+   (shared/wheel-loop.mp4). This frame centre-crops it: the video
+   keeps the wheel's natural geometry — 1560×500 CSS px, the full
+   hemisphere at strip scale — centred in the drum box, and the
+   frame clips the overflow. Because the projection is
+   centre-anchored at a fixed radius, that centred crop is exactly
+   what the canvas renderer drew at every viewport size: narrow
+   screens see a narrower angular window at identical scale, and
+   boxes shorter than 500 px centre-crop vertically (the mobile
+   behaviour) instead of squashing the type. */
+.drum-video-frame {
+  position: relative;
+  height: var(--drum-h);
+  overflow: hidden;
+  background: var(--black);
+}
+.drum-video {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1560px;
+  height: 500px;
+  transform: translate(-50%, -50%);
+  display: block;
+}
+
+/* 2 — WRAP DRIFT: the badge line as a flattened drum surface.
+   Same constant-speed travel, seamless -50% loop (track content
+   is duplicated once by motion.js). */
+@keyframes wrap-drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee__track { animation: wrap-drift 30s linear infinite; }
+
+/* 3 — SCROLL REVEAL: one consistent settle for sections —
+   a slow fade with a short rise, fired once per section. */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+.rv.on { opacity: 1; transform: none; }
+
+/* Reduced motion: freeze everything to a static composition.
+   The drum parks at a composed three-quarter angle. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .drum { animation: none; transform: rotateY(-24deg); }
+  .marquee__track { animation: none; }
+  .rv { opacity: 1; transform: none; transition: none; }
+  * { transition: none !important; }
+}
