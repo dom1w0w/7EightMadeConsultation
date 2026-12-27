@@ -1,4 +1,4 @@
-<!-- The Living Tag — Smart Studio. A subpage of The Dance Studio (7EightMade Studios, Roselle, IL). Menuchi-quiet rebuild, Dec 26, 2026; Vesper journey layer added the same night: scroll poses the band (Dom’s photo, cut out) and docks it at the pilot. Intro player unchanged. -->
+<!-- The Living Tag — Smart Studio. A subpage of The Dance Studio (7EightMade Studios, Roselle, IL). Menuchi-quiet rebuild, Dec 26, 2026; Vesper journey layer added the same night: scroll poses the band (Dom’s photo, cut out) and docks it at the pilot. Intro player unchanged. Dec 27, 2026: the calendar and the pilot lead the top zone under the hero; the floating band is a clickable key that opens The idea, expanded. -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -184,6 +184,43 @@
       }
     }
   </style>
+  <style>
+    /* ---------- The clickable key (Dec 27, 2026) ----------
+       The floating band is a button: it travels with the scroll and,
+       at any depth, opens The idea into its expanded state. Only the
+       band graphic takes clicks — the stage around it stays
+       click-through, and the engine arms the button only while the
+       band is actually visible in its pose. Under reduced motion
+       (or if the journey engine bails) the parked hero band photo
+       is the same toggle. No JS: both are inert, nothing changes. */
+    .lt-keybtn { position: relative; z-index: 2; display: block; width: 100%; appearance: none; -webkit-appearance: none; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; pointer-events: none; }
+    .lt-keybtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .lt-heroband { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; appearance: none; -webkit-appearance: none; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+    .lt-heroband:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+    html.vesper .lt-heroband { display: none; }
+
+    /* The idea, opened up: the scan beats get room to breathe */
+    .lt-idea__more { margin-top: 34px; }
+    .lt-idea__bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .lt-idea__scan { margin: 0; max-width: 520px; font-size: clamp(14.5px, 1.25vw, 16.5px); line-height: 1.55; color: var(--ink-soft); }
+    .lt-idea__close { flex: none; appearance: none; -webkit-appearance: none; border: 1px solid var(--line-strong); background: rgba(10,10,10,.55); color: var(--ink); font-family: var(--font-body); font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 10px 16px; border-radius: 999px; cursor: pointer; }
+    .lt-idea__close:hover, .lt-idea__close:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
+    .lt-beats { margin-top: 24px; }
+    .lt-beats .trow { padding-top: 8px; padding-bottom: 8px; }
+    .lt-beats .trow__desc { font-size: 16.5px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .lt-keybtn img { transition: filter .3s ease; }
+      .lt-keybtn:hover img, .lt-keybtn:focus-visible img { filter: drop-shadow(0 0 16px rgba(194,168,120,.45)); }
+      .lt-bandwrap.lt-press .lt-keybtn img { animation: lt-press .45s ease; }
+      @keyframes lt-press { 0% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(194,168,120,0)); } 35% { transform: scale(.94); filter: drop-shadow(0 0 22px rgba(194,168,120,.7)); } 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(194,168,120,0)); } }
+      .lt-idea__more:not([hidden]) { animation: lt-unfold .55s cubic-bezier(.22,.8,.3,1) both; }
+      .lt-idea__more:not([hidden]) .lt-beat { animation: lt-beat .5s ease both; }
+      .lt-idea__more:not([hidden]) .lt-beat:nth-child(2) { animation-delay: .09s; }
+      .lt-idea__more:not([hidden]) .lt-beat:nth-child(3) { animation-delay: .18s; }
+      @keyframes lt-unfold { from { opacity: 0; transform: translateY(16px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0% 0); } }
+      @keyframes lt-beat { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    }
+  </style>
 </head>
 <body>
 
@@ -208,10 +245,12 @@
   </div>
 
   <!-- Vesper journey stage: one product — the band — posed by scroll -->
-  <div class="lt-stage" aria-hidden="true">
+  <div class="lt-stage">
     <div class="lt-bandwrap" id="ltBand">
       <div class="lt-bandglow"></div>
-      <img src="band-float.webp" alt="" width="1076" height="942" id="ltBandImg">
+      <button class="lt-keybtn" id="ltKeyBtn" type="button" aria-expanded="false" aria-controls="ltIdeaMore" aria-label="The band is a key — open The idea">
+        <img src="band-float.webp" alt="" width="1076" height="942" id="ltBandImg">
+      </button>
       <div class="lt-bandshadow"></div>
     </div>
   </div>
@@ -240,12 +279,6 @@
 
   <nav class="lt-quick" aria-label="On this page">
     <div class="lt-quick__inner">
-      <a href="#idea">The Idea</a>
-      <a href="#how">How It Works</a>
-      <a href="#keys">Three Keys</a>
-      <a href="#different-evening">Different Evening</a>
-      <a href="#different-hour">Different Hour</a>
-      <a href="#living-drop">The Living Drop</a>
       <a href="#month">Programming</a>
       <a href="#anchors">Anchors</a>
       <a href="#weekly">Weekly</a>
@@ -255,14 +288,22 @@
       <a href="#add-ons">Add-Ons</a>
       <a href="#dead-hours">Dead Hours</a>
       <a href="#pilot">The Pilot</a>
+      <a href="#idea">The Idea</a>
+      <a href="#how">How It Works</a>
+      <a href="#keys">Three Keys</a>
+      <a href="#different-evening">Different Evening</a>
+      <a href="#different-hour">Different Hour</a>
+      <a href="#living-drop">The Living Drop</a>
     </div>
   </nav>
 
   <header class="lt-hero">
+    <button class="lt-heroband" id="ltKeyBtnHero" type="button" aria-expanded="false" aria-controls="ltIdeaMore" aria-label="The band is a key — open The idea">
     <picture>
       <source media="(max-width: 700px)" srcset="hero-band-mobile.jpg">
       <img class="lt-hero__img" src="hero-band.jpg" alt="The Living Tag wristband — a yellow silicone band debossed with the words Living Tag, the shared code printed on the band." fetchpriority="high">
     </picture>
+    </button>
     <div class="lt-hero__plate">
       <h1 class="lt-hero__name">The Living Tag</h1>
       <p class="lt-hero__line">The Dance Studio</p>
@@ -275,70 +316,6 @@
       <a class="btn-drum btn-drum--ghost" href="../">Back to The Dance Studio</a>
     </div>
   </header>
-
-  <section class="section lt-sec" id="idea">
-    <div class="wrap lt-col lt-col--r">
-      <p class="kicker">The idea</p>
-      <h2 class="display display--md stack"><span>Not a souvenir.</span><span class="indent-1">A key.</span></h2>
-      <p class="lead">A wristband, a class pass, or a studio tee isn't a souvenir — it's a key. Inspired by the persistent-key model: what you take home keeps unlocking content that only people who were physically there get. The night ends. The key doesn't.</p>
-    </div>
-    <figure class="lt-photo">
-      <img src="../assets/floor-install.jpg" alt="The parquet floor going down at The Dance Studio in Roselle — the room becoming a dance floor." loading="lazy">
-      <figcaption class="lt-photo__cap">The night ends. The key doesn't.</figcaption>
-    </figure>
-  </section>
-
-  <section class="section lt-sec lt-sec--line" id="how">
-    <div class="wrap lt-col lt-col--l">
-      <p class="kicker">How it works</p>
-      <h2 class="display display--md">Three steps</h2>
-      <div class="rows lt-steps" style="margin-top:26px;">
-        <div class="trow"><span class="trow__num rev">01</span><h3 class="trow__name">Get your key at the door</h3><p class="trow__desc">Your wristband, pass, or tee is issued when you walk in.</p></div>
-        <div class="trow"><span class="trow__num rev">02</span><h3 class="trow__name">Scan it</h3><p class="trow__desc">One scan opens whatever that key unlocks — right then, on your phone.</p></div>
-        <div class="trow"><span class="trow__num rev">03</span><h3 class="trow__name">Keep it</h3><p class="trow__desc">It keeps unlocking. Don't throw it away.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section lt-sec lt-sec--line" id="keys">
-    <div class="wrap lt-col lt-col--r">
-      <p class="kicker">The three keys</p>
-      <h2 class="display display--md">Pick your key</h2>
-      <div class="rows" style="margin-top:26px;">
-        <div class="trow"><span class="trow__num rev">01</span><h3 class="trow__name">Event Wristband</h3><p class="trow__desc">For social nights. Cheap, disposable-looking — but the code on it stays alive.</p></div>
-        <div class="trow"><span class="trow__num rev">02</span><h3 class="trow__name">Class Pass</h3><p class="trow__desc">For class nights. Scan after class and unlock that night's combo + breakdown.</p></div>
-        <div class="trow"><span class="trow__num rev">03</span><h3 class="trow__name">Studio Tee Tag</h3><p class="trow__desc">On studio merch. The tag on the tee unlocks choreo content.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section lt-sec lt-sec--line" id="different-evening">
-    <div class="wrap lt-col lt-col--l">
-      <p class="kicker">Same key, different evening</p>
-      <h2 class="display display--md stack"><span>The scan knows</span><span class="indent-1">what night it is</span></h2>
-      <p class="lead">Class night, a scan unlocks the combo tutorial. Social night, the same kind of scan unlocks the set list, battle footage, and that night's photos. One key — different doors on different evenings.</p>
-    </div>
-  </section>
-
-  <section class="section lt-sec lt-sec--line" id="different-hour">
-    <div class="wrap lt-col lt-col--r">
-      <p class="kicker">Same evening, different hour</p>
-      <h2 class="display display--md stack"><span>Early is not</span><span class="indent-1">late</span></h2>
-      <p class="lead">Scan early and get the warm-up playlist and practice notes. Scan late and get afterparty content — and early registration for next week, before it opens to the public.</p>
-    </div>
-  </section>
-
-  <section class="section lt-sec lt-sec--line" id="living-drop">
-    <div class="wrap lt-col lt-col--l">
-      <p class="kicker">The living drop</p>
-      <h2 class="display display--md stack"><span>Weeks later,</span><span class="indent-1 gold">it unlocks again</span></h2>
-      <p class="lead">Weeks after the night, an old key can unlock something new — a new instructor drop, an anniversary event, a key-holders-only combo. That's why you keep it.</p>
-    </div>
-    <figure class="lt-photo">
-      <img src="../assets/room-back-display.jpg" alt="The back room at The Dance Studio in Roselle." loading="lazy">
-      <span class="rev rev--gold">Keep your key</span>
-    </figure>
-  </section>
 
   <section class="section lt-sec lt-sec--line" id="month">
     <div class="wrap">
@@ -360,6 +337,9 @@
       <p class="kicker">The calendar</p>
       <h2 class="display display--md stack"><span>Pick a day</span><span class="indent-1">of the week</span></h2>
       <p class="lead">Tap a day and its tile pops up — what the brainstorm runs on that day. Lanes that are not pinned to a day sit in the tiles underneath.</p>
+      <div class="lt-note" style="margin-top:26px;">
+        <p class="small" style="margin:0;">Programming shown is what's planned. Days, times, and prices are TBD until logistics are finalized.</p>
+      </div>
       <div class="lt-cal" id="events" role="group" aria-label="Days of the week">
         <button class="lt-day is-on" type="button" data-panel="weekday" data-day="Monday" aria-pressed="true">Mon<span>Weekday regulars</span></button>
         <button class="lt-day" type="button" data-panel="weekday" data-day="Tuesday" aria-pressed="false">Tue<span>Weekday regulars</span></button>
@@ -495,6 +475,81 @@
     </div>
   </section>
 
+  <section class="section lt-sec" id="idea">
+    <div class="wrap lt-col lt-col--r">
+      <p class="kicker">The idea</p>
+      <h2 class="display display--md stack"><span>Not a souvenir.</span><span class="indent-1">A key.</span></h2>
+      <p class="lead">A wristband, a class pass, or a studio tee isn't a souvenir — it's a key. Inspired by the persistent-key model: what you take home keeps unlocking content that only people who were physically there get. The night ends. The key doesn't.</p>
+        <div class="lt-idea__more" id="ltIdeaMore" hidden>
+          <div class="lt-idea__bar">
+            <p class="lt-idea__scan">One shared code is printed on the band. Scan it with your own phone camera — no app — and it opens this page.</p>
+            <button class="lt-idea__close" id="ltIdeaClose" type="button" aria-expanded="true" aria-controls="ltIdeaMore">Close <span aria-hidden="true">&#10005;</span></button>
+          </div>
+          <div class="rows lt-beats">
+            <div class="trow lt-beat"><span class="trow__num rev">01</span><h3 class="trow__name">Tonight</h3><p class="trow__desc">Tonight it shows the set list and the warm-up.</p></div>
+            <div class="trow lt-beat"><span class="trow__num rev">02</span><h3 class="trow__name">Tomorrow</h3><p class="trow__desc">Tomorrow, last night's photos and footage.</p></div>
+            <div class="trow lt-beat"><span class="trow__num rev">03</span><h3 class="trow__name">Next month</h3><p class="trow__desc">Next month, a new combo only for people who kept the band.</p></div>
+          </div>
+        </div>
+    </div>
+    <figure class="lt-photo">
+      <img src="../assets/floor-install.jpg" alt="The parquet floor going down at The Dance Studio in Roselle — the room becoming a dance floor." loading="lazy">
+      <figcaption class="lt-photo__cap">The night ends. The key doesn't.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section lt-sec lt-sec--line" id="how">
+    <div class="wrap lt-col lt-col--l">
+      <p class="kicker">How it works</p>
+      <h2 class="display display--md">Three steps</h2>
+      <div class="rows lt-steps" style="margin-top:26px;">
+        <div class="trow"><span class="trow__num rev">01</span><h3 class="trow__name">Get your key at the door</h3><p class="trow__desc">Your wristband, pass, or tee is issued when you walk in.</p></div>
+        <div class="trow"><span class="trow__num rev">02</span><h3 class="trow__name">Scan it</h3><p class="trow__desc">One scan opens whatever that key unlocks — right then, on your phone.</p></div>
+        <div class="trow"><span class="trow__num rev">03</span><h3 class="trow__name">Keep it</h3><p class="trow__desc">It keeps unlocking. Don't throw it away.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section lt-sec lt-sec--line" id="keys">
+    <div class="wrap lt-col lt-col--r">
+      <p class="kicker">The three keys</p>
+      <h2 class="display display--md">Pick your key</h2>
+      <div class="rows" style="margin-top:26px;">
+        <div class="trow"><span class="trow__num rev">01</span><h3 class="trow__name">Event Wristband</h3><p class="trow__desc">For social nights. Cheap, disposable-looking — but the code on it stays alive.</p></div>
+        <div class="trow"><span class="trow__num rev">02</span><h3 class="trow__name">Class Pass</h3><p class="trow__desc">For class nights. Scan after class and unlock that night's combo + breakdown.</p></div>
+        <div class="trow"><span class="trow__num rev">03</span><h3 class="trow__name">Studio Tee Tag</h3><p class="trow__desc">On studio merch. The tag on the tee unlocks choreo content.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section lt-sec lt-sec--line" id="different-evening">
+    <div class="wrap lt-col lt-col--l">
+      <p class="kicker">Same key, different evening</p>
+      <h2 class="display display--md stack"><span>The scan knows</span><span class="indent-1">what night it is</span></h2>
+      <p class="lead">Class night, a scan unlocks the combo tutorial. Social night, the same kind of scan unlocks the set list, battle footage, and that night's photos. One key — different doors on different evenings.</p>
+    </div>
+  </section>
+
+  <section class="section lt-sec lt-sec--line" id="different-hour">
+    <div class="wrap lt-col lt-col--r">
+      <p class="kicker">Same evening, different hour</p>
+      <h2 class="display display--md stack"><span>Early is not</span><span class="indent-1">late</span></h2>
+      <p class="lead">Scan early and get the warm-up playlist and practice notes. Scan late and get afterparty content — and early registration for next week, before it opens to the public.</p>
+    </div>
+  </section>
+
+  <section class="section lt-sec lt-sec--line" id="living-drop">
+    <div class="wrap lt-col lt-col--l">
+      <p class="kicker">The living drop</p>
+      <h2 class="display display--md stack"><span>Weeks later,</span><span class="indent-1 gold">it unlocks again</span></h2>
+      <p class="lead">Weeks after the night, an old key can unlock something new — a new instructor drop, an anniversary event, a key-holders-only combo. That's why you keep it.</p>
+    </div>
+    <figure class="lt-photo">
+      <img src="../assets/room-back-display.jpg" alt="The back room at The Dance Studio in Roselle." loading="lazy">
+      <span class="rev rev--gold">Keep your key</span>
+    </figure>
+  </section>
+
   <footer class="footer-drum">
     <div class="wrap footer-drum__inner">
       <span class="footer-drum__brand">
@@ -596,6 +651,89 @@
   })();
   </script>
   <script>
+  /* The band is a key. Clicking it — it floats with the scroll, at any
+     depth — carries the visitor to The idea and opens that section up;
+     clicking the band again, the section's own Close control, or Esc
+     folds it back to its compact in-flow state. The idea is never
+     gated: collapsed it reads exactly as it always has, and the
+     expansion shows only the page's own locked scan wording. */
+  (function () {
+    var section = document.getElementById('idea');
+    var more = document.getElementById('ltIdeaMore');
+    var closeBtn = document.getElementById('ltIdeaClose');
+    var stageBtn = document.getElementById('ltKeyBtn');
+    var heroBtn = document.getElementById('ltKeyBtnHero');
+    var band = document.getElementById('ltBand');
+    var intro = document.getElementById('ltIntro');
+    if (!section || !more || (!stageBtn && !heroBtn)) return;
+    var btns = [stageBtn, heroBtn].filter(function (b) { return !!b; });
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var open = false;
+    function activeBtn() {
+      return document.documentElement.classList.contains('vesper') ? stageBtn : heroBtn;
+    }
+    function remeasure() { window.dispatchEvent(new Event('resize')); }
+    function scrollToIdea() {
+      if (!reduced) { section.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      /* The shared stylesheet smooth-scrolls every jump; a reduced-
+         motion visitor gets the instant jump the setting asks for. */
+      var root = document.documentElement;
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      section.scrollIntoView({ behavior: 'auto', block: 'start' });
+      root.style.scrollBehavior = prev;
+    }
+    function setOpen(next, opts) {
+      opts = opts || {};
+      if (next === open) return;
+      open = next;
+      more.hidden = !open;
+      section.classList.toggle('is-open', open);
+      btns.forEach(function (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+      remeasure();
+      setTimeout(remeasure, 720);
+      if (open) {
+        scrollToIdea();
+        /* Lazy images between the hero and here keep loading as the
+           page travels, growing the layout under an in-flight scroll;
+           re-aim as they settle so the section truly lands at the top
+           with its Close control in view. */
+        [500, 1100, 1700].forEach(function (ms) {
+          setTimeout(function () {
+            if (!open) return;
+            if (Math.abs(section.getBoundingClientRect().top - 54) > 60) scrollToIdea();
+          }, ms);
+        });
+        if (opts.viaKeyboard) {
+          setTimeout(function () {
+            if (open && closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); } }
+          }, reduced ? 80 : 780);
+        }
+      } else if (opts.backToBand) {
+        var b = activeBtn();
+        if (b) { try { b.focus({ preventScroll: true }); } catch (e) {} }
+      }
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        if (b === stageBtn && band && !reduced) {
+          band.classList.remove('lt-press');
+          void band.offsetWidth;
+          band.classList.add('lt-press');
+          setTimeout(function () { band.classList.remove('lt-press'); }, 520);
+        }
+        setOpen(!open, { viaKeyboard: e.detail === 0 });
+      });
+    });
+    if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false, { backToBand: true }); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !open) return;
+      if (intro && intro.style.display !== 'none' && !intro.classList.contains('is-done')) return;
+      setOpen(false, { backToBand: true });
+    });
+  })();
+  </script>
+  <script>
   /* The Vesper engine — scroll poses the band; the page travels past it.
      Transform-only, rAF-driven, lerped for smoothness. The final pose is
      a dock: the band settles into the pilot's product slot, tracked live
@@ -606,6 +744,7 @@
     var wrap = document.getElementById('ltBand');
     var img = document.getElementById('ltBandImg');
     var slot = document.getElementById('ltDockSlot');
+    var keyBtn = document.getElementById('ltKeyBtn');
     if (!wrap || !img || !slot) return;
     function bail() { document.documentElement.classList.remove('vesper'); }
     img.addEventListener('error', bail);
@@ -655,11 +794,11 @@
     function q(sel) { return document.querySelector(sel); }
     var anchors = [
       ['hero', q('.lt-hero')],
+      ['month', q('#month')], ['calendar', q('#calendar')],
       ['idea', q('#idea')], ['how', q('#how')], ['keys', q('#keys')],
       ['different-evening', q('#different-evening')],
       ['different-hour', q('#different-hour')],
-      ['living-drop', q('#living-drop')],
-      ['month', q('#month')], ['calendar', q('#calendar')]
+      ['living-drop', q('#living-drop')]
     ];
     var keys = [];
     function measure() {
@@ -683,6 +822,14 @@
       var p = (start - r.top) / (start - end);
       if (p <= 0) return null;
       p = Math.min(1, p);
+      /* The pilot sits in the top zone now: the band docks as the top
+         zone settles, then — once the slot has scrolled out of the top
+         of the viewport — the dock releases and the band lifts off
+         into its journey poses for the story sections below. */
+      if (r.bottom < vh() * 0.35) {
+        p = p * Math.max(0, r.bottom) / (vh() * 0.35);
+        if (p <= 0.001) return null;
+      }
       var fitW = Math.min(r.width, r.height * ASPECT);
       return {
         p: smooth(p),
@@ -711,6 +858,7 @@
     }
 
     var cur = null;
+    var gatePrev = null;
     function frame() {
       if (!document.hidden) {
         var t = targetPose();
@@ -725,6 +873,17 @@
         wrap.style.transform = 'translate(-50%,-50%) translate3d(' + cur.x.toFixed(1) + 'px,' + cur.y.toFixed(1) + 'px,0) rotate(' + cur.r.toFixed(2) + 'deg) scale(' + cur.s.toFixed(4) + ')';
         wrap.style.setProperty('--glow', cur.g.toFixed(3));
         wrap.style.opacity = cur.o.toFixed(3);
+        /* Only the visible band takes clicks: while a pose fades the
+           band out (dense sections on small screens), its button is
+           disarmed and untabbable so it can never steal a click. */
+        if (keyBtn) {
+          var gate = cur.o > 0.05;
+          if (gate !== gatePrev) {
+            gatePrev = gate;
+            keyBtn.style.pointerEvents = gate ? 'auto' : 'none';
+            keyBtn.tabIndex = gate ? 0 : -1;
+          }
+        }
       }
       requestAnimationFrame(frame);
     }
