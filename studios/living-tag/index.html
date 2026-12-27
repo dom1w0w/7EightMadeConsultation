@@ -1,4 +1,4 @@
-<!-- The Living Tag — Smart Studio. A subpage of The Dance Studio (7EightMade Studios, Roselle, IL). Menuchi-quiet rebuild, Dec 26, 2026: full-bleed photo hero, corner type, the band as the product. Intro player unchanged. -->
+<!-- The Living Tag — Smart Studio. A subpage of The Dance Studio (7EightMade Studios, Roselle, IL). Menuchi-quiet rebuild, Dec 26, 2026; Vesper journey layer added the same night: scroll poses the band (Dom’s photo, cut out) and docks it at the pilot. Intro player unchanged. -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -140,6 +140,50 @@
     .lt-quick a:hover, .lt-quick a:focus-visible { color: var(--gold); outline: none; }
     .lt-sec { scroll-margin-top: 54px; }
   </style>
+  <style>
+    /* ---------- Vesper journey layer (page-local) ----------
+       One product — the band — stays in frame while the whole
+       page travels past it. Scroll poses the band (transform
+       only, 60fps); at the pilot it shrinks and docks into its
+       slot beside the code plate. Active only when the engine
+       adds html.vesper (JS on, motion allowed). With reduced
+       motion or no JS the page is exactly the Menuchi layout
+       above — the band parks as the hero photograph. */
+    .lt-stage { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      html.vesper .lt-stage { display: block; position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+      .lt-bandwrap { position: absolute; left: 50%; top: 50%; width: min(430px, 34vw, 46vh); will-change: transform; }
+      .lt-bandwrap img { display: block; width: 100%; height: auto; position: relative; z-index: 2; }
+      .lt-bandglow { position: absolute; z-index: 1; left: 50%; top: 56%; width: 175%; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(194,168,120,.32), rgba(194,168,120,0) 72%); opacity: var(--glow, 0); }
+      .lt-bandshadow { position: absolute; z-index: 1; left: 15%; right: 15%; bottom: -3%; height: 7%; background: radial-gradient(closest-side, rgba(0,0,0,.5), rgba(0,0,0,.22) 55%, rgba(0,0,0,0) 78%); }
+
+      html.vesper .lt-hero { min-height: 100svh; }
+      html.vesper .lt-hero__img { display: none; }
+
+      html.vesper .lt-sec { padding: clamp(100px, 15vh, 160px) 0; }
+      html.vesper .lt-dock { outline: 1px dashed rgba(194,168,120,.45); outline-offset: -10px; }
+      html.vesper .lt-dock img { visibility: hidden; }
+
+      @media (min-width: 900px) {
+        .lt-col { max-width: 620px; }
+        .lt-col--l { margin-left: max(20px, calc(50vw - 620px)); margin-right: auto; }
+        .lt-col--r { margin-right: max(20px, calc(50vw - 620px)); margin-left: auto; }
+        html.vesper #idea, html.vesper #how, html.vesper #keys,
+        html.vesper #different-evening, html.vesper #different-hour, html.vesper #living-drop {
+          min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+        }
+      }
+      @media (min-width: 1240px) {
+        html.vesper #month .wrap, html.vesper #calendar .wrap { max-width: 1000px; margin-left: max(20px, calc(50vw - 620px)); margin-right: auto; }
+      }
+      @media (max-width: 899px) {
+        .lt-bandwrap { width: 42vw; }
+        html.vesper #idea, html.vesper #how, html.vesper #keys,
+        html.vesper #different-evening, html.vesper #different-hour, html.vesper #living-drop,
+        html.vesper #month, html.vesper #calendar { padding-top: 38vh; }
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -160,6 +204,15 @@
         <button class="lt-intro__btn" id="ltIntroSound" type="button">Sound on</button>
         <button class="lt-intro__btn" id="ltIntroSkip" type="button">Skip intro</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Vesper journey stage: one product — the band — posed by scroll -->
+  <div class="lt-stage" aria-hidden="true">
+    <div class="lt-bandwrap" id="ltBand">
+      <div class="lt-bandglow"></div>
+      <img src="band-float.webp" alt="" width="1076" height="942" id="ltBandImg">
+      <div class="lt-bandshadow"></div>
     </div>
   </div>
 
@@ -224,7 +277,7 @@
   </header>
 
   <section class="section lt-sec" id="idea">
-    <div class="wrap">
+    <div class="wrap lt-col lt-col--r">
       <p class="kicker">The idea</p>
       <h2 class="display display--md stack"><span>Not a souvenir.</span><span class="indent-1">A key.</span></h2>
       <p class="lead">A wristband, a class pass, or a studio tee isn't a souvenir — it's a key. Inspired by the persistent-key model: what you take home keeps unlocking content that only people who were physically there get. The night ends. The key doesn't.</p>
@@ -236,7 +289,7 @@
   </section>
 
   <section class="section lt-sec lt-sec--line" id="how">
-    <div class="wrap">
+    <div class="wrap lt-col lt-col--l">
       <p class="kicker">How it works</p>
       <h2 class="display display--md">Three steps</h2>
       <div class="rows lt-steps" style="margin-top:26px;">
@@ -248,7 +301,7 @@
   </section>
 
   <section class="section lt-sec lt-sec--line" id="keys">
-    <div class="wrap">
+    <div class="wrap lt-col lt-col--r">
       <p class="kicker">The three keys</p>
       <h2 class="display display--md">Pick your key</h2>
       <div class="rows" style="margin-top:26px;">
@@ -260,7 +313,7 @@
   </section>
 
   <section class="section lt-sec lt-sec--line" id="different-evening">
-    <div class="wrap">
+    <div class="wrap lt-col lt-col--l">
       <p class="kicker">Same key, different evening</p>
       <h2 class="display display--md stack"><span>The scan knows</span><span class="indent-1">what night it is</span></h2>
       <p class="lead">Class night, a scan unlocks the combo tutorial. Social night, the same kind of scan unlocks the set list, battle footage, and that night's photos. One key — different doors on different evenings.</p>
@@ -268,7 +321,7 @@
   </section>
 
   <section class="section lt-sec lt-sec--line" id="different-hour">
-    <div class="wrap">
+    <div class="wrap lt-col lt-col--r">
       <p class="kicker">Same evening, different hour</p>
       <h2 class="display display--md stack"><span>Early is not</span><span class="indent-1">late</span></h2>
       <p class="lead">Scan early and get the warm-up playlist and practice notes. Scan late and get afterparty content — and early registration for next week, before it opens to the public.</p>
@@ -276,7 +329,7 @@
   </section>
 
   <section class="section lt-sec lt-sec--line" id="living-drop">
-    <div class="wrap">
+    <div class="wrap lt-col lt-col--l">
       <p class="kicker">The living drop</p>
       <h2 class="display display--md stack"><span>Weeks later,</span><span class="indent-1 gold">it unlocks again</span></h2>
       <p class="lead">Weeks after the night, an old key can unlock something new — a new instructor drop, an anniversary event, a key-holders-only combo. That's why you keep it.</p>
@@ -424,7 +477,7 @@
         <p class="lead" style="margin:0;">The first pilot is the opening-night wristband — The Dance Studio, Roselle, opening mid 2027. If you get one that night, hold onto it. It's the first key.</p>
       </div>
       <div class="lt-product">
-        <figure>
+        <figure class="lt-dock" id="ltDockSlot">
           <img src="band-product.jpg" alt="The Living Tag opening-night wristband — a yellow silicone band debossed with the words Living Tag, the shared code printed on the band." loading="lazy">
         </figure>
         <figure class="plate">
@@ -540,6 +593,152 @@
         else { pwDay.textContent = btn.getAttribute('data-day'); }
       });
     });
+  })();
+  </script>
+  <script>
+  /* The Vesper engine — scroll poses the band; the page travels past it.
+     Transform-only, rAF-driven, lerped for smoothness. The final pose is
+     a dock: the band settles into the pilot's product slot, tracked live
+     against the slot's own box, beside the scannable code plate. */
+  (function () {
+    var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq && mq.matches) return;
+    var wrap = document.getElementById('ltBand');
+    var img = document.getElementById('ltBandImg');
+    var slot = document.getElementById('ltDockSlot');
+    if (!wrap || !img || !slot) return;
+    function bail() { document.documentElement.classList.remove('vesper'); }
+    img.addEventListener('error', bail);
+    document.documentElement.classList.add('vesper');
+
+    var ASPECT = 1076 / 942; /* trimmed cutout of Dom's band photo */
+    function vw() { return window.innerWidth; }
+    function vh() { return window.innerHeight; }
+    function wrapW() { return wrap.offsetWidth || 300; }
+    function smooth(t) { return t * t * (3 - 2 * t); }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function lerpPose(p, q, t) {
+      return { x: lerp(p.x, q.x, t), y: lerp(p.y, q.y, t), r: lerp(p.r, q.r, t), s: lerp(p.s, q.s, t), g: lerp(p.g, q.g, t), o: lerp(p.o, q.o, t) };
+    }
+
+    function poseFor(id) {
+      var w = vw(), h = vh(), mobile = w < 900, dense = (id === 'month' || id === 'calendar');
+      if (mobile) {
+        if (dense) return { x: 0, y: 0, r: 3, s: 0.3, g: 0, o: 0 };
+        var top = -h / 2 + 118 + h * 0.19; /* ride in the section's top stage gap */
+        switch (id) {
+          case 'hero': return { x: 0, y: h * 0.10, r: -4, s: 1.06, g: 0, o: 1 };
+          case 'idea': return { x: 0, y: top, r: 5, s: 0.92, g: 0, o: 1 };
+          case 'how': return { x: 0, y: top, r: -6, s: 0.92, g: 0, o: 1 };
+          case 'keys': return { x: 0, y: top, r: -3, s: 0.9, g: 0, o: 1 };
+          case 'different-evening': return { x: 0, y: top, r: 7, s: 1.0, g: 0, o: 1 };
+          case 'different-hour': return { x: 0, y: top, r: -7, s: 1.0, g: 0, o: 1 };
+          case 'living-drop': return { x: 0, y: top, r: 2, s: 1.04, g: 1, o: 1 };
+        }
+      }
+      if (dense) {
+        if (w >= 1240) return { x: w * 0.395, y: 0, r: id === 'month' ? 4 : -3, s: 0.30, g: 0, o: 1 };
+        return { x: 0, y: 0, r: 3, s: 0.3, g: 0, o: 0 };
+      }
+      switch (id) {
+        case 'hero': return { x: w * 0.05, y: h * 0.03, r: -4, s: 1.0, g: 0, o: 1 };
+        case 'idea': return { x: -w * 0.175, y: 0, r: 5, s: 0.82, g: 0, o: 1 };
+        case 'how': return { x: w * 0.175, y: 0, r: -6, s: 0.80, g: 0, o: 1 };
+        case 'keys': return { x: -w * 0.175, y: 0, r: -3, s: 0.78, g: 0, o: 1 };
+        case 'different-evening': return { x: w * 0.165, y: 0, r: 7, s: 0.85, g: 0, o: 1 };
+        case 'different-hour': return { x: -w * 0.165, y: 0, r: -7, s: 0.85, g: 0, o: 1 };
+        case 'living-drop': return { x: w * 0.145, y: 0, r: 2, s: 0.95, g: 1, o: 1 };
+      }
+      return { x: 0, y: 0, r: 0, s: 1, g: 0, o: 1 };
+    }
+
+    function q(sel) { return document.querySelector(sel); }
+    var anchors = [
+      ['hero', q('.lt-hero')],
+      ['idea', q('#idea')], ['how', q('#how')], ['keys', q('#keys')],
+      ['different-evening', q('#different-evening')],
+      ['different-hour', q('#different-hour')],
+      ['living-drop', q('#living-drop')],
+      ['month', q('#month')], ['calendar', q('#calendar')]
+    ];
+    var keys = [];
+    function measure() {
+      var mobile = vw() < 900;
+      keys = [];
+      anchors.forEach(function (a) {
+        if (!a[1]) return;
+        var r = a[1].getBoundingClientRect();
+        var docTop = r.top + window.scrollY;
+        var y;
+        if (mobile && a[0] !== 'hero') y = docTop - 118; /* section top reaches the stage gap */
+        else y = docTop + r.height / 2 - vh() / 2;      /* section centre reaches viewport centre */
+        keys.push({ y: y, pose: poseFor(a[0]) });
+      });
+      keys.sort(function (a, b) { return a.y - b.y; });
+    }
+
+    function dockPose() {
+      var r = slot.getBoundingClientRect();
+      var start = vh() * 1.25, end = vh() * 0.72;
+      var p = (start - r.top) / (start - end);
+      if (p <= 0) return null;
+      p = Math.min(1, p);
+      var fitW = Math.min(r.width, r.height * ASPECT);
+      return {
+        p: smooth(p),
+        pose: { x: r.left + r.width / 2 - vw() / 2, y: r.top + r.height / 2 - vh() / 2, r: 0, s: fitW / wrapW(), g: 0, o: 1 }
+      };
+    }
+
+    function targetPose() {
+      var y = window.scrollY, pose = null;
+      if (!keys.length) measure();
+      if (y <= keys[0].y) pose = keys[0].pose;
+      else if (y >= keys[keys.length - 1].y) pose = keys[keys.length - 1].pose;
+      else {
+        for (var i = 0; i < keys.length - 1; i++) {
+          if (y >= keys[i].y && y <= keys[i + 1].y) {
+            var t = (y - keys[i].y) / Math.max(1, keys[i + 1].y - keys[i].y);
+            pose = lerpPose(keys[i].pose, keys[i + 1].pose, smooth(t));
+            break;
+          }
+        }
+      }
+      if (!pose) pose = keys[keys.length - 1].pose;
+      var d = dockPose();
+      if (d) pose = lerpPose(pose, d.pose, d.p);
+      return pose;
+    }
+
+    var cur = null;
+    function frame() {
+      if (!document.hidden) {
+        var t = targetPose();
+        if (!cur) cur = { x: t.x, y: t.y, r: t.r, s: t.s, g: t.g, o: t.o };
+        var k = 0.2;
+        cur.x += (t.x - cur.x) * k;
+        cur.y += (t.y - cur.y) * k;
+        cur.r += (t.r - cur.r) * k;
+        cur.s += (t.s - cur.s) * k;
+        cur.g += (t.g - cur.g) * k;
+        cur.o += (t.o - cur.o) * k;
+        wrap.style.transform = 'translate(-50%,-50%) translate3d(' + cur.x.toFixed(1) + 'px,' + cur.y.toFixed(1) + 'px,0) rotate(' + cur.r.toFixed(2) + 'deg) scale(' + cur.s.toFixed(4) + ')';
+        wrap.style.setProperty('--glow', cur.g.toFixed(3));
+        wrap.style.opacity = cur.o.toFixed(3);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(measure, 120);
+    });
+    document.addEventListener('toggle', function () { setTimeout(measure, 60); }, true);
+    window.addEventListener('load', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    measure();
+    requestAnimationFrame(frame);
   })();
   </script>
 </body>
