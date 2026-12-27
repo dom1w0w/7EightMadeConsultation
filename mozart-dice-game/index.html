@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Dice Game Signed by Mozart: 46 quadrillion minuets | 7EightMade Studio</title>
+  <meta name="description" content="In the early 1790s, a musical dice game appeared under Mozart's name: roll two dice sixteen times, and a table of 176 bars deals you a minuet — almost 46 quadrillion of them, and no proof Mozart wrote a note of it. A short from the 7EightMade Studio.">
+  <link rel="canonical" href="https://dom1w0w.github.io/7EightMadeConsultation/mozart-dice-game/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Dice Game Signed by Mozart: 46 quadrillion minuets">
+  <meta property="og:description" content="Two dice, sixteen rolls, a table of 176 bars — and almost 46 quadrillion minuets, published under Mozart's name. A 7EightMade short.">
+  <meta property="og:image" content="https://dom1w0w.github.io/7EightMadeConsultation/mozart-dice-game/assets/mozart-dice-game-poster.jpg">
+  <meta name="theme-color" content="#0E0D0C">
+  <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../brand/fonts.css">
+  <link rel="stylesheet" href="../studio/studio.css">
+  <script>document.documentElement.classList.add('md-intro-on');</script>
+  <style>
+    /* The Dice Game Signed by Mozart — the short plays as an intro, then fades into this page */
+    .md-intro{display:none}
+    .md-intro-on{overflow:hidden}
+    .md-intro-on .md-intro{display:flex}
+    .md-intro{position:fixed;inset:0;z-index:200;background:#0E0D0C;align-items:center;justify-content:center;opacity:1;transition:opacity .6s ease}
+    .md-intro--out{opacity:0;pointer-events:none}
+    .md-intro__video{width:100%;height:100%;object-fit:contain;background:#0E0D0C}
+    .md-intro__btn{position:absolute;z-index:2;background:rgba(14,13,12,.72);color:#F5EFE6;border:1px solid rgba(245,239,230,.45);border-radius:999px;padding:10px 18px;font:inherit;font-size:15px;line-height:1;cursor:pointer;backdrop-filter:blur(4px)}
+    .md-intro__btn:hover,.md-intro__btn:focus-visible{background:#E79A28;color:#1D1204;border-color:#E79A28}
+    .md-intro__skip{top:calc(14px + env(safe-area-inset-top));right:16px}
+    .md-intro__sound{bottom:calc(16px + env(safe-area-inset-bottom));right:16px}
+    .md-intro__play{top:50%;left:50%;transform:translate(-50%,-50%);background:#E79A28;color:#1D1204;border-color:#E79A28;padding:18px 30px;font-size:19px;font-weight:600}
+    .md-intro__play:hover,.md-intro__play:focus-visible{background:#F5EFE6;border-color:#F5EFE6}
+    .card--grandfather{--c:#A78BFA}
+    .preview__frame button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+    .preview__frame button img{display:block;width:100%;height:auto}
+  </style>
+</head>
+<body class="intro" style="--accent:#E79A28;--on-accent:#1D1204">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="md-intro" id="mdIntro" role="dialog" aria-modal="true" aria-label="The Dice Game Signed by Mozart — the short">
+    <video class="md-intro__video" id="mdIntroVideo" src="assets/mozart-dice-game.mp4" poster="assets/mozart-dice-game-poster.jpg" autoplay muted playsinline preload="auto"></video>
+    <button class="md-intro__btn md-intro__play" id="mdIntroPlay" type="button" hidden>▶ Watch the film</button>
+    <button class="md-intro__btn md-intro__skip" id="mdIntroSkip" type="button">Skip intro →</button>
+    <button class="md-intro__btn md-intro__sound" id="mdIntroSound" type="button" aria-pressed="false">🔊 Sound on</button>
+  </div>
+
+  <header class="snav">
+    <div class="snav__in">
+      <a class="snav__brand" href="../studio/"><b>7EightMade</b> Studio</a>
+      <nav class="snav__links" aria-label="Studio">
+        <a href="../studio/#works">Works</a>
+        <a href="../studio/#apps">Apps</a>
+        <a href="../studio/art/">Art</a>
+        <a href="../studio/#about">About</a>
+        <a href="../studios/living-tag/">The Living Tag</a>
+        <span class="snav__sep" aria-hidden="true"></span>
+        <a class="snav__back" href="../">← 7EightMade</a>
+      </nav>
+      <a class="pill pill--fill snav__cta" href="../#contact">Book an audit</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro-hero" aria-labelledby="appH">
+      <div class="wrap">
+        <div class="intro-hero__text">
+        <a class="backlink" href="../studio/">← Studio</a>
+        <p class="eyebrow" style="margin-top:18px">Paradoxes · Mozart's dice game · Free</p>
+        <h1 id="appH">The Dice Game Signed by Mozart</h1>
+        <p class="oneliner">Roll two dice sixteen times. Hear a minuet nobody sat down to compose.</p>
+        <div class="row">
+          <button class="pill pill--fill" id="mdReplay" type="button">▶ Watch the film</button>
+          <a class="pill" href="#howH">See how it works</a>
+        </div>
+        </div>
+        <figure class="preview">
+          <div class="preview__frame">
+            <div class="preview__bar" aria-hidden="true"><i></i><i></i><i></i><span>7EightMade Studio / mozart-dice-game/</span></div>
+            <button type="button" id="mdPosterOpen" aria-label="Watch the film — The Dice Game Signed by Mozart"><img src="assets/mozart-dice-game-poster.jpg" width="1080" height="1920" alt=""></button>
+          </div>
+          <figcaption><span class="sr-only">Poster for the short film, in portrait. </span>The film, in portrait — tap the poster to watch it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="isec" aria-labelledby="whatH">
+        <h2 id="whatH">What it is</h2>
+        <div class="prose">
+          <p>In the early 1790s, a game appeared under Mozart's name: the <i>Musikalisches Würfelspiel</i>, a musical dice game, catalogued today as K. 516f. It was published after his death by Nikolaus Simrock — the Simrock edition is dated 1793 in a Cambridge journal's figure caption — with Mozart's name on the cover. The selling point was printed right into the game's full title: anyone could compose with it, no musical knowledge required. Dice games like it were a popular genre across Western Europe; the earliest known example is Johann Kirnberger's, from 1757.</p>
+          <p>The game is a table. For the minuet it holds 176 bars — eleven versions of each of the minuet's sixteen bars. Every version of a bar was written to fit every neighbour, so whichever bars the dice deal, they line up into a coherent sixteen-bar minuet. The full published set adds a trio section dealt by a single die: 96 more fragments, six versions of sixteen bars — 272 fragments in all.</p>
+          <p>Count every bar slot independently and the table holds 11<sup>16</sup> minuets — 45,949,729,863,572,161 of them, almost 46 quadrillion. Play one every 30 seconds, never stopping, and you would need about 43.7 billion years to hear them all — longer than the Sun has left to live. Even the strict count is absurd: the published table locks two slots down (bar 8 has a single version, bar 16 has two), and 2 × 11<sup>14</sup> still leaves 759,499,667,166,482 minuets — 759 trillion, or about 722 million years of nonstop playing.</p>
+          <p>Now the honesty the cover leaves out. The game was published under Mozart's name — but the attribution has never been authenticated. Cambridge's <i>Eighteenth-Century Music</i> (2025) calls it "spuriously attributed" to Mozart, and other sources disagree with each other about whether his authorship is settled. What is documented is the name on the cover, not the hand that built the table.</p>
+          <p>There is a genuine Mozart manuscript from 1787, and it deserves its own careful sentence. It holds 176 one-bar fragments that look like a music-construction system — but it carries no instructions, and there is no evidence dice were ever involved in it. A real sketch, a separate thing from the published game, and not proof of it.</p>
+          <p>So the paradox sits on the cover: a machine for near-infinite music, signed by a man who may never have built it. He — or whoever wrote it — engineered near-infinity, in 1790s ink.</p>
+        </div>
+
+      </section>
+
+      <section class="isec" aria-labelledby="howH">
+        <h2 id="howH">How it works</h2>
+        <ol class="steps">
+        <li><b>Roll two dice</b><span>Sixteen times — once for each bar of the minuet.</span></li>
+        <li><b>Read the table</b><span>Each roll lands between 2 and 12 — eleven outcomes — and picks that bar's version from the 176 on the table.</span></li>
+        <li><b>Play the sixteen bars</b><span>Every version was written to fit every neighbour, so any sequence the dice deal comes out a coherent minuet.</span></li>
+        <li><b>Mind the odds</b><span>Two dice are not fair dealers: a roll of 7 is six times as likely as a 2 or a 12, so some minuets were always more likely to be composed than others.</span></li>
+        </ol>
+      </section>
+
+      <div class="cta-band">
+        <p>Whose hand built the machine — and does the music care?</p>
+        <button class="pill pill--fill" id="mdReplayCta" type="button">▶ Watch the film</button>
+      </div>
+
+      <section class="more" aria-labelledby="moreH">
+        <h2 class="isec-h" id="moreH" style="font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,4.6vw,48px);line-height:1;margin-bottom:18px">More from the Studio</h2>
+        <div class="cards">
+        <article class="card card--grandfather">
+          <a class="card__img" href="../grandfather-paradox/" tabindex="-1" aria-hidden="true"><img src="../grandfather-paradox/preview.webp" alt="" width="1280" height="800" loading="lazy"></a>
+          <div class="card__body">
+            <p class="card__kick">Paradoxes · A paradox you can play</p>
+            <h3 class="card__title"><a href="../grandfather-paradox/">Grandfather Paradox</a></h3>
+            <p>Go back to a 1950s Philippine town, meet your young Lolo face to face, and stop him — then watch the family photo erase itself.</p>
+            <div class="card__links"><a class="pill pill--fill" href="../grandfather-paradox/play/">Open the app</a><a class="pill" href="../grandfather-paradox/">About</a></div>
+          </div>
+        </article>
+        <article class="card card--paradox">
+          <a class="card__img" href="../bootstrap-paradox/" tabindex="-1" aria-hidden="true"><img src="../bootstrap-paradox/preview.webp" alt="" width="1280" height="800" loading="lazy"></a>
+          <div class="card__body">
+            <p class="card__kick">Paradoxes · A paradox you can play</p>
+            <h3 class="card__title"><a href="../bootstrap-paradox/">Bootstrap Paradox</a></h3>
+            <p>A watch with no maker, passed hand to hand forever. Step into the loop and find where it came from.</p>
+            <div class="card__links"><a class="pill pill--fill" href="../bootstrap-paradox/app/">Open the app</a><a class="pill" href="../bootstrap-paradox/">About</a></div>
+          </div>
+        </article>
+        <article class="card card--zeno">
+          <a class="card__img" href="../dichotomy-zeno/" tabindex="-1" aria-hidden="true"><img src="../dichotomy-zeno/preview.webp" alt="" width="1280" height="800" loading="lazy"></a>
+          <div class="card__body">
+            <p class="card__kick">Paradoxes · Zeno's paradox</p>
+            <h3 class="card__title"><a href="../dichotomy-zeno/">Dichotomy Zeno</a></h3>
+            <p>Halve the gap between your thumb and finger, again and again. It never closes.</p>
+            <div class="card__links"><a class="pill pill--fill" href="../dichotomy-zeno/play/">Open the app</a><a class="pill" href="../dichotomy-zeno/">About</a></div>
+          </div>
+        </article>
+        </div>
+      </section>
+      <p style="margin-top:34px"><a class="backlink" href="../studio/">← Studio</a></p>
+    </div>
+  </main>
+
+  <footer class="sfoot">
+    <div class="sfoot__in">
+      <div class="sfoot__links"><a href="../studio/">← Studio</a><a href="../studio/#apps">All apps</a><a href="../studio/art/">Art</a><a href="../studios/living-tag/">The Living Tag</a></div>
+      <span class="sfoot__proverb">Fall down seven. Stand up eight.</span>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var intro = document.getElementById('mdIntro');
+  if (!intro) { root.classList.remove('md-intro-on'); return; }
+  var video = document.getElementById('mdIntroVideo');
+  var skipBtn = document.getElementById('mdIntroSkip');
+  var playBtn = document.getElementById('mdIntroPlay');
+  var soundBtn = document.getElementById('mdIntroSound');
+  var replayBtn = document.getElementById('mdReplay');
+  var replayCtaBtn = document.getElementById('mdReplayCta');
+  var posterBtn = document.getElementById('mdPosterOpen');
+  var open = true, closing = false;
+
+  function updateSound() {
+    soundBtn.textContent = video.muted ? '🔊 Sound on' : '🔇 Sound off';
+    soundBtn.setAttribute('aria-pressed', String(!video.muted));
+  }
+  function tryPlay() {
+    var p = video.play();
+    if (p && p.catch) { p.catch(function () { playBtn.hidden = false; }); }
+  }
+  function dismiss() {
+    if (!open || closing) { return; }
+    closing = true;
+    intro.classList.add('md-intro--out');
+    try { video.pause(); } catch (e) {}
+    setTimeout(function () {
+      intro.style.display = 'none';
+      intro.classList.remove('md-intro--out');
+      root.classList.remove('md-intro-on');
+      open = false; closing = false;
+    }, 650);
+  }
+  function reopen() {
+    intro.style.display = '';
+    root.classList.add('md-intro-on');
+    open = true; closing = false;
+    playBtn.hidden = true;
+    try { video.currentTime = 0; } catch (e) {}
+    video.muted = false;
+    updateSound();
+    tryPlay();
+  }
+
+  skipBtn.addEventListener('click', dismiss);
+  playBtn.addEventListener('click', function () {
+    video.muted = false; updateSound(); playBtn.hidden = true; tryPlay();
+  });
+  soundBtn.addEventListener('click', function () {
+    video.muted = !video.muted;
+    if (video.paused) { tryPlay(); }
+    updateSound();
+  });
+  video.addEventListener('click', function () {
+    if (video.paused) { playBtn.hidden = true; tryPlay(); } else { video.pause(); }
+  });
+  video.addEventListener('ended', dismiss);
+  video.addEventListener('error', dismiss);
+  document.addEventListener('keydown', function (e) {
+    if (open && (e.key === 'Escape' || e.key === 'Esc')) { dismiss(); }
+  });
+  if (replayBtn) { replayBtn.addEventListener('click', reopen); }
+  if (replayCtaBtn) { replayCtaBtn.addEventListener('click', reopen); }
+  if (posterBtn) { posterBtn.addEventListener('click', reopen); }
+
+  updateSound();
+  tryPlay();
+})();
+</script>
+<!-- 7EightMade analytics: Cloudflare Web Analytics (privacy-friendly, no cookies). Token goes in on setup. -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "CF_BEACON_TOKEN_PASTE_HERE"}'></script>
+</body>
+</html>
