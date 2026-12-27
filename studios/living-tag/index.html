@@ -1,0 +1,256 @@
+<!-- The Living Tag — Smart Studio. A subpage of The Dance Studio (7EightMade Studios, Roselle, IL). Simple template, Dec 26, 2026. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Living Tag | The Dance Studio — 7EightMade Studios, Roselle, IL</title>
+  <meta name="description" content="The Living Tag: at The Dance Studio in Roselle, IL, a wristband, class pass, or studio tee isn't a souvenir — it's a key. Scan it, keep it, and it keeps unlocking content only people who were there get.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="../dance-template/shared/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="The Living Tag | The Dance Studio — 7EightMade Studios">
+  <meta property="og:description" content="You were there. Your key proves it. A wristband, class pass, or studio tee that keeps unlocking — only for people who were physically there.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dom1w0w.github.io/7EightMadeConsultation/studios/living-tag/">
+  <meta property="og:image" content="https://dom1w0w.github.io/7EightMadeConsultation/studios/assets/room-back-display.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Living Tag | The Dance Studio — 7EightMade Studios">
+  <meta name="twitter:description" content="You were there. Your key proves it. Scan it, keep it — it keeps unlocking.">
+  <meta name="twitter:image" content="https://dom1w0w.github.io/7EightMadeConsultation/studios/assets/room-back-display.jpg">
+  <link rel="canonical" href="https://dom1w0w.github.io/7EightMadeConsultation/studios/living-tag/">
+  <link rel="stylesheet" href="../../brand/fonts.css">
+  <link rel="stylesheet" href="../dance-template/dance.css">
+  <style>
+    /* ---------- Living Tag intro overlay (Grandfather Paradox pattern) ----------
+       Single vertical 1080x1920 file — the same cut posted as the IG Story.
+       Sharp centered pillar (object-fit: contain, NOTHING cropped) over a
+       blurred/darkened backdrop. Never object-fit: cover on the main video. */
+    .lt-intro { position: fixed; inset: 0; z-index: 200; background: #000; display: flex; align-items: center; justify-content: center; opacity: 1; transition: opacity .6s ease; overflow: hidden; }
+    .lt-intro.is-done { opacity: 0; pointer-events: none; }
+    .lt-intro__backdrop { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(34px) brightness(.42) saturate(.9); }
+    .lt-intro__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(2px) brightness(.5); }
+    .lt-intro__stage { position: relative; z-index: 2; height: 100%; max-width: 100%; display: flex; align-items: center; justify-content: center; }
+    .lt-intro__video { height: 100%; max-height: 100vh; width: auto; max-width: 100vw; object-fit: contain; background: transparent; box-shadow: 0 0 80px rgba(0,0,0,.55); }
+    .lt-intro__bar { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px calc(18px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(0,0,0,.72)); }
+    .lt-intro__title { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .04em; font-size: 15px; color: var(--ink); }
+    .lt-intro__btns { display: flex; gap: 10px; }
+    .lt-intro__btn { appearance: none; border: 1px solid var(--line-strong); background: rgba(10,10,10,.55); color: var(--ink); font-family: var(--font-body); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 10px 16px; border-radius: 999px; cursor: pointer; }
+    .lt-intro__btn:hover, .lt-intro__btn:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
+    body.lt-intro-lock { overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      .lt-intro { transition: none; }
+    }
+    /* Simple-template extras (page-local, minimal) */
+    .lt-steps { display: grid; gap: 0; }
+    .lt-note { border: 1px solid var(--line); background: var(--panel); padding: 22px; }
+    .lt-note p { margin: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Intro video overlay — wired to living-tag-intro.mp4 (vertical 1080x1920, same file as the IG Story) -->
+  <div class="lt-intro" id="ltIntro" role="dialog" aria-label="The Living Tag — intro video" aria-hidden="true">
+    <img class="lt-intro__poster" src="../assets/room-back-display.jpg" alt="" aria-hidden="true">
+    <video class="lt-intro__backdrop" id="ltIntroBackdrop" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+      <source src="living-tag-intro.mp4" type="video/mp4">
+    </video>
+    <div class="lt-intro__stage">
+      <video class="lt-intro__video" id="ltIntroVideo" muted playsinline preload="auto" poster="../assets/room-back-display.jpg">
+        <source src="living-tag-intro.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="lt-intro__bar">
+      <span class="lt-intro__title">The Living Tag</span>
+      <div class="lt-intro__btns">
+        <button class="lt-intro__btn" id="ltIntroSound" type="button">Sound on</button>
+        <button class="lt-intro__btn" id="ltIntroSkip" type="button">Skip intro</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <a class="topbar__brand" href="https://dom1w0w.github.io/7EightMadeConsultation/" aria-label="7EightMade — home">
+      <img src="../dance-template/shared/logo-horizontal.svg" alt="7EightMade" height="30">
+    </a>
+    <div class="topbar__links">
+      <a class="topbar__link" href="https://dom1w0w.github.io/7EightMadeConsultation/">Home</a>
+      <a class="topbar__link" href="https://dom1w0w.github.io/7EightMadeConsultation/studio/">Studio</a>
+      <a class="topbar__cta" href="tel:+18478044884">Call (847) 804-4884</a>
+    </div>
+  </div>
+
+  <nav class="familynav" aria-label="7EightMade family">
+    <div class="familynav__inner">
+      <span class="familynav__label">The 7EightMade family</span>
+      <a href="https://dom1w0w.github.io/7EightMadeConsultation/">Consulting</a><span class="dot">·</span>
+      <a href="https://dom1w0w.github.io/7EightMadeConsultation/studio/">Studio</a><span class="dot">·</span>
+      <a href="../">The Dance Studio</a><span class="dot">·</span>
+      <a href="./" class="here">The Living Tag</a><span class="dot">·</span>
+      <a href="https://dom1w0w.github.io/7EightMadeConsultation/flighthouse/">Flighthouse</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap" style="padding-top:56px;">
+      <p class="kicker">The Dance Studio · Roselle, Illinois</p>
+      <h1 class="display display--xl stack">
+        <span>The</span>
+        <span class="gold">Living</span>
+        <span>Tag</span>
+      </h1>
+      <p class="lead">You were there. Your key proves it.</p>
+      <div class="cta-row">
+        <button class="btn-drum" id="ltReplay" type="button">&#9654; Replay intro</button>
+        <a class="btn-drum btn-drum--ghost" href="../">Back to The Dance Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="idea">
+    <div class="wrap">
+      <p class="kicker">The idea</p>
+      <h2 class="display display--md stack"><span>Not a souvenir.</span><span class="indent-1">A key.</span></h2>
+      <p class="lead">A wristband, a class pass, or a studio tee isn't a souvenir — it's a key. Inspired by the persistent-key model: what you take home keeps unlocking content that only people who were physically there get. The night ends. The key doesn't.</p>
+    </div>
+  </section>
+
+  <section class="section" id="how" style="background:var(--black-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2 class="display display--md">Three steps</h2>
+      <div class="rows lt-steps" style="margin-top:26px;">
+        <div class="trow"><span class="trow__num rev">01</span><h3 class="trow__name">Get your key at the door</h3><p class="trow__desc">Your wristband, pass, or tee is issued when you walk in.</p></div>
+        <div class="trow"><span class="trow__num rev">02</span><h3 class="trow__name">Scan it</h3><p class="trow__desc">One scan opens whatever that key unlocks — right then, on your phone.</p></div>
+        <div class="trow"><span class="trow__num rev">03</span><h3 class="trow__name">Keep it</h3><p class="trow__desc">It keeps unlocking. Don't throw it away.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="keys">
+    <div class="wrap">
+      <p class="kicker">The three keys</p>
+      <h2 class="display display--md">Pick your key</h2>
+      <div class="rows" style="margin-top:26px;">
+        <div class="trow"><span class="trow__num rev">01</span><h3 class="trow__name">Event Wristband</h3><p class="trow__desc">For social nights. Cheap, disposable-looking — but the code on it stays alive.</p></div>
+        <div class="trow"><span class="trow__num rev">02</span><h3 class="trow__name">Class Pass</h3><p class="trow__desc">For class nights. Scan after class and unlock that night's combo + breakdown.</p></div>
+        <div class="trow"><span class="trow__num rev">03</span><h3 class="trow__name">Studio Tee Tag</h3><p class="trow__desc">On studio merch. The tag on the tee unlocks choreo content.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="different-evening" style="background:var(--black-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <p class="kicker">Same key, different evening</p>
+      <h2 class="display display--md stack"><span>The scan knows</span><span class="indent-1">what night it is</span></h2>
+      <p class="lead">Class night, a scan unlocks the combo tutorial. Social night, the same kind of scan unlocks the set list, battle footage, and that night's photos. One key — different doors on different evenings.</p>
+    </div>
+  </section>
+
+  <section class="section" id="different-hour">
+    <div class="wrap">
+      <p class="kicker">Same evening, different hour</p>
+      <h2 class="display display--md stack"><span>Early is not</span><span class="indent-1">late</span></h2>
+      <p class="lead">Scan early and get the warm-up playlist and practice notes. Scan late and get afterparty content — and early registration for next week, before it opens to the public.</p>
+    </div>
+  </section>
+
+  <section class="section" id="living-drop" style="background:var(--black-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <p class="kicker">The living drop</p>
+      <h2 class="display display--md stack"><span>Weeks later,</span><span class="indent-1 gold">it unlocks again</span></h2>
+      <p class="lead">Weeks after the night, an old key can unlock something new — a new instructor drop, an anniversary event, a key-holders-only combo. That's why you keep it.</p>
+      <p class="lead" style="margin-top:18px;"><span class="rev rev--gold">Keep your key</span></p>
+    </div>
+  </section>
+
+  <section class="section" id="pilot">
+    <div class="wrap">
+      <p class="kicker">The pilot</p>
+      <h2 class="display display--md">Opening night first</h2>
+      <div class="lt-note" style="margin-top:26px;">
+        <p class="lead" style="margin:0;">The first pilot is the opening-night wristband — The Dance Studio, Roselle, opening January 1, 2027. If you get one that night, hold onto it. It's the first key.</p>
+      </div>
+      <div class="cta-row" style="margin-top:26px;">
+        <a class="btn-drum" href="../">The Dance Studio</a>
+        <a class="btn-drum btn-drum--ghost" href="https://www.google.com/search?q=7eightmade+studios+roselle">Find us on Google</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-drum">
+    <div class="wrap footer-drum__inner">
+      <span class="footer-drum__brand">
+        <img src="../dance-template/shared/mark.svg" alt="" width="28" height="28">
+        7EightMade Studios · Fall 7, rise 8.
+      </span>
+      <div class="footer-drum__links">
+        <a href="https://dom1w0w.github.io/7EightMadeConsultation/">7EightMade</a>
+        <a href="../">The Dance Studio</a>
+        <a href="https://dom1w0w.github.io/7EightMadeConsultation/studio/">Studio</a>
+        <a href="https://www.google.com/search?q=7eightmade+studios+roselle">Google</a>
+        <a href="https://www.youtube.com/channel/UCAuPXFTAJV_o1Pp94-dCyzw">YouTube</a>
+        <a href="https://www.instagram.com/dom1w0w">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var overlay = document.getElementById('ltIntro');
+    var video = document.getElementById('ltIntroVideo');
+    var backdrop = document.getElementById('ltIntroBackdrop');
+    var skipBtn = document.getElementById('ltIntroSkip');
+    var soundBtn = document.getElementById('ltIntroSound');
+    var replayBtn = document.getElementById('ltReplay');
+    var done = false;
+
+    function finish() {
+      if (done) return;
+      done = true;
+      overlay.classList.add('is-done');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lt-intro-lock');
+      try { video.pause(); } catch (e) {}
+      try { backdrop.pause(); } catch (e) {}
+      setTimeout(function () { overlay.style.display = 'none'; }, 700);
+    }
+
+    function playIntro() {
+      done = false;
+      overlay.style.display = 'flex';
+      overlay.classList.remove('is-done');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lt-intro-lock');
+      try { video.currentTime = 0; } catch (e) {}
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { /* autoplay blocked — poster + buttons stay visible */ });
+      var bp = backdrop.play();
+      if (bp && bp.catch) bp.catch(function () {});
+    }
+
+    skipBtn.addEventListener('click', finish);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') finish(); });
+    video.addEventListener('ended', finish);
+    // If the intro file hasn't landed yet, don't trap the page behind the overlay.
+    video.addEventListener('error', finish, true);
+    var src = video.querySelector('source');
+    if (src) src.addEventListener('error', finish);
+
+    soundBtn.addEventListener('click', function () {
+      video.muted = !video.muted;
+      soundBtn.textContent = video.muted ? 'Sound on' : 'Sound off';
+      if (!video.muted) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+
+    replayBtn.addEventListener('click', playIntro);
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      finish();
+    } else {
+      playIntro();
+    }
+  })();
+  </script>
+</body>
+</html>
