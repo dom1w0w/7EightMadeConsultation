@@ -100,6 +100,13 @@
       .lt-ex { grid-column: 1; }
       .trow:nth-child(even) .lt-ex { margin-left: 0; }
     }
+    /* Quick links - sticky section jumper */
+    .lt-quick { position: sticky; top: 0; z-index: 60; background: rgba(10,10,10,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .lt-quick__inner { max-width: 1240px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 6px 20px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .lt-quick__inner::-webkit-scrollbar { display: none; }
+    .lt-quick a { display: inline-block; padding: 11px 0; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; }
+    .lt-quick a:hover, .lt-quick a:focus-visible { color: var(--gold); outline: none; }
+    .lt-sec { scroll-margin-top: 54px; }
   </style>
 </head>
 <body>
@@ -124,7 +131,7 @@
     </div>
   </div>
 
-  <div class="topbar">
+  <div class="topbar" id="top">
     <a class="topbar__brand" href="https://dom1w0w.github.io/7EightMadeConsultation/" aria-label="7EightMade — home">
       <img src="../dance-template/shared/logo-horizontal.svg" alt="7EightMade" height="30">
     </a>
@@ -143,6 +150,26 @@
       <a href="../">The Dance Studio</a><span class="dot">·</span>
       <a href="./" class="here">The Living Tag</a><span class="dot">·</span>
       <a href="https://dom1w0w.github.io/7EightMadeConsultation/flighthouse/">Flighthouse</a>
+    </div>
+  </nav>
+
+  <nav class="lt-quick" aria-label="On this page">
+    <div class="lt-quick__inner">
+      <a href="#idea">The Idea</a>
+      <a href="#how">How It Works</a>
+      <a href="#keys">Three Keys</a>
+      <a href="#different-evening">Different Evening</a>
+      <a href="#different-hour">Different Hour</a>
+      <a href="#living-drop">The Living Drop</a>
+      <a href="#month">Programming</a>
+      <a href="#anchors">Anchors</a>
+      <a href="#weekly">Weekly</a>
+      <a href="#set-office">Set Office</a>
+      <a href="#second-office">Second Office</a>
+      <a href="#events">Events</a>
+      <a href="#add-ons">Add-Ons</a>
+      <a href="#dead-hours">Dead Hours</a>
+      <a href="#pilot">The Pilot</a>
     </div>
   </nav>
 
@@ -382,6 +409,7 @@
         <a href="https://www.google.com/search?q=7eightmade+studios+roselle">Google</a>
         <a href="https://www.youtube.com/channel/UCAuPXFTAJV_o1Pp94-dCyzw">YouTube</a>
         <a href="https://www.instagram.com/dom1w0w">Instagram</a>
+        <a href="#top">Back to top &#8593;</a>
       </div>
     </div>
   </footer>
