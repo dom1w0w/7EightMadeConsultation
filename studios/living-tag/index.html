@@ -1,4 +1,4 @@
-<!-- The Living Tag — Smart Studio. A subpage of The Dance Studio (7EightMade Studios, Roselle, IL). Menuchi-quiet rebuild, Dec 26, 2026; Vesper journey layer added the same night: scroll poses the band (Dom’s photo, cut out) and docks it at the pilot. Intro player unchanged. Dec 27, 2026: the calendar and the pilot lead the top zone under the hero; the floating band is a clickable key that opens The idea, expanded. -->
+<!-- The Living Tag — Smart Studio. A subpage of The Dance Studio (7EightMade Studios, Roselle, IL). Menuchi-quiet rebuild, Dec 26, 2026; Vesper journey layer added the same night: scroll poses the band (Dom’s photo, cut out) and docks it at the pilot. Intro player unchanged. Dec 27, 2026: the calendar and the pilot lead the top zone under the hero; the floating band is a clickable key that opens The idea, expanded. Dec 27, 2026 (later): the floating item is now the membership card — a translucent glass card — the intro film is the card re-cut, and the parked hero and the pilot slot show the same card. -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -85,6 +85,8 @@
     .lt-product figure.plate img { width: min(100%, 300px); height: auto; max-height: none; object-fit: contain; }
     .lt-product figcaption { grid-column: 1 / -1; display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; }
     .lt-product figcaption span { color: var(--grey); font-size: 13.5px; }
+    /* The pilot slot now holds the membership card: show it whole, never cropped */
+    .lt-product figure.lt-dock img { object-fit: contain; }
     @media (max-width: 700px) {
       .lt-product { grid-template-columns: 1fr; }
       .lt-product figcaption { grid-template-columns: 1fr; }
@@ -248,8 +250,8 @@
   <div class="lt-stage">
     <div class="lt-bandwrap" id="ltBand">
       <div class="lt-bandglow"></div>
-      <button class="lt-keybtn" id="ltKeyBtn" type="button" aria-expanded="false" aria-controls="ltIdeaMore" aria-label="The band is a key — open The idea">
-        <img src="band-float.webp" alt="" width="1076" height="942" id="ltBandImg">
+      <button class="lt-keybtn" id="ltKeyBtn" type="button" aria-expanded="false" aria-controls="ltIdeaMore" aria-label="The card is a key — open The idea">
+        <img src="card-float.webp" alt="" width="1780" height="1234" id="ltBandImg">
       </button>
       <div class="lt-bandshadow"></div>
     </div>
@@ -298,10 +300,10 @@
   </nav>
 
   <header class="lt-hero">
-    <button class="lt-heroband" id="ltKeyBtnHero" type="button" aria-expanded="false" aria-controls="ltIdeaMore" aria-label="The band is a key — open The idea">
+    <button class="lt-heroband" id="ltKeyBtnHero" type="button" aria-expanded="false" aria-controls="ltIdeaMore" aria-label="The card is a key — open The idea">
     <picture>
-      <source media="(max-width: 700px)" srcset="hero-band-mobile.jpg">
-      <img class="lt-hero__img" src="hero-band.jpg" alt="The Living Tag wristband — a yellow silicone band debossed with the words Living Tag, the shared code printed on the band." fetchpriority="high">
+      <source media="(max-width: 700px)" srcset="hero-card-mobile.jpg">
+      <img class="lt-hero__img" src="hero-card.jpg" alt="The Living Tag membership card — a black membership key with the shared code printed on it. Tap it or scan it, and it opens this page." fetchpriority="high">
     </picture>
     </button>
     <div class="lt-hero__plate">
@@ -458,14 +460,14 @@
       </div>
       <div class="lt-product">
         <figure class="lt-dock" id="ltDockSlot">
-          <img src="band-product.jpg" alt="The Living Tag opening-night wristband — a yellow silicone band debossed with the words Living Tag, the shared code printed on the band." loading="lazy">
+          <img src="card-product.jpg" alt="The Living Tag membership card — the black membership key, with the shared code printed on it." loading="lazy">
         </figure>
         <figure class="plate">
-          <img src="qr-plate.png" alt="The shared code printed on the Living Tag band — scanning it opens this page." loading="lazy">
+          <img src="qr-plate.png" alt="The shared code printed on the Living Tag card — scanning it opens this page." loading="lazy">
         </figure>
         <figcaption>
-          <span>The band. Debossed, not printed on top — the words are pressed into the silicone.</span>
-          <span>The code on the band. One shared code on every band — scan it and it opens this page.</span>
+          <span>The card. Tap it or scan it — the chip and the code both open this page.</span>
+          <span>The code on the card. One shared code on every card — scan it and it opens this page.</span>
         </figcaption>
       </div>
       <div class="cta-row" style="margin-top:26px;">
@@ -750,7 +752,7 @@
     img.addEventListener('error', bail);
     document.documentElement.classList.add('vesper');
 
-    var ASPECT = 1076 / 942; /* trimmed cutout of Dom's band photo */
+    var ASPECT = 1780 / 1234; /* the glass membership card (card-float.webp) */
     function vw() { return window.innerWidth; }
     function vh() { return window.innerHeight; }
     function wrapW() { return wrap.offsetWidth || 300; }
