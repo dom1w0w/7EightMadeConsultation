@@ -46,8 +46,9 @@
        top-left corner, one big word in the top-right, one small
        paragraph in the bottom corner. Almost no other chrome. */
     .lt-hero { position: relative; overflow: hidden; background: var(--black); min-height: min(80vh, 900px); }
-    .lt-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 82%; display: block; animation: lt-push 26s ease-out forwards; }
+    .lt-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; display: block; animation: lt-push 26s ease-out forwards; }
     @keyframes lt-push { from { transform: scale(1); } to { transform: scale(1.055); } }
+    .lt-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(10,10,10,.5), rgba(10,10,10,0) 30%, rgba(10,10,10,0) 60%, rgba(10,10,10,.55)), linear-gradient(90deg, rgba(10,10,10,.5), rgba(10,10,10,0) 46%); pointer-events: none; }
     .lt-hero__plate { position: absolute; top: clamp(20px, 4vh, 44px); left: 20px; z-index: 2; text-shadow: 0 1px 14px rgba(0,0,0,.55); }
     .lt-hero__name { font-family: var(--font-display); text-transform: uppercase; font-weight: 400; line-height: .95; letter-spacing: .01em; font-size: clamp(30px, 3.6vw, 54px); margin: 0 0 10px; color: var(--ink); }
     .lt-hero__line { margin: 0; font-size: clamp(13.5px, 1.2vw, 16px); line-height: 1.45; color: var(--ink-soft); }
@@ -57,6 +58,7 @@
     .lt-hero__cta { position: absolute; right: 20px; bottom: clamp(20px, 4vh, 42px); z-index: 2; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
     @media (max-width: 760px) {
       .lt-hero { min-height: 86svh; }
+      .lt-hero__img { object-position: 50% 0%; }
       .lt-hero__big { font-size: clamp(84px, 26vw, 130px); -webkit-text-stroke-width: 1.8px; }
       .lt-hero__note { right: 20px; max-width: none; bottom: 158px; background: rgba(10,10,10,.45); padding: 12px 14px; }
       .lt-hero__cta { left: 20px; right: 20px; justify-content: flex-start; }
@@ -206,7 +208,7 @@
   <header class="lt-hero">
     <picture>
       <source media="(max-width: 700px)" srcset="hero-band-mobile.jpg">
-      <img class="lt-hero__img" src="hero-band.jpg" alt="The Living Tag wristband — a yellow silicone band debossed with the words Living Tag, the shared code printed on the band — standing on the floor of The Dance Studio in Roselle." fetchpriority="high">
+      <img class="lt-hero__img" src="hero-band.jpg" alt="The Living Tag wristband — a yellow silicone band debossed with the words Living Tag, the shared code printed on the band." fetchpriority="high">
     </picture>
     <div class="lt-hero__plate">
       <h1 class="lt-hero__name">The Living Tag</h1>
