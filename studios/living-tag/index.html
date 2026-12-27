@@ -1,4 +1,4 @@
-<!-- The Living Tag — Smart Studio. A subpage of The Dance Studio (7EightMade Studios, Roselle, IL). Simple template, Dec 26, 2026. -->
+<!-- The Living Tag — Smart Studio. A subpage of The Dance Studio (7EightMade Studios, Roselle, IL). Menuchi-quiet rebuild, Dec 26, 2026: full-bleed photo hero, corner type, the band as the product. Intro player unchanged. -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -12,11 +12,11 @@
   <meta property="og:description" content="You were there. Your key proves it. A wristband, class pass, or studio tee that keeps unlocking — only for people who were physically there.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dom1w0w.github.io/7EightMadeConsultation/studios/living-tag/">
-  <meta property="og:image" content="https://dom1w0w.github.io/7EightMadeConsultation/studios/assets/room-back-display.jpg">
+  <meta property="og:image" content="https://dom1w0w.github.io/7EightMadeConsultation/studios/living-tag/hero-band.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Living Tag | The Dance Studio — 7EightMade Studios">
   <meta name="twitter:description" content="You were there. Your key proves it. Scan it, keep it — it keeps unlocking.">
-  <meta name="twitter:image" content="https://dom1w0w.github.io/7EightMadeConsultation/studios/assets/room-back-display.jpg">
+  <meta name="twitter:image" content="https://dom1w0w.github.io/7EightMadeConsultation/studios/living-tag/hero-band.jpg">
   <link rel="canonical" href="https://dom1w0w.github.io/7EightMadeConsultation/studios/living-tag/">
   <link rel="stylesheet" href="../../brand/fonts.css">
   <link rel="stylesheet" href="../dance-template/dance.css">
@@ -40,10 +40,57 @@
     @media (prefers-reduced-motion: reduce) {
       .lt-intro { transition: none; }
     }
-    /* Simple-template extras (page-local, minimal) */
+
+    /* ---------- Menuchi-quiet layer (page-local) ----------
+       Full-bleed photograph as the canvas. A stacked nameplate in the
+       top-left corner, one big word in the top-right, one small
+       paragraph in the bottom corner. Almost no other chrome. */
+    .lt-hero { position: relative; overflow: hidden; background: var(--black); min-height: min(80vh, 900px); }
+    .lt-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 82%; display: block; animation: lt-push 26s ease-out forwards; }
+    @keyframes lt-push { from { transform: scale(1); } to { transform: scale(1.055); } }
+    .lt-hero__plate { position: absolute; top: clamp(20px, 4vh, 44px); left: 20px; z-index: 2; text-shadow: 0 1px 14px rgba(0,0,0,.55); }
+    .lt-hero__name { font-family: var(--font-display); text-transform: uppercase; font-weight: 400; line-height: .95; letter-spacing: .01em; font-size: clamp(30px, 3.6vw, 54px); margin: 0 0 10px; color: var(--ink); }
+    .lt-hero__line { margin: 0; font-size: clamp(13.5px, 1.2vw, 16px); line-height: 1.45; color: var(--ink-soft); }
+    .lt-hero__big { position: absolute; top: clamp(6px, 2vh, 26px); right: 14px; z-index: 1; margin: 0; font-family: var(--font-display); text-transform: uppercase; line-height: .8; font-size: clamp(110px, 15.5vw, 290px); color: transparent; -webkit-text-stroke: 2.5px rgba(255,255,255,.75); pointer-events: none; user-select: none; }
+    .lt-hero__note { position: absolute; left: 20px; bottom: clamp(20px, 4vh, 42px); z-index: 2; margin: 0; max-width: 440px; font-size: clamp(14.5px, 1.25vw, 16.5px); line-height: 1.55; color: var(--ink-soft); text-shadow: 0 1px 12px rgba(0,0,0,.65); }
+    .lt-hero__note b { color: var(--ink); font-weight: 700; }
+    .lt-hero__cta { position: absolute; right: 20px; bottom: clamp(20px, 4vh, 42px); z-index: 2; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
+    @media (max-width: 760px) {
+      .lt-hero { min-height: 86svh; }
+      .lt-hero__big { font-size: clamp(84px, 26vw, 130px); -webkit-text-stroke-width: 1.8px; }
+      .lt-hero__note { right: 20px; max-width: none; bottom: 158px; background: rgba(10,10,10,.45); padding: 12px 14px; }
+      .lt-hero__cta { left: 20px; right: 20px; justify-content: flex-start; }
+    }
+
+    /* Quiet sections: one black field, hairlines only, more air */
+    .lt-sec { padding: clamp(72px, 9vw, 124px) 0; }
+    .lt-sec--line { border-top: 1px solid var(--line); }
     .lt-steps { display: grid; gap: 0; }
     .lt-note { border: 1px solid var(--line); background: var(--panel); padding: 22px; }
     .lt-note p { margin: 0; }
+
+    /* Full-bleed photo moments with one small corner line */
+    .lt-photo { position: relative; margin: clamp(40px, 6vw, 72px) 0 0; }
+    .lt-photo img { width: 100%; height: clamp(320px, 54vw, 620px); object-fit: cover; display: block; }
+    .lt-photo__cap { position: absolute; left: 20px; bottom: 18px; margin: 0; max-width: 420px; font-size: clamp(14.5px, 1.3vw, 17px); line-height: 1.5; color: var(--ink); text-shadow: 0 1px 12px rgba(0,0,0,.7); }
+    .lt-photo .rev { position: absolute; left: 20px; bottom: 18px; font-size: clamp(17px, 2vw, 24px); }
+
+    /* The product: the band, and the code printed on it */
+    .lt-product { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-top: 30px; }
+    .lt-product figure { margin: 0; border: 1px solid var(--line); background: var(--black-2); }
+    .lt-product figure img { width: 100%; height: 100%; max-height: 380px; object-fit: cover; display: block; }
+    .lt-product figure.plate { background: var(--ink); display: flex; align-items: center; justify-content: center; padding: clamp(18px, 3vw, 34px); }
+    .lt-product figure.plate img { width: min(100%, 300px); height: auto; max-height: none; object-fit: contain; }
+    .lt-product figcaption { grid-column: 1 / -1; display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; }
+    .lt-product figcaption span { color: var(--grey); font-size: 13.5px; }
+    @media (max-width: 700px) {
+      .lt-product { grid-template-columns: 1fr; }
+      .lt-product figcaption { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lt-hero__img { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -90,31 +137,37 @@
     </div>
   </nav>
 
-  <header>
-    <div class="wrap" style="padding-top:56px;">
-      <p class="kicker">The Dance Studio · Roselle, Illinois</p>
-      <h1 class="display display--xl stack">
-        <span>The</span>
-        <span class="gold">Living</span>
-        <span>Tag</span>
-      </h1>
-      <p class="lead">You were there. Your key proves it.</p>
-      <div class="cta-row">
-        <button class="btn-drum" id="ltReplay" type="button">&#9654; Replay intro</button>
-        <a class="btn-drum btn-drum--ghost" href="../">Back to The Dance Studio</a>
-      </div>
+  <header class="lt-hero">
+    <picture>
+      <source media="(max-width: 700px)" srcset="hero-band-mobile.jpg">
+      <img class="lt-hero__img" src="hero-band.jpg" alt="The Living Tag wristband — a yellow silicone band debossed with the words Living Tag, the shared code printed on the band — standing on the floor of The Dance Studio in Roselle." fetchpriority="high">
+    </picture>
+    <div class="lt-hero__plate">
+      <h1 class="lt-hero__name">The Living Tag</h1>
+      <p class="lt-hero__line">The Dance Studio</p>
+      <p class="lt-hero__line">Roselle, Illinois</p>
+    </div>
+    <p class="lt-hero__big" aria-hidden="true">Key</p>
+    <p class="lt-hero__note"><b>You were there. Your key proves it.</b> One shared code is printed on the band. Scan it with your own phone camera — no app — and it opens this page. Tonight it shows the set list and the warm-up. Tomorrow, last night's photos and footage. Next month, a new combo only for people who kept the band.</p>
+    <div class="lt-hero__cta">
+      <button class="btn-drum" id="ltReplay" type="button">&#9654; Replay intro</button>
+      <a class="btn-drum btn-drum--ghost" href="../">Back to The Dance Studio</a>
     </div>
   </header>
 
-  <section class="section" id="idea">
+  <section class="section lt-sec" id="idea">
     <div class="wrap">
       <p class="kicker">The idea</p>
       <h2 class="display display--md stack"><span>Not a souvenir.</span><span class="indent-1">A key.</span></h2>
       <p class="lead">A wristband, a class pass, or a studio tee isn't a souvenir — it's a key. Inspired by the persistent-key model: what you take home keeps unlocking content that only people who were physically there get. The night ends. The key doesn't.</p>
     </div>
+    <figure class="lt-photo">
+      <img src="../assets/floor-install.jpg" alt="The parquet floor going down at The Dance Studio in Roselle — the room becoming a dance floor." loading="lazy">
+      <figcaption class="lt-photo__cap">The night ends. The key doesn't.</figcaption>
+    </figure>
   </section>
 
-  <section class="section" id="how" style="background:var(--black-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <section class="section lt-sec lt-sec--line" id="how">
     <div class="wrap">
       <p class="kicker">How it works</p>
       <h2 class="display display--md">Three steps</h2>
@@ -126,7 +179,7 @@
     </div>
   </section>
 
-  <section class="section" id="keys">
+  <section class="section lt-sec lt-sec--line" id="keys">
     <div class="wrap">
       <p class="kicker">The three keys</p>
       <h2 class="display display--md">Pick your key</h2>
@@ -138,7 +191,7 @@
     </div>
   </section>
 
-  <section class="section" id="different-evening" style="background:var(--black-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <section class="section lt-sec lt-sec--line" id="different-evening">
     <div class="wrap">
       <p class="kicker">Same key, different evening</p>
       <h2 class="display display--md stack"><span>The scan knows</span><span class="indent-1">what night it is</span></h2>
@@ -146,7 +199,7 @@
     </div>
   </section>
 
-  <section class="section" id="different-hour">
+  <section class="section lt-sec lt-sec--line" id="different-hour">
     <div class="wrap">
       <p class="kicker">Same evening, different hour</p>
       <h2 class="display display--md stack"><span>Early is not</span><span class="indent-1">late</span></h2>
@@ -154,21 +207,36 @@
     </div>
   </section>
 
-  <section class="section" id="living-drop" style="background:var(--black-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <section class="section lt-sec lt-sec--line" id="living-drop">
     <div class="wrap">
       <p class="kicker">The living drop</p>
       <h2 class="display display--md stack"><span>Weeks later,</span><span class="indent-1 gold">it unlocks again</span></h2>
       <p class="lead">Weeks after the night, an old key can unlock something new — a new instructor drop, an anniversary event, a key-holders-only combo. That's why you keep it.</p>
-      <p class="lead" style="margin-top:18px;"><span class="rev rev--gold">Keep your key</span></p>
     </div>
+    <figure class="lt-photo">
+      <img src="../assets/room-back-display.jpg" alt="The back room at The Dance Studio in Roselle." loading="lazy">
+      <span class="rev rev--gold">Keep your key</span>
+    </figure>
   </section>
 
-  <section class="section" id="pilot">
+  <section class="section lt-sec lt-sec--line" id="pilot">
     <div class="wrap">
       <p class="kicker">The pilot</p>
       <h2 class="display display--md">Opening night first</h2>
       <div class="lt-note" style="margin-top:26px;">
         <p class="lead" style="margin:0;">The first pilot is the opening-night wristband — The Dance Studio, Roselle, opening January 1, 2027. If you get one that night, hold onto it. It's the first key.</p>
+      </div>
+      <div class="lt-product">
+        <figure>
+          <img src="band-product.jpg" alt="The Living Tag opening-night wristband — a yellow silicone band debossed with the words Living Tag, the shared code printed on the band." loading="lazy">
+        </figure>
+        <figure class="plate">
+          <img src="qr-plate.png" alt="The shared code printed on the Living Tag band — scanning it opens this page." loading="lazy">
+        </figure>
+        <figcaption>
+          <span>The band. Debossed, not printed on top — the words are pressed into the silicone.</span>
+          <span>The code on the band. One shared code on every band — scan it and it opens this page.</span>
+        </figcaption>
       </div>
       <div class="cta-row" style="margin-top:26px;">
         <a class="btn-drum" href="../">The Dance Studio</a>
